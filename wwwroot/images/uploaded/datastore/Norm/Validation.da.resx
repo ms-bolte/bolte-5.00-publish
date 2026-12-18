@@ -1,0 +1,606 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AcceptPayPalRequiredForInstantCheckout" xml:space="preserve">
+    <value>Du skal acceptere PayPal for at tilbyde Instant Checkout</value>
+  </data>
+  <data name="AddressID_Missing" xml:space="preserve">
+    <value>Vælg en adresse</value>
+  </data>
+  <data name="adjustmentAmount_ConvertDecimal" xml:space="preserve">
+    <value>Justering af størrelsen skal være et tal</value>
+  </data>
+  <data name="adjustmentAmount_Required" xml:space="preserve">
+    <value>Justering beløb er påkrævet</value>
+  </data>
+  <data name="adjustmentDescription_Required" xml:space="preserve">
+    <value>Beskrivelse af justering er påkrævet</value>
+  </data>
+  <data name="AFieldThatAllItemsHave_Required" xml:space="preserve">
+    <value>AFieldThatAllItemsHave er påkrævet</value>
+  </data>
+  <data name="Amount_ConvertDecimal" xml:space="preserve">
+    <value>Beløbet skal være et tal</value>
+  </data>
+  <data name="Amount_GTEZero" xml:space="preserve">
+    <value>Beløb skal være nul eller større</value>
+  </data>
+  <data name="Amount_Required" xml:space="preserve">
+    <value>Beløbet er påkrævet</value>
+  </data>
+  <data name="AuctionChanged" xml:space="preserve">
+    <value>Auktion ændres, prøv igen</value>
+  </data>
+  <data name="AutoRelistCantBeIncreased" xml:space="preserve">
+    <value>Auto Relist kan ikke incerased</value>
+  </data>
+  <data name="AutoRelistTooHigh" xml:space="preserve">
+    <value>Auto Relist er for høj</value>
+  </data>
+  <data name="BannerHtml_Required" xml:space="preserve">
+    <value>Banner HTML er påkrævet</value>
+  </data>
+  <data name="BannerMediaId_Required" xml:space="preserve">
+    <value>En Bannerbillede er påkrævet</value>
+  </data>
+  <data name="BidAmountTooLow" xml:space="preserve">
+    <value>Bud beløb er for lav</value>
+  </data>
+  <data name="BidAmount_ConvertDecimal" xml:space="preserve">
+    <value>Bud beløb skal være et tal</value>
+  </data>
+  <data name="BidAmount_GTZero" xml:space="preserve">
+    <value>Bud beløb skal være større end nul</value>
+  </data>
+  <data name="Birthday_ConvertDateTime" xml:space="preserve">
+    <value>Kunne ikke konvertere fødselsdag til et dato og klokkeslæt</value>
+  </data>
+  <data name="Birthday_Required" xml:space="preserve">
+    <value>Fødselsdag er påkrævet</value>
+  </data>
+  <data name="Body_Length_3_Inclusive_to_1000_Inclusive" xml:space="preserve">
+    <value>Organ skal være mellem 3 og 1.000 tegn</value>
+  </data>
+  <data name="CantDeleteShippingMethod" xml:space="preserve">
+    <value>Leveringsmetode kunne ikke slettes, fordi det refererer til en eller flere lister</value>
+  </data>
+  <data name="CardNumber_AlgorithmInvalid" xml:space="preserve">
+    <value>Kortnummer synes at være ugyldig</value>
+  </data>
+  <data name="CardNumber_FormatInvalid" xml:space="preserve">
+    <value>Kortnummer er ikke det korrekte format</value>
+  </data>
+  <data name="CardNumber_Required" xml:space="preserve">
+    <value>Kortnummer er påkrævet</value>
+  </data>
+  <data name="CardType_Required" xml:space="preserve">
+    <value>Korttype er påkrævet</value>
+  </data>
+  <data name="CategoryIDMissing" xml:space="preserve">
+    <value>Kategori-ID mangler</value>
+  </data>
+  <data name="City_Length_1_Inclusive_to_0_Ignore" xml:space="preserve">
+    <value>Byen skal være mindst 1 tegn</value>
+  </data>
+  <data name="City_Length_1_Inclusive_to_200_Inclusive" xml:space="preserve">
+    <value>Byen skal indeholde mellem 1 og 200 tegn</value>
+  </data>
+  <data name="ClassifiedChanged" xml:space="preserve">
+    <value>Notering ændret, prøv igen</value>
+  </data>
+  <data name="Comment_Length_3_Inclusive_to_1000_Inclusive" xml:space="preserve">
+    <value>Kommentaren skal være mellem 3 og 1.000 tegn</value>
+  </data>
+  <data name="Comment_Required" xml:space="preserve">
+    <value>Kommentar er påkrævet</value>
+  </data>
+  <data name="ConfirmationEmailMismatch" xml:space="preserve">
+    <value>Bekræftelses email ikke svarer til e-mail-adressen</value>
+  </data>
+  <data name="ConfirmationNewPasswordMismatch" xml:space="preserve">
+    <value>Den nye adgangskode og bekræftelse adgangskode stemmer ikke overens.</value>
+  </data>
+  <data name="ConfirmationPasswordMismatch" xml:space="preserve">
+    <value>Bekræftelse af adgangskode svarer ikke til adgangskoden</value>
+  </data>
+  <data name="confirmEmail_Required" xml:space="preserve">
+    <value>Bekræftelses e-mail er påkrævet</value>
+  </data>
+  <data name="confirmPassword_Required" xml:space="preserve">
+    <value>Bekræft Password kræves</value>
+  </data>
+  <data name="Country_Required" xml:space="preserve">
+    <value>Landet er påkrævet</value>
+  </data>
+  <data name="CultureManagementSuccess" xml:space="preserve">
+    <value>Kultur forvaltningen succes</value>
+  </data>
+  <data name="CurrenctPasswordIncorrect" xml:space="preserve">
+    <value>Aktuelle adgangskode er forkert</value>
+  </data>
+  <data name="CustomField_CommaListInts" xml:space="preserve">
+    <value>{0} skal være en kommasepareret liste over hele tal</value>
+  </data>
+  <data name="CustomField_ConvertBoolean" xml:space="preserve">
+    <value>{0} skal være sandt eller falsk</value>
+  </data>
+  <data name="CustomField_ConvertDateTime" xml:space="preserve">
+    <value>{0} skal være en gyldig dato/klokkeslæt</value>
+  </data>
+  <data name="CustomField_ConvertDecimal" xml:space="preserve">
+    <value>{0} skal være et tal</value>
+  </data>
+  <data name="CustomField_ConvertInteger" xml:space="preserve">
+    <value>{0} skal være et tal</value>
+  </data>
+  <data name="CustomField_GTZero" xml:space="preserve">
+    <value>{0} skal være større end nul</value>
+  </data>
+  <data name="CustomField_InvalidValue" xml:space="preserve">
+    <value>{0} er ikke en af de tilladte værdier</value>
+  </data>
+  <data name="CustomField_MaxLength" xml:space="preserve">
+    <value>{0} er for lang</value>
+  </data>
+  <data name="CustomField_MinLength" xml:space="preserve">
+    <value>{0} er for kort</value>
+  </data>
+  <data name="CustomField_Missing" xml:space="preserve">
+    <value>{0} er påkrævet</value>
+  </data>
+  <data name="CustomField_NonNegative" xml:space="preserve">
+    <value>{0} må ikke være negativ</value>
+  </data>
+  <data name="CustomField_Required" xml:space="preserve">
+    <value>{0} er påkrævet</value>
+  </data>
+  <data name="CustomField_TooLow" xml:space="preserve">
+    <value>{0} er for lav</value>
+  </data>
+  <data name="Default_ConvertBoolean" xml:space="preserve">
+    <value>Standardværdien skal være sandt eller falsk</value>
+  </data>
+  <data name="Default_ConvertDateTime" xml:space="preserve">
+    <value>Standardværdien skal være en gyldig dato og klokkeslæt</value>
+  </data>
+  <data name="Default_ConvertDecimal" xml:space="preserve">
+    <value>Standardværdien skal være et tal</value>
+  </data>
+  <data name="Default_ConvertInteger" xml:space="preserve">
+    <value>Standardværdien skal være et tal</value>
+  </data>
+  <data name="Description_Length_0_Ignore_to_1000_Inclusive" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Description_Length_1_Inclusive_to_0_Ignore" xml:space="preserve">
+    <value>Beskrivelse skal være mindst 1 tegn</value>
+  </data>
+  <data name="Description_Length_1_Inclusive_to_1_Ignore" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Description_Length_1_Inclusive_to_200_Inclusive" xml:space="preserve">
+    <value>Beskrivelse skal være mellem 1 og 200 tegn</value>
+  </data>
+  <data name="Description_Length_3_Inclusive_to_200_Inclusive" xml:space="preserve">
+    <value>Beskrivelse skal være mellem 3 og 200 tegn</value>
+  </data>
+  <data name="Description_Required" xml:space="preserve">
+    <value>Beskrivelse er påkrævet</value>
+  </data>
+  <data name="DisplayOrder_ConvertInteger" xml:space="preserve">
+    <value>Visningsrækkefølgen skal være et tal</value>
+  </data>
+  <data name="DisplayOrder_Required" xml:space="preserve">
+    <value>Visningsrækkefølgen er påkrævet</value>
+  </data>
+  <data name="DuplicateShippingMethod" xml:space="preserve">
+    <value>Dublere Forsendelsesmetode</value>
+  </data>
+  <data name="Duration_Required" xml:space="preserve">
+    <value>Varighed er påkrævet</value>
+  </data>
+  <data name="Email_Exists" xml:space="preserve">
+    <value>E-mail-adressen findes allerede</value>
+  </data>
+  <data name="Email_Invalid" xml:space="preserve">
+    <value>Email adressen vises at være ugyldig</value>
+  </data>
+  <data name="Email_Length_3_Inclusive_to_500_Inclusive" xml:space="preserve">
+    <value>Email adressen skal være mellem 3 og 500 tegn</value>
+  </data>
+  <data name="Email_Required" xml:space="preserve">
+    <value>E-mail-adresse er påkrævet</value>
+  </data>
+  <data name="EndDateTimeMustBeInTheFuture" xml:space="preserve">
+    <value>Slutdato/klokkeslæt skal være i fremtiden</value>
+  </data>
+  <data name="EndDate_ConvertDateTime" xml:space="preserve">
+    <value>Slutdato skal være en gyldig dato-værdi</value>
+  </data>
+  <data name="EndDate_Required" xml:space="preserve">
+    <value>Slutdato er påkrævet</value>
+  </data>
+  <data name="EndTime_ConvertDateTime" xml:space="preserve">
+    <value>Sluttidspunktet skal være en gyldig tidsværdi</value>
+  </data>
+  <data name="EndTime_Required" xml:space="preserve">
+    <value>Sluttidspunkt er påkrævet</value>
+  </data>
+  <data name="ExpirationMonth_Range_1_Inclusive_to_12_Inclusive" xml:space="preserve">
+    <value>Udløbsmåneden skal være et heltal mellem 1 og 12</value>
+  </data>
+  <data name="ExpirationMonth_Required" xml:space="preserve">
+    <value>Udløbsmåneden er påkrævet</value>
+  </data>
+  <data name="ExpirationYear_Range_2010_Inclusive_to_2070_Inclusive" xml:space="preserve">
+    <value>Udløb år skal være et heltal mellem 2010 og 2070</value>
+  </data>
+  <data name="ExpirationYear_Required" xml:space="preserve">
+    <value>Udløb år kræves</value>
+  </data>
+  <data name="FieldNotExist" xml:space="preserve">
+    <value>Felt findes ikke</value>
+  </data>
+  <data name="FirstName_Length_1_Inclusive_to_0_Ignore" xml:space="preserve">
+    <value>Fornavn skal være mindst 1 tegn</value>
+  </data>
+  <data name="FirstName_Length_1_Inclusive_to_200_Inclusive" xml:space="preserve">
+    <value>Fornavn skal være mindre end 200 tegn</value>
+  </data>
+  <data name="FirstName_Required" xml:space="preserve">
+    <value>Fornavn er påkrævet</value>
+  </data>
+  <data name="FixedPriceChanged" xml:space="preserve">
+    <value>Notering ændret, prøv igen</value>
+  </data>
+  <data name="FixedPrice_ConvertDecimal" xml:space="preserve">
+    <value>Fast pris skal være et tal</value>
+  </data>
+  <data name="FixedPrice_TooLow" xml:space="preserve">
+    <value>Fast pris er for lav</value>
+  </data>
+  <data name="FormatString_Required" xml:space="preserve">
+    <value>Formatstreng er påkrævet</value>
+  </data>
+  <data name="IllegalNoLanguages" xml:space="preserve">
+    <value>Du skal aktivere mindst ét sprog.</value>
+  </data>
+  <data name="IllegalSiteCultureForLanguages" xml:space="preserve">
+    <value>Standard-webstedet kultur er relateret til et af de sprog, du har forsøgt at deaktivere.  Ændre standard-Webstedet Kultur passer en aktiverede sprog først.</value>
+  </data>
+  <data name="InvalidDisplayOrderValue" xml:space="preserve">
+    <value>Ugyldig visningsrækkefølgen</value>
+  </data>
+  <data name="InvalidShippingMethodName" xml:space="preserve">
+    <value>Ugyldig Shipping Metodenavn</value>
+  </data>
+  <data name="LastName_Length_1_Inclusive_to_0_Ignore" xml:space="preserve">
+    <value>Sidste navn skal være mindst 1 tegn</value>
+  </data>
+  <data name="LastName_Length_1_Inclusive_to_200_Inclusive" xml:space="preserve">
+    <value>Sidste navn skal være mindre end 200 tegn</value>
+  </data>
+  <data name="LastName_Required" xml:space="preserve">
+    <value>Sidste navn er påkrævet</value>
+  </data>
+  <data name="LicenceInvalid" xml:space="preserve">
+    <value>Licensen er ugyldig.  Kontakt administratoren af webstedet for yderligere oplysninger.</value>
+  </data>
+  <data name="LinkURI_Required" xml:space="preserve">
+    <value>Et banner link er påkrævet</value>
+  </data>
+  <data name="ListingIDMissing" xml:space="preserve">
+    <value>Mangler liste-ID</value>
+  </data>
+  <data name="ListingId_ConvertInteger" xml:space="preserve">
+    <value>Notering ID skal være et tal</value>
+  </data>
+  <data name="ListingId_Missing" xml:space="preserve">
+    <value>Notering ID mangler</value>
+  </data>
+  <data name="ListingNotFound" xml:space="preserve">
+    <value>Notering blev ikke fundet</value>
+  </data>
+  <data name="LoginFailed" xml:space="preserve">
+    <value>Login mislykkedes, brugernavnet eller adgangskoden er forkert</value>
+  </data>
+  <data name="LowerBoundInclusive_ConvertDecimal" xml:space="preserve">
+    <value>Nedre grænse skal være et tal</value>
+  </data>
+  <data name="LowerBoundInclusive_GTEZero" xml:space="preserve">
+    <value>Nedre grænse skal være nul eller større</value>
+  </data>
+  <data name="LowerBoundInclusive_Required" xml:space="preserve">
+    <value>Nedre grænse er påkrævet</value>
+  </data>
+  <data name="MaxImagesExceeded" xml:space="preserve">
+    <value>Du har overskredet det maksimale antal billeder.</value>
+  </data>
+  <data name="Minutes_ConvertInteger" xml:space="preserve">
+    <value>Minutter skal være et tal</value>
+  </data>
+  <data name="Minutes_GTZero" xml:space="preserve">
+    <value>Minutter skal være større end nul</value>
+  </data>
+  <data name="Minutes_Required" xml:space="preserve">
+    <value>Minutter er påkrævet</value>
+  </data>
+  <data name="MissingPaymentProviderForIPN" xml:space="preserve">
+    <value>Manglende betaling provider til IPN</value>
+  </data>
+  <data name="MustAgreeToAgreements" xml:space="preserve">
+    <value>Du skal acceptere aftalerne</value>
+  </data>
+  <data name="Name_Required" xml:space="preserve">
+    <value>Der kræves et navn</value>
+  </data>
+  <data name="PasswordAnswerRequiresPasswordQuestion" xml:space="preserve">
+    <value>Da du har angivet en adgangskode svar, er adgangskodespørgsmål påkrævet</value>
+  </data>
+  <data name="PasswordMissing" xml:space="preserve">
+    <value>Adgangskoden er manglende</value>
+  </data>
+  <data name="PasswordQuestionRequiresPasswordAnswer" xml:space="preserve">
+    <value>Da du leverede en adgangskodespørgsmål, der adgangskode svar kræves</value>
+  </data>
+  <data name="Password_Length_6_Inclusive_to_100_Inclusive" xml:space="preserve">
+    <value>Adgangskode skal indeholde mellem 6 og 100 tegn</value>
+  </data>
+  <data name="Password_Required" xml:space="preserve">
+    <value>Der kræves adgangskode</value>
+  </data>
+  <data name="PayPalEmailRequiredForAcceptPayPal" xml:space="preserve">
+    <value>Du skal angive en PayPal Email for at angive acceptere PayPal betalinger</value>
+  </data>
+  <data name="PayPal_Email_Invalid" xml:space="preserve">
+    <value>PayPal Email adresse synes at være ugyldig</value>
+  </data>
+  <data name="PriceHigh_ConvertDecimal" xml:space="preserve">
+    <value>Pris høj skal være et tal</value>
+  </data>
+  <data name="PriceLow_ConvertDecimal" xml:space="preserve">
+    <value>Pris lav skal være et tal</value>
+  </data>
+  <data name="Price_ConvertDecimal" xml:space="preserve">
+    <value>Prisen skal være et tal</value>
+  </data>
+  <data name="Price_GTZero" xml:space="preserve">
+    <value>Prisen skal være større end nul</value>
+  </data>
+  <data name="Price_Required" xml:space="preserve">
+    <value>Prisen er påkrævet</value>
+  </data>
+  <data name="QuantityTooHigh" xml:space="preserve">
+    <value>Mængde skal være et tal lig med eller mindre end det tilgængelige antal</value>
+  </data>
+  <data name="Quantity_ConvertInteger" xml:space="preserve">
+    <value>Mængde skal være et tal lig med eller mindre end det tilgængelige antal</value>
+  </data>
+  <data name="Quantity_GTZero" xml:space="preserve">
+    <value>Mængde skal være større end nul</value>
+  </data>
+  <data name="Quantity_Required" xml:space="preserve">
+    <value>Mængde er påkrævet</value>
+  </data>
+  <data name="Rating_Missing" xml:space="preserve">
+    <value>Rating er påkrævet</value>
+  </data>
+  <data name="Rating_Required" xml:space="preserve">
+    <value>Rating er påkrævet</value>
+  </data>
+  <data name="ReservePrice_ConvertDecimal" xml:space="preserve">
+    <value>Reserve pris skal være et tal</value>
+  </data>
+  <data name="ReservePrice_TooLow" xml:space="preserve">
+    <value>Reserve pris er for lav</value>
+  </data>
+  <data name="SelectCategoryAndListingType" xml:space="preserve">
+    <value>Vælg kategori og notering Type</value>
+  </data>
+  <data name="shippingAmountNotNumeric" xml:space="preserve">
+    <value>Shipping beløb skal være numerisk</value>
+  </data>
+  <data name="StartDate_ConvertDateTime" xml:space="preserve">
+    <value>Startdatoen skal være en gyldig dato-værdi</value>
+  </data>
+  <data name="StartDate_Required" xml:space="preserve">
+    <value>Startdato er påkrævet</value>
+  </data>
+  <data name="StartTime_ConvertDateTime" xml:space="preserve">
+    <value>Starttidspunkt skal være en gyldig tidsværdi</value>
+  </data>
+  <data name="StartTime_Required" xml:space="preserve">
+    <value>Starttidspunkt er påkrævet</value>
+  </data>
+  <data name="StateRegion_Length_1_Inclusive_to_0_Ignore" xml:space="preserve">
+    <value>Stat/Region skal være mindst 1 tegn</value>
+  </data>
+  <data name="StateRegion_Length_1_Inclusive_to_200_Inclusive" xml:space="preserve">
+    <value>Stat/Region skal være mellem 1 og 200 tegn</value>
+  </data>
+  <data name="Street1_Length_1_Inclusive_to_0_Ignore" xml:space="preserve">
+    <value>Street Line 1 skal være mindst 1 tegn</value>
+  </data>
+  <data name="Street1_Length_1_Inclusive_to_200_Inclusive" xml:space="preserve">
+    <value>Street Line 1 skal være mellem 1 og 200 tegn</value>
+  </data>
+  <data name="Subject_Length_3_Inclusive_to_200_Inclusive" xml:space="preserve">
+    <value>Emnet skal være mellem 3 og 200 tegn</value>
+  </data>
+  <data name="Title_Length_1_Inclusive_to_200_Inclusive" xml:space="preserve">
+    <value>Titel skal være mellem 1 og 200 tegn</value>
+  </data>
+  <data name="Title_Length_1_Inclusive_to_80_Inclusive" xml:space="preserve">
+    <value>Titel skal være mellem 1 og 80 tegn</value>
+  </data>
+  <data name="Title_Required" xml:space="preserve">
+    <value>Titlen er påkrævet</value>
+  </data>
+  <data name="UpperBoundExclusive_ConvertDecimal" xml:space="preserve">
+    <value>Øvre grænse skal være et tal</value>
+  </data>
+  <data name="UpperBoundExclusive_GTEZero" xml:space="preserve">
+    <value>Øvre grænse skal være nul eller større</value>
+  </data>
+  <data name="UpperBoundExclusive_Required" xml:space="preserve">
+    <value>Øvre grænse er påkrævet</value>
+  </data>
+  <data name="UserIsNotApproved" xml:space="preserve">
+    <value>Din konto er ikke blevet godkendt endnu.</value>
+  </data>
+  <data name="UserIsNotVerified" xml:space="preserve">
+    <value>Din konto er ikke verificeret.  Kontroller din e-mail, og følg vejledningen.</value>
+  </data>
+  <data name="UserNameMissing" xml:space="preserve">
+    <value>Bruger navn mangler</value>
+  </data>
+  <data name="UserName_Exists" xml:space="preserve">
+    <value>Brugernavnet findes allerede</value>
+  </data>
+  <data name="UserName_Invalid" xml:space="preserve">
+    <value>Brugernavn er ugyldigt</value>
+  </data>
+  <data name="UserName_Length_1_Inclusive_to_50_Inclusive" xml:space="preserve">
+    <value>Brugernavn skal være mindre end 50 tegn</value>
+  </data>
+  <data name="UserNotExist" xml:space="preserve">
+    <value>Brugeren findes ikke</value>
+  </data>
+  <data name="ValidFields_Required" xml:space="preserve">
+    <value>Gyldige felter er krævet</value>
+  </data>
+  <data name="Value_ConvertDecimal" xml:space="preserve">
+    <value>Værdien skal være et tal</value>
+  </data>
+  <data name="Value_GTEZero" xml:space="preserve">
+    <value>Værdien skal være nul eller større</value>
+  </data>
+  <data name="Value_Required" xml:space="preserve">
+    <value>Værdi er påkrævet</value>
+  </data>
+  <data name="ZipPostal_Length_1_Inclusive_to_0_Ignore" xml:space="preserve">
+    <value>ZIP/Postal skal være mindst 1 tegn</value>
+  </data>
+  <data name="ZipPostal_Length_1_Inclusive_to_200_Inclusive" xml:space="preserve">
+    <value>ZIP/Postal skal være mellem 1 og 200 tegn</value>
+  </data>
+  <data name="_" xml:space="preserve">
+    <value>!</value>
+  </data>
+</root>
