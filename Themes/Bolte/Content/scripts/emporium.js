@@ -815,9 +815,12 @@
             ]
         };
 
-        var theme = new window.sevenSpikesTheme(themeSettings, dependencies, false);
+        // SevenSpikes theme library is not part of 5.00; only init it if it is present
+        if (typeof window.sevenSpikesTheme === 'function') {
+            var theme = new window.sevenSpikesTheme(themeSettings, dependencies, false);
 
-        theme.init();
+            theme.init();
+        }
 
         groupedButton();
         handleHeaderMenuCategories();
@@ -826,8 +829,6 @@
         handleClearCartButton();
         updateCartMobiile();
         handleLastActiveCheckoutStep();
-        handleHomePageFeaturedProductsCarousel();
-        handleHomePageBestsellerProductsCarousel();
         setMaxHeightOnMobile('.header-menu');
         setMaxHeightOnMobile('.mobile-flyout-wrapper .flyout-cart-scroll-area', '.close-side-menu');
         setMaxHeightOnMobile('.header-menu .sublist-wrap');
@@ -849,11 +850,6 @@
             accountPageColumns();
         });
 
-        $(document).on("quickTabsRefreshedTab", function () {
-
-            handleExpand(".write-review .field-validation-error", ".write-review-collapse", ".write-review > .title");
-        });
-        
         function groupedButton() {
 
             if (!$('.product-variant-line').length) {
@@ -936,8 +932,6 @@
                 if ($('.shopping-cart-link .ico-cart').length && windowWidth < 1025) {
 
                     $('.shopping-cart-link .ico-cart').remove();
-
-                    $(document).trigger('detachElement.theme', ['#topcartlink .ico-cart', '.responsive-nav-wrapper .shopping-cart-link']);
                 }
             });
         }
@@ -985,65 +979,6 @@
             }).fail(function () {
                 window.location.href = loginUrl;
             });
-        }
-
-        function handleHomePageFeaturedProductsCarousel() {
-            var featuredProductsCarousel = $('.product-grid.home-page-product-grid .item-grid').not('.jCarouselMainWrapper .product-grid.home-page-product-grid .item-grid');
-
-            if (featuredProductsCarousel.length === 0) {
-                return;
-            }
-
-            initializeSlickCarousel(featuredProductsCarousel);
-        }
-
-        function handleHomePageBestsellerProductsCarousel() {
-            var bestsellerProductsCarousel = $('.product-grid.bestsellers .item-grid').not('.jCarouselMainWrapper .product-grid.bestsellers .item-grid');;
-
-            if (bestsellerProductsCarousel.length === 0) {
-                return;
-            }
-
-            initializeSlickCarousel(bestsellerProductsCarousel);
-        }
-
-        function initializeSlickCarousel(productsContainter) {
-            productsContainter.on('init', function () {
-                $.event.trigger({ type: "newProductsAddedToPageEvent" });
-            });
-
-            var isRtl = $("html").attr("dir") == "rtl";
-
-            productsContainter.slick({
-                rtl: isRtl,
-                infinite: true,
-                rows: 2,
-                slidesToShow: 4,
-                slidesToScroll: 1,
-                arrows: true,
-                respondTo: 'slider',
-                easing: "swing",
-                draggable: false,
-                pauseOnHover: true,
-                responsive: getHomePageCarouselResponsiveSettings()
-            });
-        }
-
-        function getHomePageCarouselResponsiveSettings() {
-            var responsiveBreakpointsObj = {};
-
-            if ($('#home-page-carousel-breakpoints').length == 0|| !$('#home-page-carousel-breakpoints').val()) {
-                return responsiveBreakpointsObj;
-            }
-
-            try {
-                responsiveBreakpointsObj = JSON.parse($('#home-page-carousel-breakpoints').val());
-            }
-            catch (e) {
-                console.log('Invalid home page slider responsive breakpoints setting value! (EmporiumThemeSettings.ResponsiveBreakpointsForHomePageProducts)');
-            }
-
-            return responsiveBreakpointsObj;
         }
 
         //This function is written in a way that allows it to be used in other themes if needed
