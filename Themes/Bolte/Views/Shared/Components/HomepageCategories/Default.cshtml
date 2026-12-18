@@ -1,0 +1,93 @@
+﻿@model IList<CategoryModel>
+
+@if (Model.Count > 0)
+{
+    <div class="category-grid home-page-category-grid">
+        <div class="item-grid col-lg-9">
+            @foreach (var item in Model)
+            {
+                <div class="item-box">
+                    <div class="category-item">
+                        <div class="picture">
+                            <a href="@Url.RouteUrl("Category", new { SeName = item.SeName })" title="@item.PictureModel.Title">
+                                <img alt="@item.PictureModel.AlternateText" src="@item.PictureModel.ImageUrl" title="@item.PictureModel.Title" width="370" height="205" />
+                            </a>
+                        </div>
+                        <h2 class="title">
+                            <a href="@Url.RouteUrl("Category", new { SeName = item.SeName })" title="@item.PictureModel.Title">
+                                @item.Name
+                            </a>
+                        </h2>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="item-grid col-lg-3">
+            <div class="corned-tab-business-hours-frontpage">
+                <h4>Åbningstider</h4>
+            </div>
+            <div class="business-hours">
+                <table class="table opening-hours">
+                    <tr>
+                        <td>Mandag</td>
+                        <td>8:00-16:00</td>
+                    </tr>
+                    <tr>
+                        <td>Tirsdag</td>
+                        <td>8:00-16:00</td>
+                    </tr>
+                    <tr>
+                        <td>Onsdag</td>
+                        <td>8:00-16:00</td>
+                    </tr>
+                    <tr>
+                        <td>Torsdag</td>
+                        <td>8:00-16:00</td>
+                    </tr>
+                    <tr>
+                        <td>Fredag</td>
+                        <td>8:00-13:00</td>
+                    </tr>
+                    <tr>
+                        <td>Lørdag</td>
+                        <td>Lukket</td>
+                    </tr>
+                    <tr>
+                        <td>Søndag</td>
+                        <td>Lukket</td>
+                    </tr>
+                </table>
+                <div class="service">
+                    <h3 class="text-center closed">VAGT/SERVICE TLF EFTER LUK <br></h3><h1 class="todayPhone text-center">+45 75154999</h1>
+                </div>
+
+            </div>
+            <div class="widget-block">
+                <div class="corned-tab-customerservice-frontpage">
+                    <h4>Kundeservice</h4>
+                </div>
+                <div class="blue-box">
+                    <div>
+                        <p>Har du spørgsmål, brug for vejledning eller rådgivning?</p>
+                        <strong class="contact-info">Ring <a class="phone" href="tel:75154999">75 15 49 99</a></strong>
+
+                        <p>Vi sidder klar til at hjælpe dig!</p>
+                    </div>
+
+
+                    <a href="mailto:info@bolte.dk" class="btn email">  <span>Send os en mail</span><i class="fal fa-paper-plane position-icon-frontpage"></i> </a>
+
+                    
+                    <a href="https://www.google.dk/maps/place/Bolte.dk/@@55.4761275,8.4265743,17z/data=!3m1!4b1!4m5!3m4!1s0x464b2101a3c117a5:0xd39f7b5c699c5024!8m2!3d55.4761275!4d8.428763" class="btn location">
+                        <span>Find os</span>  <i class="fas fa-map-marker-alt position-icon-frontpage"></i>
+                        
+                    </a>
+
+
+                </div>
+            </div>
+
+        </div>
+        </div>
+
+        }

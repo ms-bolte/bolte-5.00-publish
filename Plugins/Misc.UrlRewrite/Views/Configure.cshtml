@@ -1,0 +1,598 @@
+﻿@model ConfigurationModel;
+@using Nop.Plugin.Misc.UrlRewrite.Models
+@using Microsoft.AspNetCore.Routing
+@using Nop.Web.Framework.UI
+@inject Nop.Core.Domain.Common.AdminAreaSettings adminAreaSettings
+@using Nop.Web.Framework.Models.DataTables
+@{
+    Layout = "_AdminLayout";
+    //active menu item (system name)
+    NopHtml.SetActiveMenuItemSystemName("Plugins.urlRedirect");
+}
+<style>
+    .card-search .form-control{
+        max-width: 100% !important;
+    }
+    .rewrite-import { border-top: 3px solid #3c8dbc; }
+    .rewrite-import .card-header { display: flex; align-items: center; gap: 12px; padding: 18px 22px; }
+    .rewrite-import .import-heading { margin: 0; font-size: 18px; font-weight: 600; }
+    .rewrite-import .import-subtitle { margin: 4px 0 0; color: #626d78; font-size: 13px; }
+    .rewrite-import .import-icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px; background: #eaf4fb; color: #2878a7; flex-shrink: 0; }
+    .rewrite-import .import-dropzone { position: relative; display: block; width: 100%; margin: 0; padding: 30px 20px; border: 2px dashed #b9cbd9; border-radius: 10px; background: #f8fbfe; text-align: center; transition: border-color .15s, background .15s; cursor: pointer; }
+    .rewrite-import .import-dropzone:hover, .rewrite-import .import-dropzone.is-dragging, .rewrite-import .import-dropzone:focus-within { border-color: #2878a7; background: #edf6fc; }
+    .rewrite-import .import-dropzone:focus-within { outline: 3px solid #9ccde9; outline-offset: 3px; }
+    .rewrite-import .import-dropzone.is-busy { opacity: .65; cursor: wait; }
+    .rewrite-import .import-file-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+    .rewrite-import .import-file-input:disabled { cursor: wait; }
+    .rewrite-import .drop-icon { font-size: 28px; color: #3c8dbc; margin-bottom: 12px; }
+    .rewrite-import .drop-title { display: block; font-size: 16px; font-weight: 600; color: #263746; }
+    .rewrite-import .drop-caption { display: block; margin-top: 6px; font-size: 13px; font-weight: 400; color: #626d78; }
+    .rewrite-import .browse-label { color: #20668f; text-decoration: underline; }
+    .rewrite-import .import-selected { display: flex; align-items: center; gap: 12px; padding: 13px 15px; margin-top: 14px; border: 1px solid #dce5ec; border-radius: 8px; background: #fff; }
+    .rewrite-import .file-details { flex: 1; min-width: 0; }
+    .rewrite-import .file-name { display: block; overflow-wrap: anywhere; font-weight: 600; }
+    .rewrite-import .file-size { color: #626d78; font-size: 12px; }
+    .rewrite-import .import-guide { height: 100%; border-radius: 10px; padding: 20px; background: #f4f6f9; }
+    .rewrite-import .import-guide h3 { font-size: 14px; font-weight: 600; margin: 0 0 12px; }
+    .rewrite-import .import-guide p { color: #596674; font-size: 13px; margin-bottom: 12px; }
+    .rewrite-import .import-guide code { display: block; padding: 10px; border: 1px solid #e0e5eb; border-radius: 6px; color: #35475a; background: #fff; overflow-wrap: anywhere; margin-bottom: 12px; }
+    .rewrite-import .import-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+    .rewrite-import .import-actions small { color: #626d78; }
+    .rewrite-import .import-progress { margin-top: 18px; padding: 18px; border: 1px solid #cde2f0; border-radius: 8px; background: #f3f9fd; }
+    .rewrite-import .progress-heading { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; color: #245d7e; }
+    .rewrite-import .progress-heading strong { flex: 1; }
+    .rewrite-import .progress { height: 7px; border-radius: 6px; background: #dce9f2; }
+    .rewrite-import .progress-description { font-size: 13px; color: #526a7c; margin: 10px 0 0; }
+    .rewrite-import .import-result { display: flex; align-items: flex-start; gap: 10px; margin: 18px 0 0; border-radius: 8px; overflow-wrap: anywhere; }
+    .rewrite-import .import-result > i { margin-top: 4px; }
+    .rewrite-import .import-skipped { margin-top: 14px; }
+    .rewrite-import .import-skipped h3 { font-size: 14px; font-weight: 600; margin: 0 0 8px; }
+    .rewrite-import .import-skipped .table-scroll { max-height: 340px; overflow: auto; border: 1px solid #dce5ec; border-radius: 8px; background: #fff; }
+    .rewrite-import .import-skipped table { margin: 0; }
+    .rewrite-import .import-skipped thead th { position: sticky; top: 0; z-index: 1; background: #f4f6f9; border-top: 0; white-space: nowrap; }
+    .rewrite-import .import-skipped td, .rewrite-import .import-skipped th { font-size: 13px; overflow-wrap: anywhere; vertical-align: top; }
+    .rewrite-import .import-skipped .cell-line { text-align: right; white-space: nowrap; color: #626d78; }
+    .rewrite-import .import-skipped .cell-reason { min-width: 220px; }
+    .rewrite-import .import-skipped .skipped-more { margin: 8px 0 0; font-size: 13px; color: #626d78; }
+    .rewrite-import [hidden] { display: none !important; }
+    @@media (prefers-reduced-motion: reduce) {
+        .rewrite-import .fa-spin, .rewrite-import .progress-bar-animated { animation: none !important; }
+        .rewrite-import .import-dropzone, .rewrite-import .progress-bar { transition: none; }
+    }
+</style>
+<div class="content-header clearfix">
+    <h1 class="float-left">
+        @T("Plugins.Misc.UrlRewrite.PluginTitle")
+    </h1>
+    <div class="float-right">
+        <a class="btn btn-success" href="@Url.Action("Export", "MiscUrlRewrite")">
+            <i class="fas fa-download"></i> Export CSV
+        </a>
+        <button type="button" id="delete-selected" class="btn btn-danger ml-2" disabled>
+            <i class="far fa-trash-can"></i> Delete selected <span id="delete-selected-count" class="badge badge-light">0</span>
+        </button>
+    </div>
+</div>
+<section class="content">
+    <div class="container-fluid">
+        <div class="card card-default rewrite-import">
+            <div class="card-header">
+                <span class="import-icon" aria-hidden="true"><i class="fas fa-file-upload"></i></span>
+                <div>
+                    <h2 class="import-heading">Import URL rewrite rules</h2>
+                    <p class="import-subtitle">Add new redirects or update existing rules from a CSV file.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <form id="import-url-rewrites" asp-controller="MiscUrlRewrite" asp-action="Import" method="post" enctype="multipart/form-data" aria-busy="false">
+                    <div class="row">
+                        <div class="col-lg-8 mb-3 mb-lg-0">
+                            <label for="importFile" id="import-dropzone" class="import-dropzone">
+                                <i class="fas fa-cloud-upload-alt drop-icon" aria-hidden="true"></i>
+                                <span class="drop-title">Drop your CSV file here</span>
+                                <span class="drop-caption">or <span class="browse-label">browse files</span> on your computer</span>
+                                <span class="drop-caption" id="import-file-help">One .csv file · Maximum 10 MB</span>
+                                <input type="file" class="import-file-input" id="importFile" name="importFile" accept=".csv,text/csv" aria-label="Choose a CSV file" aria-describedby="import-file-help" />
+                            </label>
+                            <div id="import-selected" class="import-selected" hidden>
+                                <span class="import-icon" aria-hidden="true"><i class="fas fa-file-csv"></i></span>
+                                <div class="file-details"><span id="import-file-name" class="file-name"></span><span id="import-file-size" class="file-size"></span></div>
+                                <button type="button" id="import-remove" class="btn btn-sm btn-outline-secondary" aria-label="Remove selected CSV file"><i class="fas fa-times" aria-hidden="true"></i> Remove</button>
+                            </div>
+                            <div class="import-actions">
+                                <small id="import-ready" role="status">Choose a file to get started.</small>
+                                <button type="submit" id="import-submit" class="btn btn-primary" disabled><i class="fas fa-upload mr-1" aria-hidden="true"></i> Import rules</button>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <aside class="import-guide" aria-label="CSV format guidance">
+                                <h3><i class="fas fa-info-circle mr-1" aria-hidden="true"></i> Prepare your file</h3>
+                                <p>Start with an exported CSV and keep these column headers:</p>
+                                <code>Url,DistUrl,RedirectTypes,StoreId</code>
+                                <p>Use <strong>301</strong> for permanent redirects or <strong>302</strong> for temporary redirects.</p>
+                                <p><strong>StoreId</strong> is optional. Leave it blank or use <strong>0</strong> to apply a rule to all stores, or copy a store's ID from an export to limit the rule to that store.</p>
+                                <p>A rule is keyed by its store and source URL, so an existing rule for the same store is updated and new ones are added. If a key appears more than once, the last entry wins.</p>
+                                <p class="mb-0">Rows that cannot be imported are skipped and listed with the reason, so the rest of the file still goes in. Only a problem with the file itself — a missing column, or the wrong encoding — stops the whole import.</p>
+                            </aside>
+                        </div>
+                    </div>
+                </form>
+                <div id="import-progress" class="import-progress" hidden>
+                    <div class="progress-heading" role="status" aria-live="polite">
+                        <i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i><strong id="import-progress-title">Uploading CSV</strong><span id="import-percent" aria-hidden="true">0%</span>
+                    </div>
+                    <div class="progress"><div id="import-progress-bar" class="progress-bar" role="progressbar" aria-label="CSV upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="width: 0%"></div></div>
+                    <p id="import-progress-description" class="progress-description">Sending your file. Keep this page open.</p>
+                </div>
+                <div id="import-result" class="import-result" role="status" aria-live="polite" hidden><i id="import-result-icon" aria-hidden="true"></i><div><strong id="import-result-title"></strong><div id="import-result-message"></div></div></div>
+                <div id="import-skipped" class="import-skipped" hidden>
+                    <h3><i class="fas fa-list-ul mr-1" aria-hidden="true"></i> Skipped rows</h3>
+                    <div class="table-scroll">
+                        <table class="table table-sm table-striped mb-0">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Line</th>
+                                    <th scope="col">URL</th>
+                                    <th scope="col">Destination URL</th>
+                                    <th scope="col">Redirect</th>
+                                    <th scope="col">Store</th>
+                                    <th scope="col">Why it was skipped</th>
+                                </tr>
+                            </thead>
+                            <tbody id="import-skipped-rows"></tbody>
+                        </table>
+                    </div>
+                    <p id="import-skipped-more" class="skipped-more" hidden></p>
+                </div>
+            </div>
+        </div>
+        <script>
+            $(function () {
+                var selectedFile = null;
+                var busy = false;
+                var input = $('#importFile');
+                var dropzone = $('#import-dropzone');
+                var button = $('#import-submit');
+                var progressBar = $('#import-progress-bar');
+
+                //'success' | 'warning' | 'danger' — warning is an import that ran but skipped rows
+                function showResult(level, title, message) {
+                    var icons = { success: 'fas fa-check-circle', warning: 'fas fa-triangle-exclamation', danger: 'fas fa-exclamation-circle' };
+                    $('#import-result').prop('hidden', false).removeClass('alert-success alert-warning alert-danger').addClass('alert alert-' + level);
+                    $('#import-result-icon').attr('class', icons[level]);
+                    $('#import-result-title').text(title);
+                    $('#import-result-message').text(message);
+                }
+
+                //every value here came out of the uploaded file, so build the cells as text nodes and
+                //never as concatenated HTML
+                function renderSkipped(rows, total) {
+                    var body = $('#import-skipped-rows').empty();
+                    if (!rows || !rows.length) {
+                        $('#import-skipped').prop('hidden', true);
+                        return;
+                    }
+                    $.each(rows, function (index, row) {
+                        var store = !row.StoreId || row.StoreId === '0' ? 'All stores' : row.StoreId;
+                        $('<tr>')
+                            .append($('<td>').addClass('cell-line').text(row.Line > 0 ? row.Line : '—'))
+                            .append($('<td>').text(row.Url || ''))
+                            .append($('<td>').text(row.DistUrl || ''))
+                            .append($('<td>').text(row.RedirectTypes || ''))
+                            .append($('<td>').text(store))
+                            .append($('<td>').addClass('cell-reason').text(row.Reason || ''))
+                            .appendTo(body);
+                    });
+                    $('#import-skipped-more').prop('hidden', total <= rows.length)
+                        .text('… and ' + (total - rows.length) + ' more skipped rows.');
+                    $('#import-skipped').prop('hidden', false);
+                }
+
+                function selectFile(file) {
+                    selectedFile = null;
+                    $('#import-selected').prop('hidden', true);
+                    $('#import-result').prop('hidden', true);
+                    $('#import-skipped').prop('hidden', true);
+                    button.prop('disabled', true);
+                    $('#import-ready').text('Choose a file to get started.');
+                    if (!file) return;
+                    //each failure names the actual problem, so a wrong-extension or empty file is
+                    //never reported as a size problem
+                    if (!/\.csv$/i.test(file.name)) {
+                        input.val('');
+                        showResult('danger', 'Check your file', 'Choose a .csv file.');
+                        return;
+                    }
+                    if (file.size === 0) {
+                        input.val('');
+                        showResult('danger', 'Check your file', 'That file is empty. Choose a non-empty .csv file.');
+                        return;
+                    }
+                    if (file.size > 10 * 1024 * 1024) {
+                        input.val('');
+                        showResult('danger', 'Check your file', 'That file is too large. Choose a .csv file no larger than 10 MB.');
+                        return;
+                    }
+                    selectedFile = file;
+                    $('#import-file-name').text(file.name);
+                    $('#import-file-size').text((file.size < 1024 * 1024 ? Math.max(1, Math.ceil(file.size / 1024)) + ' KB' : (file.size / (1024 * 1024)).toFixed(2) + ' MB') + ' · CSV file');
+                    $('#import-selected').prop('hidden', false);
+                    $('#import-ready').text('File selected. Ready to import.');
+                    button.prop('disabled', false);
+                }
+
+                input.on('change', function () { if (!busy) selectFile(this.files[0]); });
+                $('#import-remove').on('click', function () { if (!busy) { input.val(''); selectFile(null); input.trigger('focus'); } });
+                dropzone.on('dragover', function (event) {
+                    event.preventDefault();
+                    if (!busy) dropzone.addClass('is-dragging');
+                }).on('dragleave', function (event) {
+                    if (!this.contains(event.relatedTarget)) dropzone.removeClass('is-dragging');
+                }).on('drop', function (event) {
+                    event.preventDefault();
+                    dropzone.removeClass('is-dragging');
+                    if (busy) return;
+                    var files = event.originalEvent.dataTransfer.files;
+                    input.val('');
+                    if (files.length !== 1) {
+                        selectFile(null);
+                        showResult('danger', 'Choose one file', 'Import one CSV file at a time.');
+                        return;
+                    }
+                    selectFile(files[0]);
+                });
+
+                function processing() {
+                    $('#import-progress-title').text('Processing rules');
+                    $('#import-percent').text('Please wait');
+                    $('#import-progress-description').text('Validating your CSV and saving rules. Larger files may take a little longer.');
+                    progressBar.css('width', '100%').removeAttr('aria-valuenow').attr('aria-label', 'Processing URL rewrite rules').addClass('progress-bar-striped progress-bar-animated');
+                }
+
+                $('#import-url-rewrites').on('submit', function (event) {
+                    event.preventDefault();
+                    if (busy || !selectedFile) return;
+                    var form = this;
+                    var data = new FormData(form);
+                    data.set('importFile', selectedFile, selectedFile.name);
+                    busy = true;
+                    $(form).attr('aria-busy', 'true');
+                    button.prop('disabled', true);
+                    button.html('<i class="fas fa-circle-notch fa-spin mr-1" aria-hidden="true"></i> Importing…');
+                    input.add('#import-remove').prop('disabled', true);
+                    dropzone.addClass('is-busy');
+                    $('#import-ready').text('Import in progress.');
+                    $('#import-result').prop('hidden', true);
+                    $('#import-skipped').prop('hidden', true);
+                    $('#import-progress').prop('hidden', false);
+                    $('#import-progress-title').text('Uploading CSV');
+                    $('#import-percent').text('0%');
+                    $('#import-progress-description').text('Sending your file. Keep this page open.');
+                    progressBar.removeClass('progress-bar-striped progress-bar-animated').css('width', '0%').attr({ 'aria-valuenow': 0, 'aria-label': 'CSV upload progress' });
+                    var succeeded = false;
+                    var skippedCount = 0;
+                    $.ajax({
+                        url: form.action,
+                        type: 'POST',
+                        data: data,
+                        processData: false,
+                        contentType: false,
+                        xhr: function () {
+                            var xhr = $.ajaxSettings.xhr();
+                            if (xhr.upload) {
+                                xhr.upload.addEventListener('progress', function (event) {
+                                    if (!busy || !event.lengthComputable) return;
+                                    var percent = Math.min(100, Math.round(event.loaded / event.total * 100));
+                                    $('#import-percent').text(percent + '%');
+                                    progressBar.css('width', percent + '%').attr('aria-valuenow', percent);
+                                    if (event.loaded >= event.total) processing();
+                                });
+                                xhr.upload.addEventListener('load', function () { if (busy) processing(); });
+                            }
+                            return xhr;
+                        },
+                        success: function (data) {
+                            if (!data.Result) {
+                                showResult('danger', 'Import needs attention', data.error || 'Unable to confirm the import. Refresh the page and check your rules before trying again.');
+                                return;
+                            }
+                            //the file was read, so anything that could be imported already was; the
+                            //skipped rows are what is left for the admin to fix
+                            var skipped = data.Skipped || [];
+                            var total = data.SkippedTotal || skipped.length;
+                            skippedCount = total;
+                            var imported = (data.Added || 0) + (data.Updated || 0);
+                            renderSkipped(skipped, total);
+                            if (total === 0)
+                                showResult('success', 'Import complete', data.Message);
+                            else if (imported === 0)
+                                showResult('danger', 'Nothing was imported', data.Message);
+                            else
+                                showResult('warning', 'Imported with skipped rows', data.Message);
+                            succeeded = imported > 0;
+                            if (succeeded)
+                                updateTable('#Misc-UrlRewrite-grid');
+                            //keep the file selected when rows were skipped, so a corrected file can be
+                            //dropped straight onto the same form
+                            if (total === 0) {
+                                selectedFile = null;
+                                form.reset();
+                                $('#import-selected').prop('hidden', true);
+                            }
+                        },
+                        error: function (xhr) {
+                            showResult('danger', 'Import could not be completed', xhr.status === 413 ? 'The upload exceeds the server limit. Choose a smaller CSV file.' : 'Unable to confirm the import. Check your connection and refresh the rules list before trying again.');
+                        },
+                        complete: function () {
+                            busy = false;
+                            $(form).attr('aria-busy', 'false');
+                            input.add('#import-remove').prop('disabled', false);
+                            dropzone.removeClass('is-busy');
+                            $('#import-progress').prop('hidden', true);
+                            $('#import-ready').text(succeeded && skippedCount === 0 ? 'You can import another file.' : 'Review the message, then replace your file or try again.');
+                            button.prop('disabled', !selectedFile).html('<i class="fas fa-upload mr-1" aria-hidden="true"></i> Import rules');
+                        }
+                    });
+                });
+            });
+        </script>
+
+        <div class="cards-group">
+            <div class="card card-default">
+                <div class="card-body">
+
+                    <div class="card card-default card-search">
+                        <div class="card-body">
+
+
+                            <div class="row" @(Model.AvailableStores.SelectionIsNotPossible() ? Html.Raw("style=\"display:none\"") : null)>
+                                <div class="col-md-12">
+                                    <div class="form-group row">
+                                        <div class="col-md-3">
+                                            <nop-label asp-for="SearchStoreId" />
+                                        </div>
+                                        <div class="col-md-9">
+                                            <nop-select asp-for="SearchStoreId" asp-items="Model.AvailableStores" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group row">
+                                        <div class="col-md-3">
+                                            <nop-label asp-for="Search" />
+                                        </div>
+                                        <div class="col-md-9">
+                                            <nop-editor asp-for="Search"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="text-center col-12">
+                                    <button type="button" id="search-list" class="btn btn-primary btn-search">
+                                        <i class="fas fa-search"></i>
+                                        @T("Admin.Common.Search")
+                                    </button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="cards-group">
+            <div class="card card-default">
+                <div class="card-body">
+
+
+                    @await Html.PartialAsync("Table", new DataTablesModel
+                    {
+                        Name = "Misc-UrlRewrite-grid",
+                                        UrlRead = new DataUrl("UrlRewriteList", "MiscUrlRewrite", null),
+                                        UrlUpdate = new DataUrl("UrlRewriteUpdate", "MiscUrlRewrite", null),
+                                        UrlDelete = new DataUrl("UrlRewriteDelete", "MiscUrlRewrite", null),
+                                        SearchButtonId = "search-list",
+                                        Length = Model.PageSize,
+                                        LengthMenu = Model.AvailablePageSizes,
+                                        Filters = new List<FilterParameter>
+                                        {
+                                        new FilterParameter(nameof(Model.Search)),
+                                        new FilterParameter(nameof(Model.SearchStoreId))
+                                        },
+                                        ColumnCollection = new List<ColumnProperty>
+                                        {
+                                        new ColumnProperty("Id")
+                                        {
+                                        IsMasterCheckBox = true,
+                                        Render = new RenderCheckBox("checkbox_url_rewrites"),
+                                        ClassName = NopColumnClassDefaults.CenterAll,
+                                        Width = "50"
+                                        },
+                                        new ColumnProperty("StoreName")
+                                        {
+                                        Title = T("Plugins.Misc.UrlRewrite.Fields.Store").Text,
+                                        Width = "150",
+                                        Visible = !Model.AvailableStores.SelectionIsNotPossible()
+                                        },
+                                        new ColumnProperty("Url")
+                                        {
+                                        Title = T("Plugins.Misc.UrlRewrite.Fields.Url").Text,
+                                        Width = "300",
+                                        Editable = true,
+                                        EditType = EditType.String
+                                        },
+                                        new ColumnProperty("DistUrl")
+                                        {
+                                        Title = T("Plugins.Misc.UrlRewrite.Fields.DistUrl").Text,
+                                        Width = "300",
+                                        Editable = true,
+                                        EditType = EditType.String
+                                        },
+                                        new ColumnProperty("RedirectTypes")
+                                        {
+                                        Title = T("Plugins.Misc.UrlRewrite.Fields.RedirectTypes").Text,
+                                        Width = "300",
+                                        EditType = EditType.String
+                                        },
+                                        new ColumnProperty("Id")
+                                        {
+                                        Title = T("Admin.Common.Edit").Text,
+                                        Width = "150",
+                                        ClassName =  NopColumnClassDefaults.Button + " column-edit",
+                                        Render = new RenderButtonsInlineEdit()
+                                        }
+                                        ,new ColumnProperty("Id")
+                                        {
+                                        Width = "150",
+                                        ClassName =  NopColumnClassDefaults.Button,
+                                        Render = new RenderButtonRemove(T("Admin.Common.Delete").Text)
+                                        }
+
+                                        }
+                                        })
+                </div>
+            </div>
+
+
+        </div>
+
+        <script>
+            $(function () {
+                var deleteButton = $('#delete-selected');
+                function updateDeleteState() {
+                    $('#delete-selected-count').text(selectedIds.length);
+                    deleteButton.prop('disabled', selectedIds.length === 0);
+                }
+                $('#Misc-UrlRewrite-grid').on('change', 'input.checkboxGroups', updateDeleteState);
+                $('#search-list').on('click', updateDeleteState);
+                deleteButton.on('click', function () {
+                    if (!selectedIds.length || !confirm('Delete ' + selectedIds.length + ' selected URL rewrite rule(s)? This action cannot be undone.'))
+                        return;
+                    var postData = { selectedIds: selectedIds };
+                    addAntiForgeryToken(postData);
+                    deleteButton.prop('disabled', true).html('<i class="fas fa-circle-notch fa-spin"></i> Deleting…');
+                    $.ajax({
+                        type: 'POST',
+                        url: '@Url.Action("UrlRewriteDeleteSelected", "MiscUrlRewrite")',
+                        data: postData,
+                        success: function (data) {
+                            if (data && data.Result) {
+                                selectedIds = [];
+                                updateTable('#Misc-UrlRewrite-grid');
+                                showAlert('urlRewriteDeleteSuccess', data.Message);
+                            } else {
+                                display_nop_error(data);
+                            }
+                        },
+                        error: function (xhr) {
+                            showAlert('urlRewriteDeleteFailed', xhr.responseText || 'Unable to delete the selected rules.');
+                        },
+                        complete: function () {
+                            deleteButton.html('<i class="far fa-trash-can"></i> Delete selected <span id="delete-selected-count" class="badge badge-light">' + selectedIds.length + '</span>');
+                            updateDeleteState();
+                        }
+                    });
+                });
+                updateDeleteState();
+            });
+        </script>
+        <nop-alert asp-alert-id="urlRewriteDeleteSuccess" />
+        <nop-alert asp-alert-id="urlRewriteDeleteFailed" />
+
+
+        <div class="card card-default">
+            <div class="card-header">
+                @T("Admin.Common.AddNewRecord")
+            </div>
+            <div class="card-body">
+                <div class="form-group row" @(Model.AddUrlRewrite.AvailableStores.SelectionIsNotPossible() ? Html.Raw("style=\"display:none\"") : null)>
+                    <div class="col-md-3">
+                        <nop-label asp-for="@Model.AddUrlRewrite.StoreId" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-select asp-for="@Model.AddUrlRewrite.StoreId" asp-items="@Model.AddUrlRewrite.AvailableStores" />
+                        <span asp-validation-for="@Model.AddUrlRewrite.StoreId"></span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="@Model.AddUrlRewrite.Url" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="@Model.AddUrlRewrite.Url" />
+                        <span asp-validation-for="@Model.AddUrlRewrite.Url"></span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="@Model.AddUrlRewrite.DistUrl" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="@Model.AddUrlRewrite.DistUrl" />
+                        <span asp-validation-for="@Model.AddUrlRewrite.DistUrl"></span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="@Model.AddUrlRewrite.RedirectTypes" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-select asp-for="@Model.AddUrlRewrite.RedirectTypes" asp-items="@Model.AddUrlRewrite.AvailableRedirectTypes" />
+                        <span asp-validation-for="@Model.AddUrlRewrite.RedirectTypes"></span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-9 offset-md-3">
+                        <button type="button" id="addUrlRecord" class="btn btn-primary">@T("Admin.Common.AddNewRecord")</button>
+                    </div>
+                </div>
+            </div>
+            <script>
+                $(document).ready(function () {
+                            $('#addUrlRecord').click(function () {
+                                $('#addUrlRecord').attr('disabled', true);
+                        var postData = {
+                                    Url: $("#@Html.IdFor(model => model.AddUrlRewrite.Url)").val(),
+                                    DistUrl: $("#@Html.IdFor(model => model.AddUrlRewrite.DistUrl)").val(),
+                                    RedirectTypes: $("#@Html.IdFor(model => model.AddUrlRewrite.RedirectTypes)").val(),
+                                    StoreId: $("#@Html.IdFor(model => model.AddUrlRewrite.StoreId)").val()
+                        };
+                        addAntiForgeryToken(postData);
+
+                        $.ajax({
+                            cache: false,
+                            type: "POST",
+                             url: "@Html.Raw(Url.Action("UrlRewriteAdd", "MiscUrlRewrite", null))",
+                            data: postData,
+                            success: function (data, textStatus, jqXHR) {
+                                if (data.Result) {
+                                    //reload grid
+                                    updateTable('#Misc-UrlRewrite-grid');
+
+                                    //clear input value
+                                    $("#@Html.IdFor(model => model.AddUrlRewrite.Url)").val('');
+                                    $("#@Html.IdFor(model => model.AddUrlRewrite.DistUrl)").val('');
+                                } else {
+                                    //display errors if returned
+                                    display_nop_error(data);
+                                }
+                            },
+                            complete: function (jqXHR, textStatus) {
+                                        $('#addUrlRecord').attr('disabled', false);
+                            }
+                        });
+                    });
+                });
+            </script>
+        </div>
+
+    </div>
+
+</section>

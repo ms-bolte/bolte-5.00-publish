@@ -1,0 +1,11 @@
+{
+  "Group": "KONGERSLEV FASTENERS ApS",
+  "FriendlyName": "KFA Core",
+  "SystemName": "plugin.kfa.core",
+  "Version": "1.03",
+  "SupportedVersions": [ "5.00" ],
+  "Author": "KONGERSLEV FASTENERS ApS",
+  "DisplayOrder": 1,
+  "FileName": "Nop.Kfa.Plugin.Core.dll",
+  "Description": "Shared 2doit schema: ApiIds mapping table, eliteweb_changelog table and Order.WkSync flag."
+}

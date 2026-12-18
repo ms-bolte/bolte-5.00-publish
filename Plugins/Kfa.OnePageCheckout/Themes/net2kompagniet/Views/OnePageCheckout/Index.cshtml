@@ -1,0 +1,215 @@
+@model OnePageCheckoutPageModel
+@using Nop.Web.Framework.Infrastructure
+@inject Nop.Services.Themes.IThemeContext themeContext
+@inject OnePageCheckoutSettings onePageCheckoutSettings
+
+@*
+    net2kompagniet skin: the layout of the 4.50 (Seven Spikes) checkout on top of this plugin's engine.
+
+    Cart table and totals first, then "Køb mere / Indhent tilbud / Bestil ordre". The address, payment
+    and confirm sections stay hidden until the customer picks order or quote (net2kompagniet.js).
+    The markup reuses the old class names (checkout-form, heading-block, form-row, billing-list,
+    check-list ...) so the theme's existing custom/combine/ka/responsive CSS styles it, as it did in 4.50.
+
+    Every data-checkout-section element, #opc-form, #opc-confirm-dialog and #opc-config are kept
+    exactly as the base Index.cshtml has them - main.js and swap.js depend on them.
+*@
+
+@{
+    var themeName = await themeContext.GetWorkingThemeNameAsync();
+
+    //the theme's checkout layout (breadcrumb, Sparxpres modal), as used by the 4.50 checkout
+    Layout = $"~/Themes/{themeName}/Views/Shared/_ColumnsOneCheckout.cshtml";
+
+    NopHtml.AddTitleParts(T("PageTitle.Checkout").Text);
+    NopHtml.AppendPageCssClassParts("html-real-opc-page");
+    var skinPath = $"~/Plugins/Kfa.OnePageCheckout/Themes/{themeName}/Content";
+
+    NopHtml.AddCssFileParts(Nop2doitOnePageCheckoutDefaults.Assets.BaseCss, excludeFromBundle: true);
+    NopHtml.AddCssFileParts(string.Format(Nop2doitOnePageCheckoutDefaults.Assets.ThemeCssFormat, themeName), excludeFromBundle: true);
+}
+
+@section Breadcrumb
+{
+    <nav aria-label="breadcrumbs">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="@Url.RouteUrl(NopRouteNames.General.HOMEPAGE)">Forside</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Checkout</li>
+        </ol>
+    </nav>
+}
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpcContentBefore })
+
+<section class="section white checkout-section">
+    <div class="heading-block">
+        <strong class="heading-title">Indkøbskurv oversigt</strong>
+    </div>
+
+    <div class="opc n2k-opc" id="opc" data-offer-payment-method="plugin.kfa.payments.offer">
+        @if (!Model.CartHasItems)
+        {
+            <div class="opc-empty">@T("Plugins.Nop2doit.OnePageCheckout.Public.EmptyShoppingCart")</div>
+        }
+        else
+        {
+            @if (Model.CartWarnings.Any())
+            {
+                <div class="opc-cart-warnings" role="alert">
+                    @foreach (var warning in Model.CartWarnings)
+                    {
+                        <div class="opc-message-error">@warning</div>
+                    }
+                </div>
+            }
+
+            <form id="opc-form" class="checkout-form contact-form" method="post" novalidate>
+                @Html.AntiForgeryToken()
+
+                <section class="opc-section" data-checkout-section="order-summary">
+                    @await Html.PartialAsync("_OrderSummary", Model)
+                </section>
+
+                <section class="opc-section" data-checkout-section="order-totals">
+                    @await Html.PartialAsync("_OrderTotals", Model)
+                </section>
+
+                @if (Model.CheckoutAttributes.Count > 0)
+                {
+                    <section class="opc-section" data-checkout-section="checkout-attributes">
+                        @await Html.PartialAsync("_CheckoutAttributes", Model)
+                    </section>
+                }
+
+                @if (onePageCheckoutSettings.ShowDiscountBox)
+                {
+                    <section class="opc-section" data-checkout-section="discount-box">
+                        @await Html.PartialAsync("_DiscountBox", Model)
+                    </section>
+                }
+
+                @if (onePageCheckoutSettings.ShowGiftCardBox)
+                {
+                    <section class="opc-section" data-checkout-section="gift-card-box">
+                        @await Html.PartialAsync("_GiftCardBox", Model)
+                    </section>
+                }
+
+                @*outside every section, so a section swap never re-renders (or unbinds) these buttons*@
+                <div class="n2k-actions">
+                    <ul class="btn-wrap">
+                        <li><a href="@Url.RouteUrl(NopRouteNames.General.HOMEPAGE)" class="btn btn-success n2k-btn-more">Køb mere ..</a></li>
+                        <li><button type="button" class="btn btn-success n2k-btn-offer" data-n2k-mode="offer" data-text="Indhent tilbud">Indhent tilbud</button></li>
+                        <li><button type="button" class="btn btn-success light-green n2k-btn-order" data-n2k-mode="order" data-text="Bestil ordre">Bestil ordre</button></li>
+                    </ul>
+                </div>
+
+                @*the old checkout never showed the shipping method - it is chosen automatically (net2kompagniet.js)*@
+                <section class="opc-section n2k-shipping-method" data-checkout-section="shipping-method">
+                    @await Html.PartialAsync("_ShippingMethod", Model.ShippingMethod)
+                </section>
+
+                <div class="form-slide" data-n2k-form-slide hidden>
+                    <div class="heading-block">
+                        <strong class="heading-title">@T("address.text")</strong>
+                    </div>
+                    <p>
+                        Nedenfor bedes du indtaste dit navn og din adresse. Det er denne adresse, som kommer til at stå på fakturaen.
+                        <br />
+                        Ønsker du at få din ordre leveret til en anden adresse end faktureringsadressen, kan dette ske ved at fjerne krydset længere nede på siden.
+                    </p>
+
+                    <div class="form-row-holder" id="divAddress">
+                        <section class="opc-section form-row billing-address-panel" data-checkout-section="billing">
+                            @await Html.PartialAsync("_Billing", Model.BillingAddress)
+                        </section>
+
+                        @if (Model.ShippingRequired)
+                        {
+                            <section class="opc-section form-row shipping-address-panel" data-checkout-section="shipping" hidden="@Model.BillingAddress.ShipToSameAddress">
+                                @await Html.PartialAsync("_Shipping", Model.ShippingAddress)
+                            </section>
+                        }
+                    </div>
+
+                    <div class="button-holder n2k-billing-opener-holder">
+                        <button type="button" class="button billing-opener" data-n2k-billing-opener>Gå til betaling</button>
+                    </div>
+
+                    <div class="billing-slide" id="divPayment" data-n2k-billing-slide>
+                        <div class="heading-block">
+                            <strong class="heading-title">@T("betaling.text")</strong>
+                        </div>
+
+                        <section class="opc-section payment-method-panel" data-checkout-section="payment-method">
+                            @await Html.PartialAsync("_PaymentMethod", Model.PaymentMethod)
+                        </section>
+
+                        <section class="opc-section" data-checkout-section="payment-info">
+                            @await Html.PartialAsync("_PaymentInfo", Model.PaymentInfo)
+                        </section>
+                    </div>
+
+                    <div class="billing-slide" id="AcceptTerms" data-n2k-billing-slide>
+                        <div class="heading-block">
+                            <strong class="heading-title">@T("approved.text")</strong>
+                        </div>
+
+                        <section class="opc-section" data-checkout-section="confirm-order">
+                            @await Html.PartialAsync("_ConfirmOrder", Model.ConfirmOrder)
+                        </section>
+                    </div>
+                </div>
+            </form>
+
+            <dialog class="opc-confirm-dialog" id="opc-confirm-dialog" aria-describedby="opc-confirm-dialog-message">
+                <form method="dialog" class="opc-confirm-dialog-body">
+                    <p class="opc-confirm-dialog-message" id="opc-confirm-dialog-message" data-opc-confirm-dialog-message></p>
+                    <div class="opc-confirm-dialog-actions">
+                        <button type="submit" value="cancel" class="opc-confirm-dialog-cancel">@T("Common.Cancel")</button>
+                        <button type="submit" value="confirm" class="opc-confirm-dialog-confirm" autofocus>@T("Common.Delete")</button>
+                    </div>
+                </form>
+            </dialog>
+
+            <div id="opc-config"
+                 hidden
+                 data-url-save-billing="@Url.Action("SaveBilling", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                 data-url-save-ship-to-same-address="@Url.Action("SaveShipToSameAddress", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                 data-url-save-shipping="@Url.Action("SaveShipping", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                 data-url-get-address="@Url.Action("GetAddressForEdit", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                 data-url-save-edit-billing="@Url.Action("SaveEditBillingAddress", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                 data-url-save-edit-shipping="@Url.Action("SaveEditShippingAddress", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                 data-url-delete-billing="@Url.Action("DeleteBillingAddress", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                 data-url-delete-shipping="@Url.Action("DeleteShippingAddress", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                 data-url-save-shipping-method="@Url.Action("SaveShippingMethod", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                 data-url-save-payment-method="@Url.Action("SavePaymentMethod", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                 data-url-save-payment-info="@Url.Action("SavePaymentInfo", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                 data-url-apply-discount="@Url.Action("ApplyDiscountCoupon", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                 data-url-remove-discount="@Url.Action("RemoveDiscountCoupon", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                 data-url-apply-gift-card="@Url.Action("ApplyGiftCard", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                 data-url-remove-gift-card="@Url.Action("RemoveGiftCard", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                 data-url-save-attributes="@Url.Action("SaveCheckoutAttributes", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                 data-url-remove-cart-item="@Url.Action("RemoveCartItem", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                 data-url-update-cart-item-quantity="@Url.Action("UpdateCartItemQuantity", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                 data-url-confirm="@Url.Action("ConfirmOrder", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                 data-header-cart-selector="@onePageCheckoutSettings.HeaderCartQuantitySelector"
+                 data-mini-cart-selector="@onePageCheckoutSettings.MiniCartSelector"
+                 data-msg-invalid-form="@T("Plugins.Nop2doit.OnePageCheckout.Public.InvalidForm")"
+                 data-msg-terms-not-checked="@T("Plugins.Nop2doit.OnePageCheckout.Public.TermsOfServiceNotChecked")"
+                 data-msg-confirm-delete-address="@T("Plugins.Nop2doit.OnePageCheckout.Public.ConfirmDeleteAddress")"
+                 data-msg-confirm-delete-cart-item="@T("Plugins.Nop2doit.OnePageCheckout.Public.ConfirmDeleteCartItem")"
+                 data-msg-unexpected-error="@T("Plugins.Nop2doit.OnePageCheckout.Public.UnexpectedError")"></div>
+
+            @*see the base Index.cshtml for why asp-location="None" is required on module scripts*@
+            <script type="module"
+                    src="@Url.Content(Nop2doitOnePageCheckoutDefaults.Assets.MainScript)"
+                    asp-location="None"></script>
+            <script type="module"
+                    src="@Url.Content(skinPath + "/net2kompagniet.js")"
+                    asp-location="None"></script>
+        }
+    </div>
+</section>
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpcContentAfter })

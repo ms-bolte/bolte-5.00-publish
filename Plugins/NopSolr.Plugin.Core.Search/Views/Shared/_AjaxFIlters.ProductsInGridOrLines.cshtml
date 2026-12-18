@@ -1,0 +1,64 @@
+﻿@model NopSolr.Plugin.Core.Model.NopSolrCataLogFilter
+
+@{
+    Layout = "";
+}
+
+@if (Model != null)
+{
+
+    var pager = Html.Pager(Model.CatalogProductsModel)
+         .QueryParam("pagenumber")
+         // for search page
+         .BooleanParameterName("advs")
+         .BooleanParameterName("isc")
+         .BooleanParameterName("sid")
+         .RenderEmptyParameters(true);
+
+
+    @if (Model.CatalogProductsModel.Products.Count > 0)
+    {
+        @if (!await pager.IsEmpty())
+        {
+            <div class="pager ajax">
+                @pager
+            </div>
+        }
+
+        <div class="@(Model.CatalogProductsModel.ViewMode == "list" ? "product-list" : "product-grid")">
+            <div class="item-grid">
+                @foreach (var product in Model.CatalogProductsModel.Products)
+                {
+                    <div class="item-box">
+                        @await Html.PartialAsync("_ProductBox", product)
+                    </div>
+                }
+            </div>
+        </div>
+
+
+
+        <div style="display:none !important;">
+            <div id="SolrSpecOptionsFilter">
+                <div class="product-count">@Model.TotalCount  produkter</div>
+                <input type="hidden" value="@Model.PriceRangeFilter.SelectedPriceRange.From" class="solrPriceMin" />
+                <input type="hidden" value="@Model.PriceRangeFilter.SelectedPriceRange.To" class="solrPriceMax" />
+
+                @foreach (var row in Model.SolrSpecOptions)
+                {
+                    string SpecIdClass = $"solrSpecOptionFilter{row.SpecificationAttributeOptionId}";
+                    <div id="@SpecIdClass" data-id="@row.SpecificationAttributeOptionId" data-count="@row.Count">@row.SpecificationAttributeOptionId - @row.Count</div>
+                }
+            </div>
+        </div>
+
+
+        @if (!await pager.IsEmpty())
+        {
+            <div class="pager">
+                @pager
+            </div>
+        }
+    }
+}
+

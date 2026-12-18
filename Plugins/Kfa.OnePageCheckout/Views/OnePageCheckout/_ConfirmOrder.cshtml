@@ -1,0 +1,58 @@
+@model Nop.Web.Models.Checkout.CheckoutConfirmModel
+@using Nop.Web.Framework.Infrastructure
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutConfirmTop, additionalData = Model })
+
+<div class="opc-section-body opc-confirm">
+    @*
+        Model.Warnings itself is not rendered here: PrepareConfirmOrderModelAsync never populates it
+        (core's own factory doesn't either - it is only ever filled in by the confirm order action
+        after a failed placement attempt), and this plugin surfaces that kind of error through the
+        general-errors panel below instead, the same as every other step's general errors.
+    *@
+    @if (!string.IsNullOrEmpty(Model.MinOrderTotalWarning))
+    {
+        <div class="opc-message-error">@Model.MinOrderTotalWarning</div>
+    }
+
+    @if (Model.TermsOfServiceOnOrderConfirmPage)
+    {
+        <div class="opc-terms">
+            <input type="checkbox" id="termsofservice" name="termsofservice" value="true" />
+            <label for="termsofservice">
+                @T("Checkout.TermsOfService.IAccept")
+                <a id="opc-read-terms" href="@Url.RouteUrl(NopRouteNames.Ajax.TOPIC_POPUP, new { SystemName = "conditionsofuse" })" target="_blank" rel="noopener">
+                    @T("Checkout.TermsOfService.Read")
+                </a>
+            </label>
+        </div>
+    }
+
+    @if (Model.DisplayCaptcha)
+    {
+        <div class="opc-captcha">
+            <nop-captcha />
+        </div>
+    }
+
+    @*
+        Where swap.js's showErrors() writes every step's general errors - a VAT warning from saving the
+        billing address, a field validation message from any step, a captcha failure from confirm
+        order, and so on - consolidated in one place right above the button, rather than scattered
+        inline next to whichever field they came from. This section is not always in a given request's
+        invalidation list, but the target only has to exist somewhere in the current DOM for showErrors()
+        to find it via querySelector, so a section swap that skips confirm-order does not break it.
+    *@
+    <div class="opc-general-errors" data-opc-general-errors role="alert"></div>
+
+    <div class="opc-confirm-actions">
+        <button type="button"
+                class="opc-confirm-button"
+                data-opc-confirm
+                data-processing-text="@T("Plugins.Nop2doit.OnePageCheckout.Public.ProcessingButton")">
+            @T("Plugins.Nop2doit.OnePageCheckout.Public.CompleteButton")
+        </button>
+    </div>
+</div>
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutConfirmBottom, additionalData = Model })

@@ -1,0 +1,136 @@
+@model ProductDetailsModel
+@using System
+@using System.Linq
+@using System.Text.RegularExpressions
+@using System.Net
+@using Nop.Web.Models.Catalog
+
+@functions {
+    string GetSpecValue(ProductDetailsModel model, params string[] names)
+    {
+        if (model.ProductSpecificationModel?.Groups == null)
+            return "";
+
+        foreach (var attr in model.ProductSpecificationModel.Groups.SelectMany(g => g.Attributes))
+        {
+            if (names.Any(n => attr.Name.Equals(n, StringComparison.OrdinalIgnoreCase)))
+            {
+                return string.Join(", ", attr.Values.Select(v =>
+                    WebUtility.HtmlDecode(
+                        Regex.Replace(v.ValueRaw ?? "", "<.*?>", "")
+                    ).Trim()
+                ));
+            }
+        }
+
+        return "";
+    }
+}
+
+@{
+    var norm = GetSpecValue(Model, "Norm");
+    var type = GetSpecValue(Model, "Type");
+    var materiale = GetSpecValue(Model, "Materiale");
+    var kvalitet = GetSpecValue(Model, "Kvalitet", "Styrkeklasse");
+    var overflade = GetSpecValue(Model, "Overflade");
+    var dimension = GetSpecValue(Model, "Dimension");
+    var laengde = GetSpecValue(Model, "Længde");
+    var antalPrKasse = GetSpecValue(Model, "Antal pr. kasse", "Antal pr kasse");
+
+    var dimensionText = !string.IsNullOrWhiteSpace(laengde)
+        ? $"{dimension}x{laengde}"
+        : dimension;
+
+    var productNameLower = Model.Name.ToLowerInvariant();
+
+    var isBolt = productNameLower.Contains("bolt") || productNameLower.Contains("skrue");
+    var isMoetrik = productNameLower.Contains("møtrik") || productNameLower.Contains("moetrik");
+    var isSkive = productNameLower.Contains("skive");
+    var isStift = productNameLower.Contains("stift") || productNameLower.Contains("split");
+
+    var produktType = isMoetrik ? "møtrik"
+        : isSkive ? "skive"
+        : isStift ? "stift eller split"
+        : isBolt ? "bolt eller skrue"
+        : "befæstelsesdel";
+}
+
+@if (!string.IsNullOrWhiteSpace(norm) || !string.IsNullOrWhiteSpace(materiale) || !string.IsNullOrWhiteSpace(dimension))
+{
+    <section class="product-seo-text">
+        <h2>Produktinformation</h2>
+
+        <p>
+            @Model.Name er en @produktType
+            @if (!string.IsNullOrWhiteSpace(norm))
+            {
+                <text> efter @norm</text>
+            }
+            @if (!string.IsNullOrWhiteSpace(type))
+            {
+                <text> type @type</text>
+            }
+            @if (!string.IsNullOrWhiteSpace(materiale))
+            {
+                <text> fremstillet i @materiale</text>
+            }
+            @if (!string.IsNullOrWhiteSpace(kvalitet))
+            {
+                <text> i kvalitet/styrkeklasse @kvalitet</text>
+            }
+            @if (!string.IsNullOrWhiteSpace(overflade))
+            {
+                <text> med @overflade.ToLower() overflade</text>
+            }
+            .
+        </p>
+
+        @if (!string.IsNullOrWhiteSpace(dimensionText))
+        {
+            <p>
+                Dimensionen er @dimensionText
+                @if (!string.IsNullOrWhiteSpace(antalPrKasse))
+                {
+                    <text>, og varen leveres i pakning med @antalPrKasse stk.</text>
+                }
+                else
+                {
+                    <text>.</text>
+                }
+            </p>
+        }
+
+        @if (isBolt)
+        {
+            <p>
+                Produktet anvendes typisk til montage, maskinbygning, stålkonstruktioner og almindelige industrielle samlinger,
+                hvor der ønskes en standardiseret befæstelse med kendte tekniske egenskaber.
+            </p>
+        }
+        else if (isMoetrik)
+        {
+            <p>
+                Produktet anvendes sammen med passende bolte, gevindstænger eller skruer i samme gevinddimension.
+                Vælg materiale og overflade efter miljø, belastning og korrosionskrav.
+            </p>
+        }
+        else if (isSkive)
+        {
+            <p>
+                Produktet anvendes typisk til at fordele belastningen under bolt- eller møtrikhovedet og beskytte underlaget
+                ved montage.
+            </p>
+        }
+        else if (isStift)
+        {
+            <p>
+                Produktet anvendes typisk til positionering, fastholdelse eller sikring i mekaniske samlinger,
+                hvor standardiserede mål og tolerancer er vigtige.
+            </p>
+        }
+
+        @await Html.PartialAsync("SeoNorms/_ProductNormRelation", Model)
+
+    
+    </section>
+}

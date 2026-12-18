@@ -1,0 +1,24 @@
+@model OnePageCheckoutPageModel
+@*
+    Bolte skin: the old SevenSpikes GiftCardBox.cshtml markup. Plugin hooks kept: #giftcardcouponcode,
+    [data-opc-apply-gift-card], [data-opc-gift-card-message].
+*@
+
+<div class="section-title title">
+    <strong>@T("ShoppingCart.GiftCardCouponCode")</strong>
+</div>
+
+<div class="section-body">
+    <div class="hint">@T("ShoppingCart.GiftCardCouponCode.Tooltip")</div>
+    <div class="coupon-code">
+        <input type="text" id="giftcardcouponcode" name="giftcardcouponcode" class="gift-card-coupon-code" autocomplete="off" aria-label="@T("ShoppingCart.GiftCardCouponCode")" />
+        <button type="button" data-opc-apply-gift-card>@T("ShoppingCart.GiftCardCouponCode.Button")</button>
+    </div>
+
+    <div data-opc-gift-card-message>
+        @if (!string.IsNullOrEmpty(Model.GiftCardBox.Message))
+        {
+            <div class="message @(Model.GiftCardBox.IsApplied ? "message-success" : "message-failure")">@Model.GiftCardBox.Message</div>
+        }
+    </div>
+</div>

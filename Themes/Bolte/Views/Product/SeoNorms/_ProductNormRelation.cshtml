@@ -1,0 +1,279 @@
+@model ProductDetailsModel
+@using System
+@using System.IO
+@using System.Linq
+@using System.Text.RegularExpressions
+@using System.Text.Json
+@using System.Net
+@using System.Collections.Generic
+@using Microsoft.AspNetCore.Hosting
+@using Nop.Web.Models.Catalog
+@using Nop.Services.Catalog
+@using Nop.Services.Seo
+
+@inject IWebHostEnvironment webHostEnvironment
+@inject IProductService productService
+@inject IUrlRecordService urlRecordService
+
+@functions {
+    public class NormRelation
+    {
+        public string RequiredType { get; set; }
+        public string TargetPrefix { get; set; }
+        public string Title { get; set; }
+        public string Intro { get; set; }
+        public bool UseSkuLookup { get; set; }
+        public string Summary { get; set; }
+        public List<NormDifference> Differences { get; set; }
+    }
+
+    public class NormDifference
+    {
+        public string Dimension { get; set; }
+        public string Field { get; set; }
+        public string Din { get; set; }
+        public string Iso { get; set; }
+        public string En { get; set; }
+        public string Target { get; set; }
+    }
+
+    string GetSpecValue(ProductDetailsModel model, params string[] names)
+    {
+        if (model.ProductSpecificationModel?.Groups == null)
+            return "";
+
+        foreach (var attr in model.ProductSpecificationModel.Groups.SelectMany(g => g.Attributes))
+        {
+            if (names.Any(n => attr.Name.Equals(n, StringComparison.OrdinalIgnoreCase)))
+            {
+                return string.Join(", ", attr.Values.Select(v =>
+                    WebUtility.HtmlDecode(
+                        Regex.Replace(v.ValueRaw ?? "", "<.*?>", "")
+                    ).Trim()
+                ));
+            }
+        }
+
+        return "";
+    }
+
+    string Normalize(string value)
+    {
+        return (value ?? "").Trim().ToUpperInvariant().Replace(" ", "");
+    }
+
+    string GetMainDimension(string dimension, string productName)
+    {
+        var combined = $"{dimension} {productName}";
+
+        var metricMatch = Regex.Match(combined ?? "", @"M\s*\d+([,.]\d+)?", RegexOptions.IgnoreCase);
+        if (metricMatch.Success)
+            return Normalize(metricMatch.Value);
+
+        var stMatch = Regex.Match(combined ?? "", @"ST\s*\d+([,.]\d+)?", RegexOptions.IgnoreCase);
+        if (stMatch.Success)
+            return Normalize(stMatch.Value);
+
+        return "";
+    }
+
+    bool IsGeneralDifference(string dimension)
+    {
+        var d = Normalize(dimension);
+
+        return d == "ALLE" ||
+               d == "ALLERELEVANTE" ||
+               d == "FLEREDIMENSIONER" ||
+               d == "TYPEA" ||
+               d == "TYPEB" ||
+               d == "12.9";
+    }
+
+    string GetCurrentValue(NormDifference diff, string currentHeader)
+  {
+      var header = Normalize(currentHeader);
+
+      if (header.StartsWith("ISO") && !string.IsNullOrWhiteSpace(diff.Iso))
+          return diff.Iso;
+
+      if (header.StartsWith("EN") && !string.IsNullOrWhiteSpace(diff.En))
+          return diff.En;
+
+      if (header.StartsWith("DIN") && !string.IsNullOrWhiteSpace(diff.Din))
+          return diff.Din;
+
+      if (!string.IsNullOrWhiteSpace(diff.Din))
+          return diff.Din;
+
+      if (!string.IsNullOrWhiteSpace(diff.Iso))
+          return diff.Iso;
+
+      if (!string.IsNullOrWhiteSpace(diff.En))
+          return diff.En;
+
+      return "";
+  }
+}
+
+@{
+    var sku = Model.Sku ?? "";
+    var type = GetSpecValue(Model, "Type");
+    var dimension = GetSpecValue(Model, "Dimension");
+    var currentDimension = GetMainDimension(dimension, Model.Name);
+    var prefix = sku.Length >= 5 ? sku.Substring(0, 5) : "";
+
+    var relationsToShow = new List<NormRelation>();
+
+    var jsonPath = System.IO.Path.Combine(webHostEnvironment.ContentRootPath, "Themes", "Bolte", "Views", "Product", "SeoNorms", "norm-relations.json");
+
+    if (File.Exists(jsonPath) && !string.IsNullOrWhiteSpace(prefix))
+    {
+        var json = File.ReadAllText(jsonPath);
+
+        var options = new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true
+        };
+
+        var allRelations = JsonSerializer.Deserialize<Dictionary<string, List<NormRelation>>>(json, options);
+
+        if (allRelations != null && allRelations.ContainsKey(prefix))
+        {
+            var cleanType = Normalize(type);
+
+            relationsToShow = allRelations[prefix]
+                .Where(r =>
+                    string.IsNullOrWhiteSpace(r.RequiredType) ||
+                    cleanType.Contains(Normalize(r.RequiredType))
+                )
+                .ToList();
+        }
+    }
+}
+
+@if (relationsToShow.Any())
+{
+    <div class="seo-norm-relations">
+        @foreach (var relation in relationsToShow)
+        {
+            var relatedNormText = "";
+            var relatedNormUrl = "";
+
+            if (relation.UseSkuLookup &&
+                !string.IsNullOrWhiteSpace(relation.TargetPrefix) &&
+                !string.IsNullOrWhiteSpace(sku) &&
+                sku.Length >= 5)
+            {
+                var targetSku = relation.TargetPrefix + sku.Substring(5);
+                var relatedProduct = await productService.GetProductBySkuAsync(targetSku);
+
+                if (relatedProduct != null && relatedProduct.Published && !relatedProduct.Deleted)
+                {
+                    var relatedSeName = await urlRecordService.GetSeNameAsync(relatedProduct);
+
+                    if (!string.IsNullOrWhiteSpace(relatedSeName))
+                    {
+                        relatedNormText = relatedProduct.Name;
+                        relatedNormUrl = "/" + relatedSeName;
+                    }
+                }
+            }
+
+            var allDifferences = relation.Differences ?? new List<NormDifference>();
+            var exactDifferences = new List<NormDifference>();
+            var generalDifferences = new List<NormDifference>();
+
+            if (!string.IsNullOrWhiteSpace(currentDimension))
+            {
+                exactDifferences = allDifferences
+                    .Where(d => Normalize(d.Dimension) == Normalize(currentDimension))
+                    .ToList();
+
+                generalDifferences = allDifferences
+                    .Where(d => IsGeneralDifference(d.Dimension))
+                    .ToList();
+            }
+            else
+            {
+                generalDifferences = allDifferences
+                    .Where(d => IsGeneralDifference(d.Dimension))
+                    .ToList();
+            }
+
+            var differencesToShow = exactDifferences.Any()
+                ? exactDifferences
+                : generalDifferences;
+
+            var hasDimensionSpecificData = allDifferences
+                .Any(d => !IsGeneralDifference(d.Dimension));
+
+            <div class="seo-norm-relation">
+                <h3>@relation.Title</h3>
+
+
+                @if (!string.IsNullOrWhiteSpace(relation.Intro))
+                {
+                    <p>@relation.Intro</p>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(relation.Summary))
+                {
+                    <p>@relation.Summary</p>
+                }
+
+                @if (!differencesToShow.Any() && hasDimensionSpecificData && !string.IsNullOrWhiteSpace(currentDimension))
+                {
+                <p>
+Der er ingen registrerede tekniske forskelle for @currentDimension mellem disse standarder.
+</p>
+                }
+                @{
+    var titleParts = relation.Title.Split('↔');
+
+    var currentHeader = titleParts.Length > 0
+        ? titleParts[0].Trim()
+        : "Nuværende standard";
+
+    var targetHeader = titleParts.Length > 1
+        ? titleParts[1].Trim()
+        : "Tilsvarende standard";
+}
+                @if (differencesToShow.Any())
+                {
+                    <table class="seo-norm-table">
+                        <thead>
+                            <tr>
+                                <th>Dimension</th>
+                                <th>Område</th>
+                                <th>@currentHeader</th>
+                                <th>@targetHeader</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var diff in differencesToShow)
+{
+    var currentValue = GetCurrentValue(diff, currentHeader);
+    var targetValue = diff.Target;
+
+    <tr>
+        <td>@diff.Dimension</td>
+        <td>@diff.Field</td>
+        <td>@currentValue</td>
+        <td>@targetValue</td>
+    </tr>
+}
+                        </tbody>
+                    </table>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(relatedNormUrl) && !string.IsNullOrWhiteSpace(relatedNormText))
+                {
+                <p class="seo-related-norm">
+                  <strong>Se tilsvarende produkt:</strong><br />
+                <a href="@relatedNormUrl">@relatedNormText</a>
+              </p>
+                }
+            </div>
+        }
+    </div>
+}

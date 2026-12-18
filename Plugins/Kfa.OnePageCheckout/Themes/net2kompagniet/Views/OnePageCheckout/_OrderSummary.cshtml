@@ -1,0 +1,149 @@
+﻿@model OnePageCheckoutPageModel
+@using System.Net
+@using System.Text.RegularExpressions
+@using Nop.Core.Domain.Catalog
+@using Nop.Core.Domain.Orders
+@using Nop.Web.Framework.Infrastructure
+@inject ShoppingCartSettings shoppingCartSettings
+
+@*
+    net2kompagniet skin: the 4.50 cart table (Billede, Produkt, Bredde, Højde, Materiale, Pr. stk., Antal,
+    I alt). The theme's custom.css/responsive.css style it, including the stacked mobile layout, which
+    relies on this exact column order. The data-opc-* hooks are what main.js listens to.
+*@
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OrderSummaryContentBefore, additionalData = Model.Cart })
+
+@if (Model.Cart.Items.Any())
+{
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th class="image"><span>@T("item.Billede.text")</span></th>
+                    <th class="info"><span>@T("item.Produkt.text")</span></th>
+                    <th class="width"><span>@T("item.Bredde.text")</span></th>
+                    <th class="height"><span>@T("item.Hojde.text")</span></th>
+                    <th class="name"><span>@T("item.Materiale.text")</span></th>
+                    <th class="price"><span>@T("item.unitprice.text")</span></th>
+                    <th class="item"><span>@T("item.quantity.text")</span></th>
+                    <th class="sum"><span>@T("item.subtotal.text")</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Cart.Items)
+                {
+                    var productUrl = await NopUrl.RouteGenericUrlAsync<Product>(new { SeName = item.ProductSeName });
+
+                    //the formatter renders encoded <li><strong class='bold'>Name:</strong><span class='valuename'>Value</span></li>
+                    //items; decode and clean them up and pick the material, as the 4.50 checkout's attribute() script did
+                    var attributeHtml = Regex.Replace(WebUtility.HtmlDecode(item.AttributeInfo ?? string.Empty), @"<br\s*/?>|""", string.Empty, RegexOptions.IgnoreCase);
+                    var material = "Fyrretræ/kærnetræ";
+                    if (!string.IsNullOrWhiteSpace(attributeHtml))
+                    {
+                        var materialMatch = Regex.Match(attributeHtml, @"<strong class='bold'>[^<]*materiale[^<]*</strong>\s*<span class='valuename'>([^<]+)", RegexOptions.IgnoreCase);
+                        material = materialMatch.Success ? materialMatch.Groups[1].Value.Trim() : "plastik";
+                    }
+
+                    <tr class="product-tr" data-productId="@item.ProductId">
+                        <td class="image">
+                            <a href="@productUrl" style="text-decoration:none;">
+                                <div class="img">
+                                    <span class="code ItemName">@item.Sku - @item.ProductName</span>
+                                    @if (Model.Cart.ShowProductImages && item.Picture != null)
+                                    {
+                                        <img class="ItemImage" src="@item.Picture.ImageUrl" alt="@item.Picture.AlternateText" title="@item.Picture.Title" loading="lazy" />
+                                    }
+                                </div>
+                            </a>
+
+                            <div id="button-div">
+                                <a class="backToProduct btn btn-default" href="@productUrl"><i class="fa fa-shopping-cart"></i>Køb flere af denne vare</a>
+                                @if (!string.IsNullOrEmpty(item.CategoryName))
+                                {
+                                    <br />
+                                    <a class="backToGroup btn btn-default" href="@(await NopUrl.RouteGenericUrlAsync<Category>(new { SeName = item.CategoryName }))"><i class="fa fa-arrow-left"></i>Tilbage til kategorien</a>
+                                }
+                            </div>
+                        </td>
+                        <td class="info">
+                            @if (!string.IsNullOrWhiteSpace(attributeHtml))
+                            {
+                                <ul class="attribute_data ItemOptions">@Html.Raw(attributeHtml)</ul>
+                            }
+                            @if (!string.IsNullOrEmpty(item.RecurringInfo))
+                            {
+                                <div class="ItemOptions">@Html.Raw(item.RecurringInfo)</div>
+                            }
+                            @if (!string.IsNullOrEmpty(item.RentalInfo))
+                            {
+                                <div class="ItemOptions">@Html.Raw(item.RentalInfo)</div>
+                            }
+                            @if (!string.IsNullOrEmpty(item.Discount))
+                            {
+                                <div class="n2k-item-discount">
+                                    @T("ShoppingCart.ItemYouSave", item.Discount)
+                                    @if (item.MaximumDiscountedQty.HasValue)
+                                    {
+                                        <span>@T("ShoppingCart.MaximumDiscountedQty", item.MaximumDiscountedQty.Value)</span>
+                                    }
+                                </div>
+                            }
+                            @if (item.Warnings.Count > 0)
+                            {
+                                <div class="message-error">
+                                    <ul>
+                                        @foreach (var warning in item.Warnings)
+                                        {
+                                            <li>@Html.Raw(warning)</li>
+                                        }
+                                    </ul>
+                                </div>
+                            }
+                        </td>
+                        @*0 means "not a made to measure product": the 4.50 site showed its standard size*@
+                        <td class="width"><span class="ItemWidth">@(item.ItemWidth == 0 ? 104 : item.ItemWidth) cm.</span></td>
+                        <td class="width"><span class="ItemHeight">@(item.ItemHeight == 0 ? 200 : item.ItemHeight) cm.</span></td>
+                        <td class="name"><span class="ItemMaterial materialfirst">@material</span></td>
+                        <td class="price"><span class="ItemPrice">@item.UnitPrice</span></td>
+                        <td class="item ItemQuantity">
+                            <div class="n2k-qty">
+                                @if (!shoppingCartSettings.AllowCartItemEditing)
+                                {
+                                    <span>@item.Quantity</span>
+                                }
+                                else if (item.AllowedQuantities.Any())
+                                {
+                                    <select class="form-control" data-opc-quantity-select="@item.Id" aria-label="@T("ShoppingCart.Quantity")">
+                                        @foreach (var qty in item.AllowedQuantities)
+                                        {
+                                            <option value="@qty.Value" selected="@qty.Selected">@qty.Text</option>
+                                        }
+                                    </select>
+                                }
+                                else
+                                {
+                                    <input type="number"
+                                           class="qty-input"
+                                           data-opc-quantity-value="@item.Id"
+                                           value="@item.Quantity"
+                                           min="1"
+                                           step="1"
+                                           inputmode="numeric"
+                                           aria-label="@T("ShoppingCart.Quantity")" />
+                                }
+                                @if (!item.DisableRemoval)
+                                {
+                                    <button type="button" class="btn btn-danger" data-opc-delete-cart-item="@item.Id">Slet</button>
+                                }
+                            </div>
+                        </td>
+                        <td class="sum ItemSubtotal">@item.SubTotal</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OrderSummaryContentAfter, additionalData = Model.Cart })

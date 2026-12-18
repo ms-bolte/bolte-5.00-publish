@@ -1,0 +1,908 @@
+/*
+ * One page checkout, structural styles.
+ *
+ * Theme agnostic on purpose: layout, spacing and states only. Colours come from CSS custom properties
+ * with fallbacks, so the file works on a theme that defines none, and the per theme stylesheet in
+ * Themes/<theme>/Content/checkout.css supplies the skin.
+ *
+ * Plain CSS rather than SCSS. The 2doshop theme's SCSS is compiled by an IDE extension with no checked
+ * in task, and adding plugin SCSS would either inherit that fragility or force a new toolchain into a
+ * repo that has no JS or CSS build step.
+ */
+
+.opc-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    --border-radius: 0;
+}
+
+/* ---------- standalone chrome ---------- */
+
+.opc-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 16px;
+    border-bottom: 1px solid var(--opc-border-color, #e4e4e4);
+}
+
+.opc-logo img {
+    display: block;
+    max-height: 48px;
+    width: auto;
+}
+
+.opc-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.opc-step {
+    color: var(--opc-muted-color, #6b6b6b);
+}
+
+.opc-step.is-active {
+    color: var(--opc-accent-color, var(--dark-blue, #006699));
+    font-weight: 600;
+}
+
+.opc-step-separator {
+    color: var(--opc-muted-color, #6b6b6b);
+}
+
+.opc-content {
+    flex: 1 0 auto;
+    padding: 16px;
+}
+
+.opc-footer {
+    padding: 16px;
+    border-top: 1px solid var(--opc-border-color, #e4e4e4);
+    font-size: 13px;
+    color: var(--opc-muted-color, #6b6b6b);
+}
+
+/* ---------- layout ---------- */
+
+.opc-page-title {
+    max-width: 1200px;
+    margin: 0 auto 24px;
+}
+
+.opc-page-title h1 {
+    margin: 0;
+}
+
+.opc {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+    --border-radius: 0;
+}
+
+#opc-form {
+    display: contents;
+}
+
+.opc-main,
+.opc-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+@media (min-width: 992px) {
+    .opc {
+        grid-template-columns: minmax(0, 65fr) minmax(320px, 35fr);
+        align-items: start;
+    }
+}
+
+/* ---------- sections ---------- */
+
+.opc-section {
+    border: 1px solid var(--opc-border-color, #e4e4e4);
+    border-radius: var(--border-radius, 8px);
+    background: var(--opc-surface-color, #fff);
+    padding: 16px;
+}
+
+.opc-section:empty {
+    display: none;
+}
+
+.opc-section[data-checkout-section="confirm-order"] {
+    padding: 0;
+    border: 0;
+}
+
+/* Shown on every section (except the billing/shipping address forms) while any AJAX request is in
+   flight, not just the one the customer interacted with - see reflectBusyState()'s remarks in main.js. */
+.opc-section.is-loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.opc-section.is-loading > * {
+    opacity: .4;
+}
+
+.opc-section.is-loading::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 28px;
+    height: 28px;
+    margin: -14px 0 0 -14px;
+    border: 3px solid var(--opc-border-color, #e4e4e4);
+    border-top-color: var(--opc-accent-color, var(--dark-blue, #006699));
+    border-radius: 50%;
+    animation: opc-spin .6s linear infinite;
+}
+
+@keyframes opc-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Core's reused OrderSummary component always renders its own totals block;
+   the plugin has a dedicated order-totals section for that, so hide the duplicate. */
+[data-checkout-section="order-summary"] .totals {
+    display: none;
+}
+
+[data-checkout-section="order-summary"] .opc-delete-cart-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border: 1px solid var(--opc-error-color, var(--error-red-color, #d51f28));
+    border-radius: var(--border-radius, 8px);
+    background: transparent;
+    color: var(--opc-error-color, var(--error-red-color, #d51f28));
+    cursor: pointer;
+}
+
+[data-checkout-section="order-summary"] .opc-delete-cart-item-icon {
+    flex-shrink: 0;
+}
+
+[data-checkout-section="order-summary"] .opc-delete-cart-item:hover:not(:disabled) {
+    background: var(--opc-error-bg, #fdeaea);
+}
+
+[data-checkout-section="order-summary"] .opc-delete-cart-item:disabled,
+[data-checkout-section="order-summary"] .opc-delete-cart-item.is-busy {
+    opacity: .6;
+    cursor: progress;
+}
+
+/* ---------- cart items ---------- */
+
+[data-checkout-section="order-summary"] .opc-cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+[data-checkout-section="order-summary"] .opc-cart-item {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    gap: 10px;
+    align-items: start;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--opc-border-color, #e4e4e4);
+}
+
+[data-checkout-section="order-summary"] .opc-cart-item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+[data-checkout-section="order-summary"] .opc-cart-item-photo {
+    display: block;
+    width: 56px;
+    height: 56px;
+    border: 1px solid var(--opc-border-color, #e4e4e4);
+    border-radius: var(--border-radius, 8px);
+    overflow: hidden;
+}
+
+[data-checkout-section="order-summary"] .opc-cart-item-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+[data-checkout-section="order-summary"] .opc-cart-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    font-size: 13px;
+}
+
+[data-checkout-section="order-summary"] .opc-cart-item-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: inherit;
+    text-decoration: none;
+}
+
+[data-checkout-section="order-summary"] .opc-cart-item-name:hover {
+    color: var(--opc-accent-color, var(--dark-blue, #006699));
+}
+
+[data-checkout-section="order-summary"] .opc-cart-item-attributes {
+    color: var(--opc-muted-color, #6b6b6b);
+}
+
+[data-checkout-section="order-summary"] .opc-cart-item-price {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+[data-checkout-section="order-summary"] .opc-cart-item-unit-price {
+    color: var(--opc-muted-color, #6b6b6b);
+}
+
+[data-checkout-section="order-summary"] .opc-cart-item-subtotal {
+    font-weight: 600;
+}
+
+[data-checkout-section="order-summary"] .opc-cart-item-discount {
+    color: var(--opc-success-color, var(--success-green-color, #207d4c));
+}
+
+/* ---------- quantity ---------- */
+
+[data-checkout-section="order-summary"] .opc-quantity-stepper {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    border: 1px solid var(--opc-border-color, #e4e4e4);
+    border-radius: var(--border-radius, 8px);
+    overflow: hidden;
+}
+
+[data-checkout-section="order-summary"] .opc-quantity-decrease,
+[data-checkout-section="order-summary"] .opc-quantity-increase {
+    width: 28px;
+    height: 28px;
+    border: 0;
+    background: var(--opc-surface-color, #fff);
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+[data-checkout-section="order-summary"] .opc-quantity-decrease:hover:not(:disabled),
+[data-checkout-section="order-summary"] .opc-quantity-increase:hover:not(:disabled) {
+    background: var(--opc-border-color, #e4e4e4);
+}
+
+[data-checkout-section="order-summary"] .opc-quantity-decrease:disabled,
+[data-checkout-section="order-summary"] .opc-quantity-increase:disabled,
+[data-checkout-section="order-summary"] .opc-quantity-decrease.is-busy,
+[data-checkout-section="order-summary"] .opc-quantity-increase.is-busy {
+    opacity: .6;
+    cursor: progress;
+}
+
+[data-checkout-section="order-summary"] .opc-quantity-value {
+    width: 32px;
+    flex-shrink: 0;
+    height: 28px;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    color: inherit;
+    -moz-appearance: textfield;
+}
+
+[data-checkout-section="order-summary"] .opc-quantity-value::-webkit-outer-spin-button,
+[data-checkout-section="order-summary"] .opc-quantity-value::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+[data-checkout-section="order-summary"] .opc-quantity-value:focus {
+    outline: none;
+    box-shadow: inset 0 0 0 1px var(--opc-accent-color, var(--dark-blue, #006699));
+}
+
+[data-checkout-section="order-summary"] .opc-quantity-select {
+    padding: 6px 8px;
+    border: 1px solid var(--opc-border-color, #e4e4e4);
+    border-radius: var(--border-radius, 8px);
+    background: var(--opc-surface-color, #fff);
+    font-size: 13px;
+}
+
+@media (max-width: 359px) {
+    [data-checkout-section="order-summary"] .opc-cart-item {
+        grid-template-columns: 48px 1fr auto;
+    }
+
+    [data-checkout-section="order-summary"] .opc-cart-item-photo {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+.opc-section-title {
+    margin: 0 0 12px;
+    font-size: 18px;
+    line-height: 1.3;
+}
+
+.opc-section-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ---------- methods ---------- */
+
+.opc-method-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.opc-method {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--opc-border-color, #e4e4e4);
+    border-radius: var(--border-radius, 8px);
+    cursor: pointer;
+}
+
+.opc-method:has(input:checked) {
+    border-color: var(--opc-accent-color, var(--dark-blue, #006699));
+    box-shadow: inset 0 0 0 1px var(--opc-accent-color, var(--dark-blue, #006699));
+}
+
+.opc-method label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    flex: 1;
+}
+
+.opc-method-logo {
+    max-height: 24px;
+    width: auto;
+}
+
+.opc-method-fee {
+    margin-left: auto;
+    font-weight: 600;
+}
+
+.opc-method-description {
+    flex-basis: 100%;
+    font-size: 13px;
+    color: var(--opc-muted-color, #6b6b6b);
+}
+
+/* ---------- address select ---------- */
+
+.opc-address-select {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+/* the class's own "display: flex" above outranks the browser's default [hidden] { display: none },
+   since a class selector beats that low-specificity user-agent rule - without this, the
+   HideAddressSelectionDropdown setting renders the hidden attribute correctly but the element still
+   shows */
+.opc-address-select[hidden] {
+    display: none;
+}
+
+.opc-address-select select {
+    flex: 1;
+    min-width: 200px;
+}
+
+.opc-address-action {
+    padding: 8px 12px;
+    border: 1px solid var(--opc-border-color, #e4e4e4);
+    border-radius: var(--border-radius, 8px);
+    background: var(--opc-surface-color, #fff);
+    cursor: pointer;
+}
+
+.opc-address-action[hidden] {
+    display: none;
+}
+
+/* ---------- address form ---------- */
+
+.opc-address-form .edit-address {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 16px;
+}
+
+.opc-address-form .inputs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 4px;
+    row-gap: 4px;
+    grid-column: 1 / -1;
+    margin: 0 0 12px;
+    text-align: left;
+    white-space: normal;
+    font-size: inherit;
+}
+
+/* The core address partial has a fixed source order. Order the grid items here instead of
+   duplicating that partial, so all existing validation and optional field behavior remains intact. */
+.opc-address-form .edit-address > * {
+    order: 110;
+}
+
+.opc-address-form .inputs:has(input[name$=".FirstName"]),
+.opc-address-form .inputs:has(input[name$=".LastName"]) {
+    order: 10;
+}
+
+.opc-address-form .inputs:has(input[name$=".Email"]) {
+    order: 20;
+}
+
+.opc-address-form .inputs:has(input[name$=".PhoneNumber"]) {
+    order: 30;
+}
+
+.opc-address-form .inputs:has(input[name$=".Company"]) {
+    order: 40;
+}
+
+.opc-address-form .inputs:has(input[name$=".Address1"]) {
+    order: 41;
+}
+
+.opc-address-form .inputs:has(input[name$=".Address2"]) {
+    order: 42;
+}
+
+.opc-address-form .inputs:has(input[name$=".ZipPostalCode"]) {
+    order: 50;
+}
+
+.opc-address-form .inputs:has(input[name$=".City"]) {
+    order: 51;
+}
+
+.opc-address-form .inputs:has(select[name$=".CountryId"]) {
+    order: 60;
+}
+
+.opc-address-form .inputs:has(select[name$=".StateProvinceId"]) {
+    order: 70;
+}
+
+.opc-address-form .inputs:has(input[name$=".County"]) {
+    order: 80;
+}
+
+/* Pair related fields side by side; :has() targets by field name so it's
+   robust to which optional fields a store has enabled/disabled. */
+.opc-address-form .inputs:has(input[name$=".FirstName"]),
+.opc-address-form .inputs:has(input[name$=".LastName"]),
+.opc-address-form .inputs:has(input[name$=".City"]),
+.opc-address-form .inputs:has(input[name$=".ZipPostalCode"]),
+.opc-address-form .inputs:has(input[name$=".FaxNumber"]) {
+    grid-column: span 1;
+}
+
+.opc-address-form .inputs label {
+    order: 1;
+    flex: 0 0 auto;
+    width: auto;
+    margin: 0;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--opc-muted-color, #6b6b6b);
+}
+
+.opc-address-form .inputs input[type="text"],
+.opc-address-form .inputs input[type="email"],
+.opc-address-form .inputs input[type="tel"],
+.opc-address-form .inputs input[type="password"],
+.opc-address-form .inputs select,
+.opc-address-form .inputs textarea {
+    order: 3;
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--opc-border-color, #e4e4e4);
+    border-radius: var(--border-radius, 8px);
+    background: var(--opc-surface-color, #fff);
+    font-size: 14px;
+}
+
+.opc-address-form .inputs input:focus,
+.opc-address-form .inputs select:focus,
+.opc-address-form .inputs textarea:focus {
+    outline: none;
+    border-color: var(--opc-accent-color, var(--dark-blue, #006699));
+}
+
+.opc-address-form .inputs input[aria-invalid="true"],
+.opc-address-form .inputs select[aria-invalid="true"],
+.opc-address-form .inputs input.input-validation-error,
+.opc-address-form .inputs select.input-validation-error {
+    border-color: var(--opc-error-color, var(--error-red-color, #d51f28));
+}
+
+.opc-address-form .required {
+    order: 2;
+    flex: 0 0 auto;
+    margin-left: 2px;
+    font-size: 14px;
+    font-weight: normal;
+    vertical-align: baseline;
+    color: var(--opc-error-color, var(--error-red-color, #d51f28));
+}
+
+.opc-address-form .inputs [data-valmsg-for] {
+    order: 4;
+    flex: 1 1 100%;
+}
+
+/* jQuery Unobtrusive Validation still runs (confirmOrder()'s client side gate depends on it), this
+   just stops it from rendering its own inline message - that text now goes to the general-errors
+   panel above the confirm button instead (see main.js's runStep()/confirmOrder()), so a customer
+   never reads the same problem twice. */
+.opc-address-form .field-validation-error {
+    display: none;
+}
+
+.opc-address-form .message-error {
+    display: block;
+    margin-top: 4px;
+    text-align: left;
+    font-size: 13px;
+    color: var(--opc-error-color, var(--error-red-color, #d51f28));
+    white-space: normal;
+}
+
+.opc-ship-to-same {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+@media (max-width: 639px) {
+    .opc-address-form .edit-address {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- coupons ---------- */
+
+.opc-coupon-row {
+    display: flex;
+    gap: 8px;
+}
+
+.opc-coupon-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 12px;
+    border: 1px solid var(--opc-border-color, #e4e4e4);
+    border-radius: var(--border-radius, 8px);
+    background: var(--opc-surface-color, #fff);
+    font-size: 14px;
+}
+
+.opc-coupon-row input:focus {
+    outline: none;
+    border-color: var(--opc-accent-color, var(--dark-blue, #006699));
+}
+
+.opc-coupon-row button {
+    padding: 8px 12px;
+    border: 1px solid var(--opc-border-color, #e4e4e4);
+    border-radius: var(--border-radius, 8px);
+    background: var(--opc-surface-color, #fff);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.opc-coupon-row button:hover {
+    border-color: var(--opc-accent-color, var(--dark-blue, #006699));
+    color: var(--opc-accent-color, var(--dark-blue, #006699));
+}
+
+.opc-applied-coupons {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.opc-applied-coupons li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: var(--border-radius, 8px);
+    background: var(--opc-success-bg, #e8f6ee);
+    color: var(--opc-success-color, var(--success-green-color, #207d4c));
+    font-size: 13px;
+}
+
+.opc-applied-coupons button {
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    color: inherit;
+}
+
+/* ---------- checkout attributes ---------- */
+
+.opc-checkout-attributes dl {
+    margin: 0;
+}
+
+.opc-checkout-attributes dt {
+    margin: 12px 0 4px;
+    font-weight: 600;
+}
+
+.opc-checkout-attributes dt:first-child {
+    margin-top: 0;
+}
+
+.opc-checkout-attributes dd {
+    margin: 0;
+}
+
+.opc-checkout-attributes .required {
+    color: var(--opc-error-color, var(--error-red-color, #d51f28));
+    margin-left: 2px;
+}
+
+.opc-checkout-attributes select,
+.opc-checkout-attributes input[type="text"],
+.opc-checkout-attributes textarea {
+    width: 100%;
+}
+
+.opc-checkout-attributes .option-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.opc-checkout-attributes .attribute-squares {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.opc-checkout-attributes .attribute-square {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border-radius: 0;
+    border: 1px solid var(--opc-border-color, #e4e4e4);
+}
+
+.opc-checkout-attributes .selected-value .attribute-square {
+    outline: 2px solid var(--opc-accent-color, var(--dark-blue, #006699));
+    outline-offset: 1px;
+}
+
+/* ---------- confirm ---------- */
+
+.opc-confirm-actions {
+    margin-top: 8px;
+}
+
+.opc-confirm-button {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 0;
+    border-radius: var(--border-radius, 8px);
+    background: var(--opc-accent-color, var(--dark-blue, #006699));
+    color: #fff;
+}
+
+.opc-confirm-button[disabled],
+.opc-confirm-button.is-busy {
+    opacity: .6;
+    cursor: progress;
+}
+
+.opc-terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+/* ---------- messages ---------- */
+
+.opc-message-error {
+    padding: 8px 12px;
+    border-radius: var(--border-radius, 8px);
+    background: var(--opc-error-bg, #fdeaea);
+    color: var(--opc-error-color, var(--error-red-color, #d51f28));
+    font-size: 14px;
+}
+
+.opc-message-error-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.opc-message-success {
+    padding: 8px 12px;
+    border-radius: var(--border-radius, 8px);
+    background: var(--opc-success-bg, #e8f6ee);
+    color: var(--opc-success-color, var(--success-green-color, #207d4c));
+    font-size: 14px;
+}
+
+.opc-cart-warnings {
+    /* These page-level notices are siblings of the two checkout columns. Keep them
+       above both columns instead of allowing grid auto-placement to displace them. */
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.opc-general-errors {
+    /* lives inside _ConfirmOrder.cshtml's own aside section now, not as a direct child of the
+       .opc grid, so it needs no grid-column span - just stacks like any other block there */
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.opc-general-errors:empty {
+    display: none;
+}
+
+.opc-general-errors .opc-message-error {
+    margin: 0;
+}
+
+.opc-message-info {
+    padding: 8px 12px;
+    border-radius: var(--border-radius, 8px);
+    background: var(--opc-info-bg, #eaf3fb);
+    color: var(--opc-info-color, var(--opc-accent-color, var(--dark-blue, #006699)));
+    font-size: 14px;
+}
+
+[aria-invalid="true"] {
+    border-color: var(--opc-error-color, var(--error-red-color, #d51f28));
+}
+
+.opc-empty {
+    padding: 32px;
+    text-align: center;
+    color: var(--opc-muted-color, #6b6b6b);
+}
+
+/* ---------- confirm dialog ---------- */
+
+/* Replaces window.confirm() for the cart item and address delete flows (see dialog.js) - a native
+   <dialog>, so focus trapping, Escape-to-close and the backdrop all come for free. */
+.opc-confirm-dialog {
+    /* the site's own CSS reset zeroes margin on every element, which otherwise beats the browser's
+       native dialog:modal { margin: auto } centering rule - restore it explicitly */
+    margin: auto;
+    width: calc(100% - 32px);
+    max-width: 360px;
+    padding: 20px;
+    border: 0;
+    border-radius: var(--border-radius, 8px);
+    background: var(--opc-surface-color, #fff);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .15);
+}
+
+.opc-confirm-dialog::backdrop {
+    background: rgba(0, 0, 0, .5);
+}
+
+.opc-confirm-dialog-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.opc-confirm-dialog-message {
+    margin: 0;
+    font-size: 15px;
+}
+
+.opc-confirm-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.opc-confirm-dialog-cancel,
+.opc-confirm-dialog-confirm {
+    padding: 8px 16px;
+    border-radius: var(--border-radius, 8px);
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.opc-confirm-dialog-cancel {
+    border: 1px solid var(--opc-border-color, #e4e4e4);
+    background: var(--opc-surface-color, #fff);
+    color: inherit;
+}
+
+.opc-confirm-dialog-cancel:hover {
+    background: var(--opc-border-color, #e4e4e4);
+}
+
+.opc-confirm-dialog-confirm {
+    border: 0;
+    background: var(--opc-error-color, var(--error-red-color, #d51f28));
+    color: #fff;
+}
+
+.opc-confirm-dialog-confirm:hover {
+    filter: brightness(0.9);
+}

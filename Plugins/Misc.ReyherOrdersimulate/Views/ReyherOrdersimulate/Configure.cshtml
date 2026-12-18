@@ -1,0 +1,104 @@
+@model Nop.Plugin.Kfa.ReyherOrdersimulate.Models.ReyherConfigureModel
+@{
+    Layout = "_ConfigurePlugin";
+}
+
+<form asp-controller="ReyherOrdersimulate" asp-action="Configure" method="post">
+    <div class="cards-group">
+        <div class="card card-default">
+            <div class="card-header">
+                REYHER API settings
+            </div>
+            <div class="card-body">
+                <div class="form-group row">
+                    <div class="col-md-3"><label asp-for="Username">Username</label></div>
+                    <div class="col-md-9">
+                        <input asp-for="Username" class="form-control" />
+                        <span asp-validation-for="Username" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-3"><label asp-for="Password">Password</label></div>
+                    <div class="col-md-9">
+                        <input asp-for="Password" class="form-control" type="password" placeholder="Leave blank to keep current password" />
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-3"><label asp-for="TokenUrl">Token URL</label></div>
+                    <div class="col-md-9">
+                        <input asp-for="TokenUrl" class="form-control" />
+                        <span asp-validation-for="TokenUrl" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-3"><label asp-for="OrderSimulateUrl">Order Simulate URL</label></div>
+                    <div class="col-md-9">
+                        <input asp-for="OrderSimulateUrl" class="form-control" />
+                        <span asp-validation-for="OrderSimulateUrl" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-3"><label asp-for="RequestDelaySeconds">Request delay (seconds)</label></div>
+                    <div class="col-md-9">
+                        <input asp-for="RequestDelaySeconds" class="form-control" />
+                        <span asp-validation-for="RequestDelaySeconds" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-3"><label asp-for="MaxItemsPerRequest">Max items per request</label></div>
+                    <div class="col-md-9">
+                        <input asp-for="MaxItemsPerRequest" class="form-control" />
+                        <span asp-validation-for="MaxItemsPerRequest" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-3"><label asp-for="MaxRequestsPerDay">Max requests per day</label></div>
+                    <div class="col-md-9">
+                        <input asp-for="MaxRequestsPerDay" class="form-control" />
+                        <span asp-validation-for="MaxRequestsPerDay" class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-3"><label asp-for="EnableDebugLogging">Debug logging</label></div>
+                    <div class="col-md-9"><input asp-for="EnableDebugLogging" type="checkbox" /></div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <button type="submit" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</form>
+
+<form asp-controller="ReyherOrdersimulate" asp-action="TestLookup" method="post">
+    <div class="cards-group">
+        <div class="card card-default">
+            <div class="card-header">Test lookup</div>
+            <div class="card-body">
+                <div class="form-group row">
+                    <div class="col-md-3"><label asp-for="TestMpn">MPN</label></div>
+                    <div class="col-md-9"><input asp-for="TestMpn" class="form-control" /></div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-3"><label asp-for="TestQuantity">Quantity</label></div>
+                    <div class="col-md-9"><input asp-for="TestQuantity" class="form-control" /></div>
+                </div>
+            </div>
+            <div class="card-footer">
+                <button type="submit" class="btn btn-success">Run lookup</button>
+            </div>
+        </div>
+    </div>
+</form>
+
+@if (!string.IsNullOrWhiteSpace(Model.LastResultJson))
+{
+    <div class="cards-group">
+        <div class="card card-default">
+            <div class="card-header">Last response</div>
+            <div class="card-body">
+                <pre style="white-space: pre-wrap;">@Model.LastResultJson</pre>
+            </div>
+        </div>
+    </div>
+}

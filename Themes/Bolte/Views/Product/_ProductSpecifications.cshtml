@@ -1,0 +1,249 @@
+@model ProductSpecificationModel
+@using System.Net
+@using Nop.Core.Domain.Catalog;
+@using System.Globalization
+@using System.Text.RegularExpressions
+@using System.Linq
+
+@functions {
+
+    string GetSpecValue(ProductSpecificationModel model, params string[] names)
+    {
+        foreach (var attr in model.Groups.SelectMany(g => g.Attributes))
+        {
+            if (names.Any(n => attr.Name.Equals(n, StringComparison.OrdinalIgnoreCase)))
+            {
+                return string.Join(" ", attr.Values.Select(v => v.ValueRaw));
+            }
+        }
+
+        return "";
+    }
+
+    decimal? ParseDecimal(string input)
+    {
+        if (string.IsNullOrWhiteSpace(input))
+            return null;
+
+        input = Regex.Replace(input, @"[^\d,.]", "").Replace(",", ".");
+
+        if (decimal.TryParse(input, NumberStyles.Any, CultureInfo.InvariantCulture, out var value))
+            return value;
+
+        return null;
+    }
+
+    decimal? GetCo2Factor(string material)
+    {
+        if (string.IsNullOrWhiteSpace(material))
+            return null;
+
+        material = WebUtility.HtmlDecode(material).ToLowerInvariant();
+
+        var factors = new List<decimal>();
+
+        // Rustfri / syrefast
+        if (material.Contains("rustfri") ||
+            material.Contains("syrefast") ||
+            material.Contains("a2") ||
+            material.Contains("a4") ||
+            material.Contains("duplex") ||
+            material.Contains("super duplex"))
+        {
+            factors.Add(6.15m);
+        }
+
+        // Titanium
+        if (material.Contains("titan"))
+        {
+            factors.Add(10.50m);
+        }
+
+        // Aluminium
+        if (material.Contains("aluminium"))
+        {
+            factors.Add(8.14m);
+        }
+
+        // Kobber
+        if (material.Contains("kobber"))
+        {
+            factors.Add(3.52m);
+        }
+
+        // Bronze
+        if (material.Contains("bronze"))
+        {
+            factors.Add(4.20m);
+        }
+
+        // Messing
+        if (material.Contains("messing"))
+        {
+            factors.Add(4.00m);
+        }
+
+        // Nylon / plast / resin
+        if (material.Contains("nylon") ||
+            material.Contains("plast") ||
+            material.Contains("polyamid") ||
+            material.Contains("resin"))
+        {
+            factors.Add(2.50m);
+        }
+
+        // Jern / stål
+        if (material.Contains("stål") ||
+            material.Contains("fjederstål") ||
+            material.Contains("støbejern") ||
+            material.Contains("smedejern") ||
+            material.Contains("smedebart"))
+        {
+            factors.Add(1.80m);
+        }
+
+        // ASTM / speciallegeringer
+        if (material.Contains("a320") ||
+            material.Contains("astm"))
+        {
+            factors.Add(2.50m);
+        }
+
+        // Monel
+        if (material.Contains("monel"))
+        {
+            factors.Add(8.80m);
+        }
+
+        if (!factors.Any())
+            return null;
+
+        // Brug højeste faktor ved kombinationsmaterialer
+        return factors.Max();
+    }
+}
+
+@if (Model.Groups.SelectMany(g => g.Attributes).ToList().Count > 0)
+{
+    var material = GetSpecValue(Model, "Materiale");
+
+    var antalPrKasseText = GetSpecValue(Model,
+        "Antal pr. kasse",
+        "Antal pr kasse");
+
+    var vaegtPr100Text = GetSpecValue(Model,
+        "Vægt pr. 100 stk (Kg)",
+        "Vægt pr. 100 stk",
+        "Vægt pr 100 stk");
+
+    var antalPrKasse = ParseDecimal(antalPrKasseText);
+    var vaegtPr100 = ParseDecimal(vaegtPr100Text);
+    var co2Factor = GetCo2Factor(material);
+
+    decimal? co2Aftryk = null;
+
+    if (antalPrKasse.HasValue && vaegtPr100.HasValue && co2Factor.HasValue)
+    {
+        var totalVaegtKg = (vaegtPr100.Value / 100m) * antalPrKasse.Value;
+        co2Aftryk = totalVaegtKg * co2Factor.Value;
+    }
+
+    <div class="product-specs-box">
+        <div class="table-wrapper">
+            <table class="data-table">
+                <colgroup>
+                    <col width="25%" />
+                    <col />
+                </colgroup>
+
+                <tbody>
+
+                    @foreach (var group in Model.Groups)
+                    {
+                        if (group.Attributes.Count > 0)
+                        {
+                            if (group.Id > 0)
+                            {
+                                <tr>
+                                    <td class="spec-group-name">
+                                        @group.Name
+                                    </td>
+                                </tr>
+                            }
+
+                            for (int i = 0; i < group.Attributes.Count; i++)
+                            {
+                                var attr = group.Attributes[i];
+
+                                <tr @(i % 2 == 0 ? Html.Raw(" class=\"odd\"") : Html.Raw(" class=\"even\""))>
+
+                                    <td class="spec-name">
+                                        @attr.Name
+                                    </td>
+
+                                    <td class="spec-value">
+
+                                        @for (int j = 0; j < attr.Values.Count; j++)
+                                        {
+                                            var value = attr.Values[j];
+
+                                            if (!string.IsNullOrEmpty(value.ColorSquaresRgb)
+                                                && (value.AttributeTypeId == (int)SpecificationAttributeType.Option))
+                                            {
+                                                <div class="attribute-squares color-squares">
+                                                    <span class="attribute-square-container"
+                                                          title="@Html.Raw(value.ValueRaw)">
+
+                                                        <span class="attribute-square"
+                                                              style="background-color: @(value.ColorSquaresRgb);">
+                                                            &nbsp;
+                                                        </span>
+
+                                                    </span>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                @Html.Raw(value.ValueRaw)
+                                            }
+
+                                            if (j != attr.Values.Count - 1)
+                                            {
+                                                <text>,&nbsp;</text>
+                                            }
+                                        }
+
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    }
+
+                    @if (co2Aftryk.HasValue)
+                    {
+                        <tr class="even">
+
+                            <td class="spec-name">
+                                 <i class="bi bi-leaf"></i> Estimeret CO2-aftryk
+                            </td>
+
+                            <td class="spec-value">
+                                Ca. @co2Aftryk.Value.ToString("0.##", new CultureInfo("da-DK")) kg CO2e pr. kasse
+
+                                <br />
+
+                                <small>
+                                    <strong>Estimeret ud fra materialetype og produktvægt.</strong>
+                                </small>
+                            </td>
+
+                        </tr>
+                    }
+                    <tr>
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+    @await Html.PartialAsync("_TorqueInfoBox")
+}

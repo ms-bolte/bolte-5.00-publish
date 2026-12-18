@@ -1,0 +1,16 @@
+﻿{
+  "Group": "KONGERSLEV FASTENERS ApS",
+  "FriendlyName": "CloudFlare Turnstile",
+  "SupportedVersions": [
+    "5.00"
+  ],
+  "Author": "KONGERSLEV FASTENERS ApS",
+  "DisplayOrder": 0,
+  "FileName": "Nop.Kfa.Plugin.Turnstile.dll",
+  "Description": "",
+  "LimitedToStores": [],
+  "LimitedToCustomerRoles": [],
+  "DependsOnSystemNames": [],
+  "SystemName": "plugin.kfa.turnstile",
+  "Version": "1.02"
+}

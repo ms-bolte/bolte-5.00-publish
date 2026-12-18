@@ -1,0 +1,259 @@
+@model ProductSpecificationModel
+
+@using Nop.Core.Domain.Catalog;
+@{
+    string Norm = "";
+    string Dimension = "";
+    string TechicalImage = "";
+}
+
+@if (Model.Groups.Count > 0)
+{
+    if (Model.Groups.Count >= 1)
+    {
+        var n = Model.Groups[0].Attributes.Where(x => x.Name == "Norm").FirstOrDefault();
+        var d = Model.Groups[0].Attributes.Where(x => x.Name == "Dimension").FirstOrDefault();
+
+        if (n != null)
+        {
+            Norm = n.Values.FirstOrDefault().ValueRaw;
+        }
+
+        if (d != null)
+        {
+            Dimension = d.Values.FirstOrDefault().ValueRaw.Replace("&#216;", "").Replace("M", "").Replace("#", "");
+        }
+
+        TechicalImage = "/images/uploaded/datastore/Norm/" + Norm + ".jpg";
+    }
+
+    <div class="original-technical-data" style="display:none;">
+        <div class="row">
+            <div class="col-xs-12 technical-image" style="overflow: hidden;">
+                <img src="@TechicalImage" alt="Teknisk tegning af @Norm" style="max-width: 100%; height: auto;">
+            </div>
+
+            <div class="col-xs-12">
+                <div class="techincaldata-block"></div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .technical-custom-cta {
+            margin: 26px auto 8px auto;
+            padding: 24px 26px;
+            border: 1px solid #d9e4f5;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f7faff 0%, #ffffff 100%);
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            max-width: 90%;
+            box-shadow: 0 4px 14px rgba(31, 66, 135, 0.08);
+        }
+
+        .technical-custom-cta-icon {
+            min-width: 110px;
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #5674b9 0%, #21468f 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 46px;
+        }
+
+        .technical-custom-cta-content {
+            flex: 1;
+            text-align: left;
+        }
+
+        .technical-custom-cta-title {
+            margin: 0 0 8px 0;
+            color: #21468f;
+            font-size: 25px;
+            line-height: 1.15;
+            font-weight: 700;
+        }
+
+        .technical-custom-cta-text {
+            margin: 0 0 14px 0;
+            color: #24324a;
+            font-size: 15px;
+            line-height: 1.45;
+        }
+
+        .technical-custom-cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .technical-custom-cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 7px;
+            background: #21468f;
+            color: #fff !important;
+            font-weight: 700;
+            text-decoration: none !important;
+            box-shadow: 0 3px 8px rgba(33, 70, 143, 0.22);
+            cursor: pointer;
+        }
+
+        .technical-custom-cta-button:hover {
+            background: #17346f;
+            color: #fff !important;
+            text-decoration: none !important;
+        }
+
+        .technical-custom-cta-button-secondary {
+            background: #ffffff;
+            color: #21468f !important;
+            border: 1px solid #21468f;
+            box-shadow: none;
+        }
+
+        .technical-custom-cta-button-secondary:hover {
+            background: #eef4ff;
+            color: #17346f !important;
+        }
+
+        .technical-custom-cta-link {
+            display: block;
+            margin-top: 10px;
+            color: #21468f;
+            font-size: 14px;
+            text-decoration: none;
+        }
+
+        .technical-custom-cta-link:hover {
+            text-decoration: underline;
+        }
+
+        @@media (max-width: 767px) {
+            .technical-custom-cta {
+                flex-direction: column;
+                text-align: center;
+                padding: 22px 18px;
+                max-width: 100%;
+            }
+
+            .technical-custom-cta-content {
+                text-align: center;
+            }
+
+            .technical-custom-cta-actions {
+                justify-content: center;
+            }
+
+            .technical-custom-cta-icon {
+                width: 90px;
+                height: 90px;
+                min-width: 90px;
+                font-size: 38px;
+            }
+
+            .technical-custom-cta-title {
+                font-size: 22px;
+            }
+        }
+    </style>
+
+    <script type="text/javascript" asp-location="Footer">
+        $.ajax({
+            type: "POST",
+            url: "/Plugins/BolteTechnicalData/GetExcelData",
+            data: { Norm: "@Norm", Dimension: "@Dimension" },
+            timeout: 5000
+        }).done(function (data) {
+
+            var productCustomData = {
+                norm: "@Norm",
+                dimension: "@Dimension",
+                productUrl: window.location.href,
+                productTitle: $(".product-name h1").text().trim()
+            };
+
+            var cta = '';
+            cta += '<div class="technical-custom-cta">';
+            cta += '  <div class="technical-custom-cta-icon">';
+            cta += '      <i class="fas fa-tools"></i>';
+            cta += '  </div>';
+            cta += '  <div class="technical-custom-cta-content">';
+            cta += '      <h3 class="technical-custom-cta-title">Finder du ikke det emne du leder efter?</h3>';
+            cta += '      <p class="technical-custom-cta-text">Vi tilbyder specialfremstilling og ændringer til design, mål, materiale eller overflade.</p>';
+            cta += '      <div class="technical-custom-cta-actions">';
+            cta += '          <a class="technical-custom-cta-button" href="/fremstilling">Se muligheder for fremstilling <i class="fas fa-chevron-right"></i></a>';
+            cta += '          <a class="technical-custom-cta-button technical-custom-cta-button-secondary" href="#" id="customize-this-product">Eller tilpas dette emne <i class="fas fa-edit"></i></a>';
+            cta += '      </div>';
+            cta += '      <a class="technical-custom-cta-link" href="/fremstilling">bolte.dk/fremstilling <i class="fas fa-external-link-alt"></i></a>';
+            cta += '  </div>';
+            cta += '</div>';
+
+            var m = '<tr>';
+            m += '<td colspan="2" style="margin: 0px; padding: 0px; border: 0px;">';
+            m += '<p style="font-weight: 400;" class="technical-data-notice text-center sd" role="alert"><i class="fas fa-exclamation-circle"></i> ';
+            m += '@T("producttab.technical.data.message")';
+            m += '</p>';
+            m += '</td>';
+            m += '</tr>';
+
+            var d = '<tr>';
+            d += '<td colspan="2" style="margin: 0px; padding: 0px; border: 0px;">';
+            d += '<p style="font-weight: 400;" class="technical-data-notice text-center" role="alert"><i class="fas fa-exclamation-circle"></i> ';
+            d += '@T("producttab.technical.data.default.message")';
+            d += '</p>';
+            d += '</td>';
+            d += '</tr>';
+
+            var p = '<tr>';
+            p += '<td style="margin: 0px; border: 0px; text-align:center;"><i class="fa fa-file-pdf"></i></td>';
+            p += '<td style="margin: 0px; padding: 0px; border: 0px;"><span id="pdflink"></span></td>';
+            p += '</tr>';
+
+            if (data.includes("tr")) {
+                $(".techincaldata-block").html(data);
+
+                if ($('.originalpdflink').length) {
+                    $('.techincaldata-block table').addClass('data-table').append(p).append(d);
+                    $(".originalpdflink").appendTo("#pdflink");
+                } else {
+                    $('.techincaldata-block table').addClass('data-table').append(d);
+                }
+
+                // CTA hidden on request – re-enable by uncommenting the line below
+                // $(".techincaldata-block").append(cta);
+
+                var technicaldata = $(".original-technical-data").html();
+                $('.technicaldata').append(technicaldata);
+                $(".original-technical-data").remove();
+
+            } else {
+                var t = '<div class="row" style="background: #fff; width: 90%;">';
+                t += '<div class="col-md-12">';
+                t += '<table class="data-table">';
+                t += m;
+                t += '</table>';
+                t += cta;
+                t += '</div>';
+                t += '</div>';
+
+                $('.technicaldata').html(t);
+            }
+
+            $(document).off("click", "#customize-this-product").on("click", "#customize-this-product", function (e) {
+                e.preventDefault();
+
+                localStorage.setItem("customProductionData", JSON.stringify(productCustomData));
+                window.location.href = "/fremstilling";
+            });
+        });
+    </script>
+}

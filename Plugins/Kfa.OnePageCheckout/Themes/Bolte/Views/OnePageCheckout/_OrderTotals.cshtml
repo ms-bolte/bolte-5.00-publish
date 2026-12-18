@@ -1,0 +1,56 @@
+@model OnePageCheckoutPageModel
+@using Nop.Core.Domain.Orders
+@using Nop.Services.Orders
+@using Nop.Web.Factories
+@inject IShoppingCartService shoppingCartService
+@inject IShoppingCartModelFactory shoppingCartModelFactory
+@inject IStoreContext storeContext
+@*
+    Bolte skin: the totals block of the old SevenSpikes Bolte OrderSummary.cshtml (.checkout-summary
+    with summary-row / summary-divider / total-row), styled by the site theme's custom.css. The section
+    element itself carries .total-info.checkout-summary-wrapper (see Index.cshtml).
+
+    The values come from the core order totals model, so tax, discounts and the Bolte-only TotalWeight
+    and CertificateFee (Nop.Web/Customization) behave exactly as elsewhere in the store.
+*@
+@{
+    var cart = await shoppingCartService.GetShoppingCartAsync(
+        await workContext.GetCurrentCustomerAsync(), ShoppingCartType.ShoppingCart, (await storeContext.GetCurrentStoreAsync()).Id);
+    var totals = await shoppingCartModelFactory.PrepareOrderTotalsModelAsync(cart, false);
+
+    //no saved shipping option yet: shipping shows "calculated during checkout", and bolte.js reads
+    //data-shipping-missing to save the (hidden) shipping method so the real price appears
+    var shippingMissing = totals.RequiresShipping && string.IsNullOrEmpty(totals.Shipping);
+}
+
+<div class="checkout-summary" data-shipping-missing="@(shippingMissing ? "true" : null)">
+    <div class="summary-row">
+        <span class="summary-label"><i class="bi bi-receipt" aria-hidden="true"></i> Sub-total</span>
+        <span class="summary-value">@totals.SubTotal</span>
+    </div>
+    <div class="summary-row">
+        <span class="summary-label"><i class="bi bi-boxes" aria-hidden="true"></i> Estimeret vægt i alt.</span>
+        <span class="summary-value">@totals.TotalWeight</span>
+    </div>
+    <div class="summary-row">
+        <span class="summary-label"><i class="bi bi-truck" aria-hidden="true"></i> Fragt</span>
+        <span class="summary-value">@(shippingMissing ? T("ShoppingCart.Totals.CalculatedDuringCheckout").Text : totals.Shipping)</span>
+    </div>
+
+    @if (!string.IsNullOrEmpty(totals.CertificateFee))
+    {
+        <div class="summary-row">
+            <span class="summary-label"><i class="bi bi-file-earmark-check" aria-hidden="true"></i> Heraf 3.1 certifikat i alt:</span>
+            <span class="summary-value">@totals.CertificateFee</span>
+        </div>
+    }
+
+    <div class="summary-divider"></div>
+
+    <div class="summary-row total-row">
+        <span class="summary-label total-label"><i class="bi bi-bag-check" aria-hidden="true"></i> Total</span>
+        <span class="summary-value total-value">@totals.OrderTotal</span>
+        <br>
+        <span>ex. moms</span>
+    </div>
+</div>

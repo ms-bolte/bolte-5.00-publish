@@ -1,0 +1,535 @@
+/*
+ * One page checkout, Bolte skin (client specific).
+ *
+ * Exact copy of the 4.90 SevenSpikes RealOnePageCheckout look. The Bolte views under
+ * Themes/Bolte/Views/OnePageCheckout reproduce the old markup, so the Bolte site theme's own checkout
+ * rules (custom.css, pl.css, theme.custom-1.css) apply unchanged. This file holds what the old
+ * SevenSpikes plugin shipped itself:
+ *   1. Styles/RealOnePageCheckout.common.css        (structure, panel columns)
+ *   2. Themes/Bolte/Content/RealOnePageCheckout.css (Bolte look)
+ * ported verbatim except where noted, plus a short section 3 for the parts of the new client the old
+ * one did not have (busy state, error list, confirm dialog, mobile open state, [hidden]).
+ *
+ * The plugin's base Content/css/checkout.css is not loaded on the Bolte checkout.
+ */
+
+/* ===================== 1. RealOnePageCheckout.common.css ===================== */
+
+.ropc {
+    position: relative;
+}
+.ropc select {
+    max-width: 100%;
+}
+#opc-form {
+    position: relative;
+    min-height: 110px;
+}
+.ropc form:after,
+.ropc .panel-group:after,
+.ropc .section-body:after {
+    content: "";
+    display: block;
+    clear: both;
+}
+.ropc .panel {
+    display: block;
+    position: relative;
+    overflow: hidden;
+}
+.ropc .section:after {
+    content: "";
+    display: block;
+    clear: both;
+}
+.ropc .order-summary-panel,
+.ropc .order-totals-panel,
+.ropc .complete-order-panel {
+    clear: both;
+}
+
+@media all and (min-width: 769px) {
+    .ropc .panel-group-left {
+        float: left;
+        width: 40%;
+    }
+    .ropc .panel-group-right-top,
+    .ropc .panel-group-right-middle,
+    .ropc .panel-group-right-bottom {
+        float: right;
+        width: 58%;
+    }
+    .ropc .coupon-box-panel {
+        float: left;
+        width: 48%;
+    }
+    .ropc .giftcard-box-panel {
+        float: right;
+        width: 48%;
+    }
+}
+
+@media all and (min-width: 1025px) {
+    .ropc .panel-group-left {
+        width: 33%;
+    }
+    .ropc .panel-group-right-top,
+    .ropc .panel-group-right-middle,
+    .ropc .panel-group-right-bottom {
+        width: 65%;
+    }
+}
+
+/* ===================== 2. Themes/Bolte/Content/RealOnePageCheckout.css ===================== */
+
+.ropc .section {
+    margin: 0 0 10px !important;
+    padding: 0;
+    border: 1px solid #eee;
+    border-radius: 3px;
+    background-color: #fff;
+    overflow: hidden;
+}
+.ropc .section .title {
+    position: relative;
+    padding: 0 40px;
+    margin: 0;
+    height: 60px;
+    line-height: 60px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background-color: #f6f6f6;
+    text-align: center;
+    cursor: pointer;
+}
+.ropc .section .title:after {
+    content: "\77";
+    display: inline-block;
+    position: absolute;
+    top: 50%;
+    left: auto;
+    right: 20px;
+    -webkit-transform: translateY(-50%);
+    -ms-transform: translateY(-50%);
+    transform: translateY(-50%);
+    font-size: 10px;
+    color: #97c300;
+}
+.ropc .section .section-title strong {
+    font-size: 18px;
+    color: #444;
+    font-weight: 300;
+}
+.ropc .section-body {
+    display: none;
+    padding: 30px 20px;
+}
+.ropc .inputs span.ng-binding {
+    display: block;
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: #ff4f60;
+    font-weight: 700;
+}
+.ropc .choose-address {
+    margin: 0 auto 30px;
+    max-width: 500px;
+}
+.ropc .choose-address select {
+    width: 500px;
+    max-width: 100%;
+}
+.ropc .form-fields,
+.ropc .shipping-options {
+    max-width: 500px;
+    margin: 0 auto;
+}
+.ropc .ship-to-same-address {
+    margin: 30px 0 0 !important;
+}
+.ropc .pickup-in-store .options {
+    margin: 0 0 10px;
+    color: #444;
+}
+.ropc .ship-to-same-address input[type="checkbox"] + label,
+.ropc .pickup-in-store input[type="checkbox"] + label {
+    font-size: 15px;
+}
+.ropc .pickup-points {
+    margin: 10px 0 0;
+}
+.ropc .pickup-points-map {
+    width: 100% !important;
+    height: 300px !important;
+    min-width: 0;
+    min-height: 0;
+    margin: 20px 0 0;
+}
+.ropc .inputs .message-error {
+    margin-top: 2px;
+}
+.ropc .shipping-method .method-list,
+.ropc .payment-method .method-list {
+    max-width: 500px;
+    margin: auto;
+    text-align: center;
+}
+.ropc .payment-method .use-reward-points {
+    max-width: 800px;
+    margin: 0 auto 30px;
+    text-align: center;
+}
+.ropc .payment-method .payment-details {
+    min-width: 0;
+}
+.ropc .payment-info {
+    max-width: 800px;
+    margin: 30px auto 0;
+    text-align: left;
+}
+.ropc .payment-info .info table {
+    border: none;
+}
+.ropc .payment-info .info {
+    padding: 0;
+}
+.ropc .payment-info .info p {
+    text-align: left;
+}
+.ropc .payment-description {
+    margin: 3px 0 0;
+}
+.ropc .order-summary-panel .section-body {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+.ropc .cart {
+    margin: 0;
+}
+.ropc .cart .sku {
+    display: none;
+}
+.ropc .attributes-panel .attribute-list {
+    text-align: center;
+}
+.ropc .attribute-name {
+    margin: 0 0 5px;
+    font-weight: bold;
+}
+.ropc .attribute-values {
+    line-height: 24px;
+    margin: 0 0 15px;
+}
+.ropc .coupon-box-panel,
+.ropc .giftcard-box-panel {
+    text-align: center;
+}
+.ropc .coupon-box-panel .hint,
+.ropc .giftcard-box-panel .hint {
+    margin: 0 0 20px;
+    font-size: 15px;
+    color: #8c8c8c;
+}
+.ropc .coupon-box-panel .coupon-code,
+.ropc .giftcard-box-panel .coupon-code {
+    max-width: 500px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+.ropc .coupon-box-panel input[type="text"],
+.ropc .giftcard-box-panel input[type="text"] {
+    float: left;
+    width: calc(100% - 105px);
+}
+.ropc .coupon-box-panel .coupon-code button,
+.ropc .giftcard-box-panel .coupon-code button {
+    display: inline-block;
+    float: left;
+    border: none;
+    height: 45px;
+    width: 100px;
+    line-height: 45px;
+    padding: 0 15px;
+    margin: 0 0 0 5px;
+    background-color: #f1f1f1;
+    border-radius: 3px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #8c8c8c;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: all .1s ease;
+}
+.ropc .coupon-box-panel .coupon-code button:hover,
+.ropc .giftcard-box-panel .coupon-code button:hover {
+    background-color: #eaeaea;
+}
+.ropc .coupon-box-panel .message,
+.ropc .giftcard-box-panel .message {
+    margin: 5px 0 0;
+    font-size: 13px;
+    font-weight: 700;
+}
+.ropc .coupon-box-panel .message-success,
+.ropc .giftcard-box-panel .message-success {
+    color: #97c300;
+}
+.ropc .coupon-box-panel .message-failure,
+.ropc .giftcard-box-panel .message-failure {
+    color: #ff4f60;
+}
+.ropc .coupon-box-panel .current-code {
+    margin: 10px 0 0;
+}
+.ropc .coupon-box-panel .current-code span {
+    display: inline-block;
+    vertical-align: middle;
+    color: #444;
+    font-size: 14px;
+}
+.ropc .coupon-box-panel .current-code button {
+    display: inline-block;
+    margin-left: 5px;
+    width: 16px;
+    height: 16px;
+    border: 0;
+    background-color: #f1f1f1;
+    border-radius: 3px;
+    vertical-align: middle;
+    font-size: 0;
+}
+.ropc .coupon-box-panel .current-code button:before {
+    content: "\7a";
+    display: inline-block;
+    vertical-align: bottom;
+    color: #8c8c8c;
+    font-size: 10px;
+}
+.ropc .total-info,
+.ropc .complete-order-panel > div {
+    max-width: 400px;
+    margin: 0 auto;
+}
+.ropc .complete-order-panel {
+    padding: 0 20px 50px;
+    background-color: #f6f6f6;
+    border-radius: 0 0 3px 3px;
+}
+.ropc .complete-order-panel > .terms-of-service {
+    margin-bottom: 30px;
+}
+.ropc .error-list {
+    color: #ff4f60;
+    font-weight: 700;
+    margin: 0 0 20px;
+    text-align: center;
+}
+.ropc .complete-button button {
+    border: none;
+    height: 45px;
+    width: 100%;
+    padding: 0 25px;
+    border-radius: 3px;
+    color: #fff;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 15px;
+    transition: all .2s ease;
+}
+.ropc .complete-button button:hover {
+    background-color: #e8af00;
+}
+.ropc input::-webkit-outer-spin-button,
+.ropc input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+@media all and (min-width: 481px) {
+    .ropc .order-summary-panel .section-body {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+}
+
+@media all and (min-width: 769px) {
+    .panel-group-left .section-body {
+        max-width: 470px;
+        margin: 0 auto;
+    }
+    .ropc .section .title:after {
+        content: none !important;
+        display: none !important;
+    }
+    .ropc .section-body {
+        display: block !important;
+    }
+    .ropc .shipping-method .method-list,
+    .ropc .payment-method .method-list,
+    .ropc .payment-method .use-reward-points {
+        max-width: none;
+    }
+    .ropc .coupon-box-panel,
+    .ropc .giftcard-box-panel {
+        width: 100%;
+        float: none;
+    }
+}
+
+/* ===================== 3. new client, not in the old sheets ===================== */
+
+/* [hidden] must win over the display values above (ship-to-same, address buttons, addons) */
+.ropc [hidden] {
+    display: none !important;
+}
+
+/* The old page wrapped the totals in a second .section-body element ("ng-scope" in custom.css). */
+.ropc .total-info.checkout-summary-wrapper {
+    margin-top: 15px;
+}
+
+/* Mobile: the old jQuery slideToggle opened .section-body; bolte.js sets .is-open on the .section
+   instead, which swap.js never replaces, so an open section stays open after a refresh. */
+@media all and (max-width: 768px) {
+    .ropc .section.is-open > .section-body {
+        display: block;
+    }
+    .ropc .section .title {
+        user-select: none;
+    }
+}
+
+/* the quantity is changed with the +/- buttons only, as before (readonly instead of disabled so the
+   plugin can still read and post it) */
+.ropc .checkout-cart-item__side .qty-input[readonly] {
+    background-color: #eee;
+    cursor: default;
+}
+
+/* the remove button in the cart item's media column */
+.ropc .checkout-cart-item .remove-product {
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 3px;
+    background-color: #f1f1f1;
+    color: #8c8c8c;
+    font-size: 17px;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+.ropc .checkout-cart-item .remove-product:hover {
+    background-color: #eaeaea;
+}
+
+/* errors from any step land in [data-opc-general-errors] (swap.js), styled as the old .error-list */
+.ropc .error-list .opc-message-error-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.ropc .error-list:empty {
+    display: none;
+}
+.ropc [aria-invalid="true"],
+.ropc .input-validation-error {
+    border-bottom: 2px solid #ff4f60 !important;
+}
+.ropc .message-error.cart-warnings {
+    margin: 0 0 20px;
+    text-align: center;
+}
+
+/* busy state: the old .panel-loader-effect overlay (white veil + Bolte green pulse) */
+.ropc [data-checkout-section].is-loading {
+    position: relative;
+    pointer-events: none;
+}
+.ropc [data-checkout-section].is-loading:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background-color: rgba(255, 255, 255, .6);
+}
+.ropc [data-checkout-section].is-loading:after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 6;
+    width: 0;
+    height: 0;
+    border: 0 solid #97c300;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: opc-bolte-loader 1.6s cubic-bezier(0, 0, .09, .99) infinite;
+}
+@keyframes opc-bolte-loader {
+    0% {
+        width: 0;
+        height: 0;
+        border-width: 0;
+        opacity: 1;
+    }
+    100% {
+        width: 52px;
+        height: 52px;
+        border-width: 3px;
+        opacity: 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ropc [data-checkout-section].is-loading:after {
+        animation: none;
+        width: 30px;
+        height: 30px;
+        border-width: 3px;
+    }
+}
+
+/* the styled delete confirmation (dialog.js) - same look as the old site popups */
+.opc-confirm-dialog {
+    max-width: 400px;
+    width: calc(100% - 32px);
+    padding: 0;
+    border: 1px solid #eee;
+    border-radius: 3px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .15);
+}
+.opc-confirm-dialog::backdrop {
+    background: rgba(0, 0, 0, .4);
+}
+.opc-confirm-dialog-body {
+    padding: 30px 20px 20px;
+    text-align: center;
+}
+.opc-confirm-dialog-message {
+    margin: 0 0 20px;
+    font-size: 15px;
+    color: #444;
+}
+.opc-confirm-dialog-actions {
+    display: flex;
+    gap: 10px;
+}
+.opc-confirm-dialog-actions button {
+    flex: 1;
+    height: 45px;
+    border: 0;
+    border-radius: 3px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+.opc-confirm-dialog-cancel {
+    background-color: #f1f1f1;
+    color: #8c8c8c;
+}
+.opc-confirm-dialog-confirm {
+    background-color: #0d69a4;
+    color: #fff;
+}

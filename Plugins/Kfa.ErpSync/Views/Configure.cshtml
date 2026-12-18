@@ -1,0 +1,46 @@
+@model Nop.Plugin.Kfa.ErpSync.Models.ConfigurationModel
+@{
+    Layout = "_ConfigurePlugin";
+}
+
+<form asp-controller="ErpSync" asp-action="Configure" method="post">
+    <div class="cards-group">
+        <div class="card card-default">
+            <div class="card-header">
+                ERP Sync Settings
+            </div>
+            <div class="card-body">
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="ApiBaseUrl" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="ApiBaseUrl" />
+                        <span asp-validation-for="ApiBaseUrl"></span>
+                        <span class="form-text text-muted">
+                            The base URL of the ERP API, e.g. https://erp-api.example.com
+                        </span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-9 offset-md-3">
+                        <span class="form-text text-muted">
+                            Endpoints that should run on a schedule are set up under
+                            <a asp-controller="ErpSync" asp-action="Jobs">ERP Sync jobs</a>.
+                        </span>
+                    </div>
+                </div>
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        &nbsp;
+                    </div>
+                    <div class="col-md-9">
+                        <button type="submit" name="save" class="btn btn-primary">
+                            @T("Admin.Common.Save")
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

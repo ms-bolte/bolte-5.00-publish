@@ -1,0 +1,287 @@
+/*
+ * One page checkout, net2kompagniet skin.
+ *
+ * The views in Themes/net2kompagniet/Views reuse the 4.50 checkout's class names, and the theme still
+ * loads the CSS that styled them (custom.css, combine.css, ka.css, responsive.css, themecustom.css).
+ * So this file mostly switches off the plugin's own layout (Content/css/checkout.css) and fills the
+ * gaps where the new markup differs from the old: the core address form, the confirm button and the
+ * order/quote buttons.
+ */
+
+.n2k-opc {
+    --border-radius: 0;
+    --opc-accent-color: #41aa22;
+    --opc-border-color: #ddd;
+    --opc-muted-color: #828282;
+    --opc-error-color: #d51f28;
+    display: block;
+    max-width: none;
+    margin: 0;
+}
+
+/* the theme's .form-row / .billing-list rules set display, which would beat the hidden attribute */
+.n2k-opc [hidden] {
+    display: none !important;
+}
+
+/* the theme's old Bootstrap reset sets dialog { display: block }, which shows the delete confirmation */
+.n2k-opc .opc-confirm-dialog:not([open]) {
+    display: none;
+}
+
+.n2k-opc #opc-form {
+    display: block;
+}
+
+.n2k-opc .opc-section {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+}
+
+.n2k-opc .opc-section-title {
+    margin: 0 0 22px;
+    padding: 0;
+    font-size: 18px;
+    line-height: 22px;
+    font-weight: 700;
+    color: #000;
+    text-transform: none;
+}
+
+.n2k-opc .opc-section-body {
+    padding: 0;
+}
+
+/* ---------- cart table ---------- */
+
+.n2k-opc [data-checkout-section="order-summary"] .ItemImage {
+    display: block;
+    max-width: 120px;
+    margin: 6px auto;
+}
+
+.n2k-opc [data-checkout-section="order-summary"] .qty-input {
+    width: 50px;
+    height: 30px;
+    padding: 1px 4px;
+    border: 1px solid #ddd;
+}
+
+/* custom.css floats the delete button right of an inline input, so they never shared a line */
+.n2k-opc .n2k-qty {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.n2k-opc .n2k-qty .qty-input,
+.n2k-opc .n2k-qty select.form-control,
+.n2k-opc .n2k-qty .btn.btn-danger {
+    box-sizing: border-box;
+    height: 30px;
+    margin: 0;
+}
+
+.n2k-opc .n2k-qty .btn.btn-danger {
+    float: none;
+    line-height: 28px;
+}
+
+.n2k-item-discount {
+    font-size: 13px;
+    color: #41aa22;
+}
+
+/* ---------- totals and order/quote buttons ---------- */
+
+.n2k-totals {
+    overflow: hidden;
+}
+
+.n2k-actions {
+    clear: both;
+    overflow: hidden;
+}
+
+/* custom.css sizes ".btn-wrap a" only; these two are buttons, so match them up */
+.n2k-actions .btn {
+    border: 0;
+    color: #fff;
+    font-size: 16px !important;
+    font-weight: 400;
+    line-height: 1.5;
+    padding: 9px 30px;
+    cursor: pointer;
+}
+
+.n2k-actions .n2k-btn-more {
+    background: #fff200;
+    color: #000;
+}
+
+.n2k-actions .n2k-btn-offer {
+    background: #F28021;
+}
+
+.n2k-actions .n2k-btn-order {
+    background: #41aa22;
+}
+
+.n2k-actions .btn.is-active {
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .25);
+}
+
+/* chosen automatically by net2kompagniet.js, never shown - as in 4.50 */
+.n2k-opc .n2k-shipping-method {
+    display: none !important;
+}
+
+/* ---------- addresses ---------- */
+
+.n2k-opc .form-row-holder {
+    margin: 0 -10px;
+}
+
+.n2k-opc .form-row-holder > .form-row {
+    padding: 0 10px;
+}
+
+.n2k-opc .opc-address-form .inputs label {
+    font-size: 15px;
+    line-height: 19px;
+    font-weight: 300;
+    color: #000;
+}
+
+.n2k-opc .opc-address-form .inputs input[type="text"],
+.n2k-opc .opc-address-form .inputs input[type="email"],
+.n2k-opc .opc-address-form .inputs input[type="tel"],
+.n2k-opc .opc-address-form .inputs select,
+.n2k-opc .opc-address-form .inputs textarea {
+    height: 35px;
+    padding: 2px 4px;
+    border: 1px solid #ddd;
+    border-radius: 0;
+    color: #828282;
+    font-size: 15px;
+}
+
+.n2k-opc .opc-address-form .inputs textarea {
+    height: auto;
+}
+
+.n2k-opc .opc-address-select select {
+    height: 35px;
+    border: 1px solid #ddd;
+    border-radius: 0;
+}
+
+/* combine.css positions every .contact-form checkbox absolutely, for the .check-list layout only */
+.n2k-opc .opc-ship-to-same input[type="checkbox"],
+.n2k-opc .opc-reward-points input[type="checkbox"] {
+    position: static;
+    flex: 0 0 auto;
+}
+
+.n2k-opc .opc-ship-to-same label {
+    margin: 0;
+    font-size: 15px;
+}
+
+.n2k-opc .opc-ship-to-same {
+    margin: 4px 0 20px;
+}
+
+/* ---------- payment ---------- */
+
+.n2k-opc .billing-list .billing-box label {
+    display: block;
+    cursor: pointer;
+}
+
+.n2k-opc .billing-list .billing-box label input[type="radio"] {
+    margin-right: 6px;
+}
+
+.n2k-opc .n2k-payment-fee {
+    font-weight: 400;
+    font-size: 15px;
+}
+
+.n2k-opc .n2k-no-payment-message {
+    display: none;
+}
+
+.n2k-opc.n2k-no-payment .n2k-no-payment-message {
+    display: block;
+}
+
+.n2k-opc.n2k-no-payment #AcceptTerms,
+.n2k-opc.n2k-no-payment [data-checkout-section="payment-info"] {
+    display: none;
+}
+
+/* payment-info is hidden but stays in the DOM, so main.js still posts SavePaymentInfo before ConfirmOrder */
+.n2k-opc [data-checkout-section="payment-info"] {
+    display: none !important;
+}
+
+/* ---------- confirm ---------- */
+
+.n2k-opc .check-list .read {
+    text-decoration: underline;
+}
+
+.n2k-opc #bnSubmit {
+    cursor: pointer;
+}
+
+.n2k-opc #bnSubmit:hover {
+    background: #379a1b;
+}
+
+.n2k-opc #bnSubmit:disabled {
+    opacity: .6;
+    cursor: default;
+}
+
+.n2k-opc .opc-general-errors {
+    margin: 0 0 12px;
+}
+
+/* ---------- "Gå til betaling", phones only (4.50 jquery.main.js openClose) ---------- */
+
+.n2k-billing-opener-holder {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .n2k-billing-opener-holder {
+        display: block;
+        margin: 10px 0 20px;
+    }
+
+    .n2k-billing-opener-holder .billing-opener {
+        width: 100%;
+        padding: 12px;
+        border: 0;
+        background: #41aa22;
+        color: #fff;
+        font-size: 18px;
+    }
+
+    .n2k-opc [data-n2k-billing-slide]:not(.is-open) {
+        display: none;
+    }
+
+    .n2k-opc .form-row-holder {
+        margin: 0;
+    }
+
+    .n2k-opc .form-row-holder > .form-row {
+        width: 100%;
+        padding: 0;
+    }
+}

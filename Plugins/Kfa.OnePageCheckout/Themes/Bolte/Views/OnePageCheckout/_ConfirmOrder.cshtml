@@ -1,0 +1,49 @@
+@model Nop.Web.Models.Checkout.CheckoutConfirmModel
+@using Nop.Web.Framework.Infrastructure
+@*
+    Bolte skin: the old SevenSpikes Bolte complete-order panel (.order-confirm .error-list,
+    .terms-of-service, .buttons.complete-button > button#checkout), styled by the site theme.
+    Plugin hooks kept: [data-opc-general-errors], #termsofservice, [data-opc-confirm].
+    The button text is the resource Plugins.Nop2doit.OnePageCheckout.Public.CompleteButton.
+*@
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutConfirmTop, additionalData = Model })
+
+@if (!string.IsNullOrEmpty(Model.MinOrderTotalWarning))
+{
+    <div class="order-confirm">
+        <ul class="error-list">
+            <li class="error-item"><span class="error-text">@Model.MinOrderTotalWarning</span></li>
+        </ul>
+    </div>
+}
+
+<div class="order-confirm error-list" data-opc-general-errors role="alert"></div>
+
+@if (Model.TermsOfServiceOnOrderConfirmPage)
+{
+    <div class="terms-of-service">
+        <input type="checkbox" id="termsofservice" name="termsofservice" value="true" />
+        <label for="termsofservice">
+            <span>@T("Checkout.TermsOfService.IAccept")</span><a class="read" id="read-terms" href="@Url.RouteUrl(NopRouteNames.Ajax.TOPIC_POPUP, new { SystemName = "conditionsofuse" })" target="_blank" rel="noopener">@T("Checkout.TermsOfService.Read")</a>
+        </label>
+    </div>
+}
+
+@if (Model.DisplayCaptcha)
+{
+    <div class="captcha-box">
+        <nop-captcha />
+    </div>
+}
+
+<div class="buttons complete-button">
+    <button type="button"
+            id="checkout"
+            data-opc-confirm
+            data-processing-text="@T("Plugins.Nop2doit.OnePageCheckout.Public.ProcessingButton")">
+        <span>@T("Plugins.Nop2doit.OnePageCheckout.Public.CompleteButton")</span>
+    </button>
+</div>
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutConfirmBottom, additionalData = Model })

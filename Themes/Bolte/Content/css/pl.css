@@ -1,0 +1,172 @@
+﻿@media (min-width: 1025px) {
+  .category-navigation-list-wrapper .with-subcategories:after {
+    content: ""; } }
+
+.billing-address .inputs > div {
+  width: 100%; }
+
+.product-selectors .product-sorting {
+  display: none !important; }
+
+.cart .quantity {
+  min-width: 200px !important; }
+
+.cart .qty-input, .cart .qty-dropdown {
+  margin: 0 !important; }
+
+.quantity .input-group .input-group-btn button {
+  line-height: 26px;
+  border-radius: 0; }
+
+[ng\:cloak], [ng-cloak], [data-ng-cloak], [x-ng-cloak], .ng-cloak, .x-ng-cloak {
+  display: none !important; }
+
+button#productfilter {
+  margin-top: 15px;
+  padding: 10px 0 10px 0; }
+
+.page-body .nopAcc-filter {
+  position: relative;
+  background: #0d69a4;
+  padding-top: 15px;
+  padding-bottom: 15px; }
+  .page-body .nopAcc-filter .filter-block .filtersGroupPanel input[type="text"] {
+    height: 34px !important; }
+  .page-body .nopAcc-filter .filter-block {
+    margin: 0 0 10px 0;
+    width: 19.5%;
+    display: inline-block;
+    z-index: unset !important;
+    padding-right: 15px !important;
+    padding-left: 15px !important;
+    overflow: unset !important; }
+  .page-body .nopAcc-filter .filter-block > .filtersGroupPanel {
+    padding: 0 6px 0 10px !important;
+    position: absolute;
+    height: 250px;
+    top: 40px;
+    background: #fff;
+    border: 1px solid #ddd;
+    z-index: 9999;
+    width: 89%; }
+  .page-body .nopAcc-filter .filtersGroupPanel .checkbox-list label {
+    padding: 0px 0 0px 27px; }
+  .page-body .nopAcc-filter .filter-block > .filtersGroupPanel {
+    padding: 0 0 0 10px !important; }
+  .page-body .nopAcc-filter .resetbutton {
+    background: #58595B;
+    color: #fff;
+    width: 100%;
+    /* height: 39px; */
+    display: block;
+    /* position: relative; */
+    position: absolute;
+    top: 0;
+    font-size: 14px;
+    position: relative;
+    display: block;
+    padding: 14px;
+    width: 100%;
+    cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    font-weight: bold;
+    text-transform: uppercase; }
+  .page-body .nopAcc-filter .reset-block .nopAccPlus-clear-all {
+    right: 0 !important; }
+  .page-body .nopAcc-filter .filter-block a.clearFilterOptions, .page-body .nopAcc-filter .filter-block a.clearPriceRangeFilter {
+    right: 9px; }
+
+.page.login-page {
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto; }
+
+.checkout-page .page-title h1 {
+  margin-bottom: 20px; }
+
+.checkout-page .checkout-login-link {
+  margin-bottom: 10px;
+  display: block;
+  text-align: right; }
+/*
+.overview .originalpdflink {
+  display: none !important; }*/
+
+/*@media (max-width: 667px){
+    .nopAcc-plus-filter.nopAcc-plus-mobile .nopAccPlus-mob-filter {
+        display:inline-block;
+     }
+}
+*/
+.cart-item-row .product-subtotal {
+  color: #0d69a4 !important; }
+
+@media (max-width: 1024px) {
+  .cart .quantity input {
+    width: 88px !important; } }
+
+@media (max-width: 1024px) {
+  .order-summary-panel .cart td.unit-price,
+  .order-summary-panel .cart td.subtotal {
+    width: 55%;
+    padding: 10px 25px 10px;
+    height: 70px; }
+    .order-summary-panel .cart td.unit-price label,
+    .order-summary-panel .cart td.subtotal label {
+      margin-bottom: 0; }
+  .order-summary-panel .cart td.quantity {
+    width: 45%;
+    padding: 15px 10px 0 10px; } }
+
+@media (max-width: 766px) {
+  .order-summary-panel .cart td.quantity {
+    padding: 0px 10px 0 10px; }
+  .order-summary-panel .cart .quantity input {
+    width: 80px !important; } }
+
+.html-real-opc-page .total-info {
+  background: #f6f6f6;
+  max-width: 100% !important;
+  padding: 25px;
+  text-transform: uppercase;
+  font-size: 18px;
+  font-weight: bold; }
+
+.estimatedprice {
+  padding: 10px;
+  background: #ffff00;
+  border-radius: 5px;
+  border: 1px solid #000;
+  /* float: left; */
+  display: block;
+  width: 100%;
+  margin-bottom: 15px; }
+  .estimatedprice span {
+    font-weight: bold !important;
+    font-size: 15px; }
+
+.total-info {
+  padding: 0 !important; }
+  .total-info p {
+    border: 2px solid black;
+    padding: 15px;
+    background: yellow;
+    float: right;
+    margin-top: 20px;
+    margin-bottom: 0; }
+
+.html-real-opc-page .ropc .complete-order-panel {
+  padding: 20px 20px 50px; }
+
+.html-real-opc-page .estimated-price {
+  background: #0d69a4;
+  color: yellow;
+  padding: 15px; }
+  .html-real-opc-page .estimated-price hr {
+    margin: 5px 0px; }
+
+.product-details-page .product-essential {
+    margin: 0 0 110px;
+}

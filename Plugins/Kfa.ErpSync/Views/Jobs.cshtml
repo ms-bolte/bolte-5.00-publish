@@ -1,0 +1,188 @@
+@model Nop.Plugin.Kfa.ErpSync.Models.ErpSyncJobsModel
+@using Nop.Plugin.Kfa.ErpSync
+@inject Nop.Services.Helpers.IDateTimeHelper dateTimeHelper
+@inject INopHtmlHelper NopHtml
+@{
+    Layout = "_AdminLayout";
+    ViewBag.PageTitle = T(ErpSyncDefaults.JobsMenuTitleResourceKey).Text;
+    NopHtml.SetActiveMenuItemSystemName(ErpSyncDefaults.JobsMenuSystemName);
+
+    var isEdit = Model.EditJob.Id > 0;
+}
+
+<div class="content-header clearfix">
+    <h1 class="float-left">
+        @T(ErpSyncDefaults.JobsMenuTitleResourceKey)
+    </h1>
+    <div class="float-right">
+        <a asp-action="Configure" class="btn btn-secondary">
+            <i class="fas fa-gear"></i>
+            API settings
+        </a>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="form-horizontal">
+        <div class="cards-group">
+            <div class="card card-default">
+                <div class="card-body">
+                    <p class="mb-0">
+                        These endpoints are called on <strong>@Model.ApiBaseUrl</strong> by the schedule task
+                        "@ErpSyncDefaults.JobsTaskName" (System &rarr; Schedule tasks), which checks every minute.
+                        Due jobs run one after another and a job never overlaps itself.
+                        Switch off any server cronjob that calls the same endpoint before you enable a job here.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card card-default">
+                <div class="card-body p-0">
+                    <table class="table table-sm table-striped mb-0">
+                        <thead>
+                            <tr>
+                                <th>@T($"{ErpSyncDefaults.LocaleResourcePrefix}.Jobs.Fields.Name")</th>
+                                <th>@T($"{ErpSyncDefaults.LocaleResourcePrefix}.Jobs.Fields.Path")</th>
+                                <th>@T($"{ErpSyncDefaults.LocaleResourcePrefix}.Jobs.Fields.IntervalMinutes")</th>
+                                <th>@T($"{ErpSyncDefaults.LocaleResourcePrefix}.Jobs.Fields.Enabled")</th>
+                                <th>Last run</th>
+                                <th>Result</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (!Model.Jobs.Any())
+                            {
+                                <tr><td colspan="7" class="text-muted">No jobs yet.</td></tr>
+                            }
+                            @foreach (var job in Model.Jobs)
+                            {
+                                <tr>
+                                    <td>@job.Name</td>
+                                    <td><code>@job.Path</code></td>
+                                    <td>@job.IntervalMinutes</td>
+                                    <td>
+                                        @if (job.Enabled)
+                                        {
+                                            <span class="badge badge-success">Yes</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-secondary">No</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (job.IsRunning)
+                                        {
+                                            <span class="badge badge-info">Running</span>
+                                        }
+                                        @if (job.LastStartUtc.HasValue)
+                                        {
+                                            @(await dateTimeHelper.ConvertToUserTimeAsync(job.LastStartUtc.Value, DateTimeKind.Utc))
+                                            if (job.LastEndUtc.HasValue && job.LastEndUtc >= job.LastStartUtc)
+                                            {
+                                                <br /><small class="text-muted">took @((job.LastEndUtc.Value - job.LastStartUtc.Value).TotalSeconds.ToString("0")) s</small>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Never</span>
+                                        }
+                                    </td>
+                                    <td style="max-width: 420px;">
+                                        @if (job.LastSuccess == true)
+                                        {
+                                            <span class="badge badge-success">OK @job.LastStatusCode</span>
+                                        }
+                                        else if (job.LastSuccess == false)
+                                        {
+                                            <span class="badge badge-danger">Failed @job.LastStatusCode</span>
+                                        }
+                                        <small class="d-block text-muted text-break">@job.LastMessage</small>
+                                    </td>
+                                    <td class="text-nowrap">
+                                        <form asp-action="RunJob" method="post" class="d-inline-block">
+                                            <input type="hidden" name="id" value="@job.Id" />
+                                            <button type="submit" class="btn btn-sm btn-success" @(job.IsRunning ? "disabled" : null)
+                                                    onclick="this.disabled=true;this.form.submit();">
+                                                <i class="fas fa-play"></i> Run now
+                                            </button>
+                                        </form>
+                                        <a asp-action="Jobs" asp-route-editId="@job.Id" class="btn btn-sm btn-default">
+                                            <i class="fas fa-pencil"></i> @T("Admin.Common.Edit")
+                                        </a>
+                                        <form asp-action="DeleteJob" method="post" class="d-inline-block">
+                                            <input type="hidden" name="id" value="@job.Id" />
+                                            <button type="submit" class="btn btn-sm btn-danger"
+                                                    onclick="return confirm('Delete job \'@job.Name\'?');">
+                                                <i class="far fa-trash-can"></i> @T("Admin.Common.Delete")
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card card-default">
+                <div class="card-header">
+                    @(isEdit ? $"Edit job: {Model.EditJob.Name}" : "Add job")
+                </div>
+                <div class="card-body">
+                    <form asp-action="SaveJob" method="post">
+                        <input type="hidden" asp-for="EditJob.Id" />
+                        <div asp-validation-summary="All"></div>
+                        <div class="form-group row">
+                            <div class="col-md-3"><nop-label asp-for="EditJob.Name" /></div>
+                            <div class="col-md-9">
+                                <nop-editor asp-for="EditJob.Name" asp-required="true" />
+                                <span asp-validation-for="EditJob.Name"></span>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-3"><nop-label asp-for="EditJob.Path" /></div>
+                            <div class="col-md-9">
+                                <nop-editor asp-for="EditJob.Path" asp-required="true" />
+                                <span asp-validation-for="EditJob.Path"></span>
+                                <span class="form-text text-muted">e.g. v1/webhooklog/syncupdate?useFullList=true or v1/order/Sync</span>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-3"><nop-label asp-for="EditJob.IntervalMinutes" /></div>
+                            <div class="col-md-9">
+                                <nop-editor asp-for="EditJob.IntervalMinutes" />
+                                <span asp-validation-for="EditJob.IntervalMinutes"></span>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-3"><nop-label asp-for="EditJob.TimeoutMinutes" /></div>
+                            <div class="col-md-9">
+                                <nop-editor asp-for="EditJob.TimeoutMinutes" />
+                                <span asp-validation-for="EditJob.TimeoutMinutes"></span>
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-3"><nop-label asp-for="EditJob.Enabled" /></div>
+                            <div class="col-md-9">
+                                <nop-editor asp-for="EditJob.Enabled" />
+                            </div>
+                        </div>
+                        <div class="form-group row">
+                            <div class="col-md-9 offset-md-3">
+                                <button type="submit" class="btn btn-primary">@T("Admin.Common.Save")</button>
+                                @if (isEdit)
+                                {
+                                    <a asp-action="Jobs" class="btn btn-default">@T("Admin.Common.Cancel")</a>
+                                }
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        </div>
+    </div>
+</section>

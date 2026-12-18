@@ -1,0 +1,3533 @@
+﻿{
+  "data": [
+    [
+      "1",
+      "",
+      "<a href=/planskiver-iso-7089>ISO 7089</a> + <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+      "1,1",
+      "3",
+      "0,3"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "1",
+    "",
+    "<a href=planskiver-iso-7092>ISO 7092</a> (<a href=skiver-din-433>DIN 433</a> Pk A)",
+    "1,1",
+    "2,5",
+    "0,3"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "1,2",
+    "",
+    "<a href=/planskiver-iso-7089>ISO 7089</a> - <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "1,3",
+    "3,5",
+    "5 0,3"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "1,2",
+    "",
+    "<a href=planskiver-iso-7092>ISO 7092</a> (<a href=skiver-din-433>DIN 433</a> Pk A)",
+    "1,3",
+    "3",
+    "0,3"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "1,4",
+    "",
+    "<a href=/planskiver-iso-7089>ISO 7089</a> - <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "1,5",
+    "4",
+    "0,3"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "1,4",
+    "",
+    "<a href=planskiver-iso-7092>ISO 7092</a> (<a href=skiver-din-433>DIN 433</a> Pk A)",
+    "1,5",
+    "3",
+    "0,3"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "1,6",
+    "",
+    "<a href=/planskiver-iso-7089>ISO 7089</a> - <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "1,7",
+    "4",
+    "0,3"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "1,6",
+    "",
+    "<a href=planskiver-iso-7092>ISO 7092</a> (<a href=skiver-din-433>DIN 433</a> Pk A)",
+    "1,7",
+    "3,5",
+    "0,3"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "1,7*",
+     "",
+    "<a href=/planskiver-iso-7089>ISO 7089</a> - <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "1,8",
+    "4,5",
+    "0,3"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "1,8",
+    "",
+    "<a href=/planskiver-iso-7089>ISO 7089</a> - <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "2,0",
+    "4,5",
+    "0,3"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "1,8",
+    "",
+    "<a href=planskiver-iso-7092>ISO 7092</a> (<a href=skiver-din-433>DIN 433</a> Pk A)",
+    "2,0",
+    "4",
+    "0,3"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "2",
+    "",
+    "<a href=/planskiver-iso-7089>ISO 7089</a> - <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "2,2",
+    "5",
+    "0,3"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "2",
+    "",
+    "<a href=planskiver-iso-7092>ISO 7092</a> (<a href=skiver-din-433>DIN 433</a> Pk A",
+    "2,2",
+    "4,5",
+    "0,3"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "2,2",
+    "",
+    "<a href=/planskiver-iso-7089>ISO 7089</a> - <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "2,4",
+    "6",
+    "0,5"
+  ,"Plain washer - skive (Rund)"],
+
+    [
+    "2,2",
+    "",
+    "<a href=planskiver-iso-7092>ISO 7092</a> (<a href=skiver-din-433>DIN 433</a> Pk A)",
+    "2,4",
+    "4,5",
+    "0,3"
+    ,"Plain washer - skive (Rund)"],
+    [
+    "2,5",
+    "",
+    "<a href=/planskiver-iso-7089>ISO 7089</a> - <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "2,7",
+    "6",
+    "0,5"
+    ,"Plain washer - skive (Rund)"],
+    [
+    "2,5",
+    "",
+    "<a href=planskiver-iso-7092>ISO 7092</a> (<a href=skiver-din-433>DIN 433</a> Pk A)",
+    "2,7",
+    "5",
+    "0,5"
+    ,"Plain washer - skive (Rund)"],
+    [
+    "2,6*",
+    "",
+    "<a href=/planskiver-iso-7089>ISO 7089</a> - <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "2,8",
+    "7",
+    "0,5"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "3",
+    "",
+    "<a href=/planskiver-iso-7089>ISO 7089</a> - <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "3,2",
+    "7",
+    "0,5"
+    ,"Plain washer - skive (Rund)"],
+    [
+    "3",
+    "",
+    "Art. 1/88100 (C)",
+    "3,2",
+    "8",
+    "0,5"
+    ,"Plain washer - skive (Rund)"],
+    [
+    "3",
+    "",
+    "<a href=planskiver-iso-7092>ISO 7092</a> (<a href=skiver-din-433>DIN 433</a> Pk A)",
+    "3,2",
+    "6",
+    "0,5"
+    ,"Plain washer - skive (Rund)"],
+    [
+    "3",
+    "",
+    "ISO 7093-12 (DIN 9021 Pk A/Pk C)",
+    "3,2",
+    "9",
+    "0,8"
+    ,"Plain washer - skive (Rund)"],
+    [
+    "3",
+    "",
+    "<a href=/passkiver-din-988>DIN 988</a> -S (Pk C)",
+    "3",
+    "6",
+    "1"
+    ,"Plain washer - skive (Rund)"],
+    [
+    "3",
+    "",
+    "Art 88104 (Pk C)",
+    "3,2",
+    "20",
+    "1,25"
+    ,"Plain washer - skive (Rund)"],
+    [
+    "3,5",
+    "",
+    "<a href=/planskiver-iso-7089>ISO 7089</a> - <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "3,7",
+    "8",
+    "0,5"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "3,5",
+    "",
+    "<a href=planskiver-iso-7092>ISO 7092</a> (<a href=skiver-din-433>DIN 433</a> Pk A)",
+    "3,7",
+    "7",
+    "0,5"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "3,5",
+    "",
+    "norm",
+    "3,7",
+    "11",
+    "0,8"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "4",
+    "*1/8&#34;",
+    "<a href=/planskiver-iso-7089>ISO 7089</a> - <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "4,3",
+    "9",
+    "0,8"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "4",
+    "*1/8&#34;",
+    "Art 1/88100 (C)",
+    "4,3",
+    "10",
+    "0,8"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "4",
+    "*1/8&#34;",
+    "<a href=planskiver-iso-7092>ISO 7092</a> (<a href=skiver-din-433>DIN 433</a> Pk A)",
+    "4,3",
+    "8",
+    "0,5"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "4",
+    "*1/8&#34;",
+    "DIN 7349 (Pk A)",
+    "4,3",
+    "12",
+    "1,6"
+    ,"Plain washer - skive (Rund)"],
+
+
+    [
+    "4",
+    "*1/8&#34;",
+    "ISO 7093-1.2 (DIN 9021 Pk A/Pk C)",
+    "4,3",
+    "12",
+    "1"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "4",
+    "*1/8&#34;",
+    "<a href=/jernskiver-iso-8738>ISO 8738</a> (Pk A) (<a href=/jernskiver-din-1440>DIN 1440</a> (Pk A))  <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)",
+    "4",
+    "8",
+    "1"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "4",
+    "*1/8&#34;",
+    "Art. 88104 (Pk C)",
+    "4,3",
+    "15/20/25",
+    "1,25"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "5",
+    "*3/16&#34;",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "5,3",
+    "10",
+    "1"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "5",
+    "*3/16&#34;",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "5,5",
+    "10",
+    "1"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "5",
+    "*3/16&#34;",
+    "Art. 1/88100 (C)",
+    "5,3",
+    "12",
+    "1"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "5",
+    "*3/16&#34;",
+    "<a href=planskiver-iso-7092>ISO 7092</a> (<a href=skiver-din-433>DIN 433</a> Pk A)",
+    "5,3",
+    "9",
+    "1"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "5",
+    "*3/16&#34;",
+    "<a href=/planskiver-iso-7094>ISO 7094</a> (<a href=/skiver-din-440>DIN 440</a> R Pk C)",
+    "5,5",
+    "18",
+    "2"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "5",
+    "*3/16&#34;",
+    "DIN 7349 (Pk A)",
+    "5,3",
+    "15",
+    "2"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "5",
+    "*3/16&#34;",
+    "ISO 7093-1,2 (DIN 9021 Pk A/Pk C)",
+    "5,3",
+    "15",
+    "1.2"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "5",
+    "*3/16&#34;",
+    "<a href=/jernskiver-iso-8738>ISO 8738</a> (Pk A) + (<a href=/jernskiver-din-1440>DIN 1440</a> (Pk A)) + <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)",
+    "5 (5,5)",
+    "10 (10)",
+    "0,8"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "5",
+    "*3/16&#34;",
+    "Art. 88104 (Pk C)",
+    "4,3",
+    "15/20/25",
+    "1,25"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "6",
+    "",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "6,4",
+    "12",
+    "1,6"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "6",
+    "",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "6,6",
+    "12",
+    "1,6"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "6",
+    "",
+    "Art. 1/88100 (C)",
+    "6,5",
+    "13",
+    "1,25"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "6",
+    "",
+    "Art. 1/88100 (C)",
+    "6,4",
+    "11",
+    "1,6"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "6",
+    "",
+    "<a href=/planskiver-iso-7094>ISO 7094</a> (<a href=/skiver-din-440>DIN 440</a> R Pk C)",
+    "6,6",
+    "22",
+    "2"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "6",
+    "",
+    "DIN 6340 (Pk A)",
+    "6,4",
+    "17",
+    "3"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "6",
+    "",
+    "DIN 7349 (Pk A)",
+    "6,4",
+    "17",
+    "3"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "6",
+    "",
+    "ISO 7093-1,2 (DIN 9021 Pk A/Pk C)",
+    "6,4",
+    "18",
+    "1,6"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "6",
+    "",
+    "<a href=/jernskiver-iso-8738>ISO 8738</a> (Pk A) <a href=/jernskiver-din-1440>DIN 1440</a> (Pk A))  <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)",
+    "6 (7)",
+    "12 (12)",
+    "1,6"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "6",
+    "",
+    "<a href=/passkiver-din-988>DIN 988</a> -S (Pk C)",
+    "6",
+    "12",
+    "1,2"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "6",
+    "",
+    "<a href=/passkiver-din-988>DIN 988</a> -S (Pk C)",
+    "6,4",
+    "20/25/30/35",
+    "1,5"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "7",
+    "1/4&#34;*",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "7,4",
+    "14",
+    "1,6"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "7",
+    "1/4&#34;*",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "7,6",
+    "14",
+    "1,6"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "7",
+    "1/4&#34;*",
+    "Art. 1/88100 (C)",
+    "8",
+    "16",
+    "1,25"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "7",
+    "1/4&#34;*",
+    "<a href=planskiver-iso-7092>ISO 7092</a> (<a href=skiver-din-433>DIN 433</a> Pk A)",
+    "7,4",
+    "12",
+    "1,6"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "7",
+    "1/4&#34;*",
+    "<a href=/planskiver-iso-7094>ISO 7094</a> (<a href=/skiver-din-440>DIN 440</a> R Pk C)",
+    "7,6",
+    "24",
+    "2"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "7",
+    "1/4&#34;*",
+    "ISO 7093-1,2 (DIN 9021 Pk A/Pk C)",
+    "7,4",
+    "22",
+    "2"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "7",
+    "1/4&#34;*",
+    "ANSI B 18.22.1 Typ A ( N = Narrow)",
+    "0,281 inch",
+    "0,625 inch",
+    "0,065 inch"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "7",
+    "1/4&#34;*",
+    "ANSI B 18.22.1 Typ A ( W = wide)",
+    "0,312 inch",
+    "0,734 inch",
+    "0,065 inch"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "7",
+    "1/4&#34;*",
+    "<a href=/jernskiver-iso-8738>ISO 8738</a> (Pk A) + (<a href=/jernskiver-din-1440>DIN 1440</a> (Pk A)) + <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)",
+    "7 (8)",
+    "– (14)",
+    "1,6"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "8",
+    "5/16&#34;*",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "8,4",
+    "16",
+    "1,6"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "8",
+    "5/16&#34;*",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "9",
+    "16",
+    "1,6"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "8",
+    "5/16&#34;*",
+    "Art. 1/88100 (C)",
+    "10",
+    "20",
+    "1,5"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "8",
+    "5/16&#34;*",
+    "<a href=planskiver-iso-7092>ISO 7092</a> (<a href=skiver-din-433>DIN 433</a> Pk A)",
+    "8,4",
+    "15",
+    "1,6"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "8",
+    "5/16&#34;*",
+    "<a href=/planskiver-iso-7094>ISO 7094</a> (<a href=/skiver-din-440>DIN 440</a> R Pk C)",
+    "9",
+    "28",
+    "3"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "8",
+    "5/16&#34;*",
+    "DIN 6340 (Pk A)",
+    "8,4",
+    "23",
+    "4"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "8",
+    "5/16&#34;*",
+    "DIN 7349 (Pk A)",
+    "8,4",
+    "21",
+    "4"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "8",
+    "5/16&#34;*",
+    "ISO 7093-1,2 (DIN 9021 Pk A/Pk C)",
+    "8,4",
+    "24",
+    "2"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "8",
+    "5/16&#34;*",
+    "ANSI B 18.22.1 Typ A (N = narrow)",
+    "0,344 (inch)",
+    "0,688 (inch)",
+    "0,065 (inch)"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "8",
+    "5/16&#34;*",
+    "ANSI B 18.22.1 Typ A (W = wide)",
+    "0,375 (inch)",
+    "0,875 (inch)",
+    "0,083 (inch)"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "8",
+    "5/16&#34;*",
+    "<a href=/jernskiver-iso-8738>ISO 8738</a> (Pk A) + (<a href=/jernskiver-din-1440>DIN 1440</a> (Pk A)) + <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)",
+    "8 (9)",
+    "15 (16)",
+    "2"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "8",
+    "5/16&#34;*",
+    "<a href=/passkiver-din-988>DIN 988</a> -S (Pk C)",
+    "8",
+    "14",
+    "1,2"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "8",
+    "5/16&#34;*",
+    "<a href=/passkiver-din-988>DIN 988</a> -S (Pk C)",
+    "8,4",
+    "20/25/30/35/40",
+    "1,5"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "10",
+    "3/8&#34;*",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "10,5",
+    "20",
+    "2"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "10",
+    "3/8&#34;*",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "11",
+    "20",
+    "2"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "10",
+    "3/8&#34;*",
+    "Art. 1/88100 (C)",
+    "11,5",
+    "23",
+    "1,5"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "10",
+    "3/8&#34;*",
+    "<a href=planskiver-iso-7092>ISO 7092</a> (<a href=skiver-din-433>DIN 433</a> Pk A)",
+    "10,5",
+    "18",
+    "1,6"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "10",
+    "3/8&#34;*",
+    "<a href=/planskiver-iso-7094>ISO 7094</a> (<a href=/skiver-din-440>DIN 440</a> R Pk C)",
+    "11",
+    "34",
+    "3"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "10",
+    "3/8&#34;*",
+    "DIN 6340 (Pk A)",
+    "10,5",
+    "28",
+    "4 "
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "10",
+    "3/8&#34;*",
+    "DIN 7349 (Pk A)",
+    "10,5",
+    "25",
+    "4"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "10",
+    "3/8&#34;*",
+    "<a href=/konstruktionsskiver-din-7989-tyk>DIN 7989-1</a> (Pk C) + DIN 7989-2 (Pk A)",
+    "11",
+    "20",
+    "8"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "10",
+    "3/8&#34;*",
+    "ISO 7093-1,2 (DIN 9021 Pk A/Pk C)",
+    "10,5",
+    "30",
+    "2,5"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "10",
+    "3/8&#34;*",
+    "ANSI B 18.22.1 Typ A (N = narrow)",
+    "0,406 (inch)",
+    "0,812 (inch)",
+    "0,065 (inch)"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "10",
+    "3/8&#34;*",
+    "ANSI B 18.22.1 Typ A (W = wide)",
+    "0,438 (inch)",
+    "1,000 (inch)",
+    "0,083 (inch)"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "10",
+    "3/8&#34;*",
+    "<a href=/jernskiver-iso-8738>ISO 8738</a> (Pk A) + (<a href=/jernskiver-din-1440>DIN 1440</a> (Pk A)) + <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)",
+    "10 (11)",
+    "18 (20)",
+    "2,5"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "10",
+    "3/8&#34;*",
+    "<a href=/passkiver-din-988>DIN 988</a> -S (Pk C)",
+    "10",
+    "13",
+    "1,2"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "10",
+    "3/8&#34;*",
+    "<a href=/passkiver-din-988>DIN 988</a> -S (Pk C)",
+    "10,5",
+    "25/30/35/40",
+    "1,5"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "12",
+    "7/16&#34;*",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "13",
+    "24",
+    "2,5"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "12",
+    "7/16&#34;*",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "13,5",
+    "24",
+    "2,5"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "12",
+    "7/16&#34;*",
+    "Art. 1/88100 (C)",
+    "13",
+    "26",
+    "1,75"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "12",
+    "7/16&#34;*",
+    "<a href=planskiver-iso-7092>ISO 7092</a> (<a href=skiver-din-433>DIN 433</a> Pk A)",
+    "13",
+    "20",
+    "2"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "12",
+    "7/16&#34;*",
+    "<a href=/planskiver-iso-7094>ISO 7094</a> (<a href=/skiver-din-440>DIN 440</a> R Pk C)",
+    "13,5",
+    "44",
+    "4"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "12",
+    "7/16&#34;*",
+    "DIN 6340 (Pk A)",
+    "13",
+    "35",
+    "5"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "12",
+    "7/16&#34;*",
+    "EN 14399-6 (Pk A) DIN 34820 (Pk A)*",
+    "13",
+    "24",
+    "3 (2,5)"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "12",
+    "7/16&#34;*",
+    "DIN 7349 (Pk A)",
+    "13",
+    "30",
+    "6"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "12",
+    "7/16&#34;*",
+    "<a href=/konstruktionsskiver-din-7989-tyk>DIN 7989-1</a> (Pk C) + DIN 7989-2 (Pk A)",
+    "13,5",
+    "24",
+    "8"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "12",
+    "7/16&#34;*",
+    "ISO 7093-1,2 (DIN 9021 Pk A/Pk C)",
+    "13",
+    "37",
+    "3"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "12",
+    "7/16&#34;*",
+    "ANSI B 18.22.1 Typ A (N = narrow)",
+    "0,469 (inch)",
+    "0,922 (inch)",
+    "0,065 (inch)"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "12",
+    "7/16&#34;*",
+    "ANSI B 18.22.1 Typ A (W = wide)",
+    "0,500 (inch)",
+    "1,250 (inch)",
+    "0,083 (inch)"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "12",
+    "7/16&#34;*",
+    "<a href=/skiver-til-trae-din-1052>DIN 1052</a> (Pk C)",
+    "14",
+    "58",
+    "6"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "12",
+    "7/16&#34;*",
+    "<a href=/jernskiver-iso-8738>ISO 8738</a> (Pk A) + (<a href=/jernskiver-din-1440>DIN 1440</a> (Pk A)) + <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)",
+    "12 (13)",
+    "20 (25)",
+    "3"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "12",
+    "7/16&#34;*",
+    "<a href=/passkiver-din-988>DIN 988</a> -S (Pk C)",
+    "12",
+    "18",
+    "1,2"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "12",
+    "7/16&#34;*",
+    "Art. 88104 (Pk C)",
+    "12,5",
+    "30/35/40",
+    "1,5"
+    ,"Plain washer - skive (Rund)"],
+
+
+    [
+    " ",
+    "1/2&#34;*",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "13,5",
+    "24",
+    "2,5"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    " ",
+    "1/2&#34;*",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "13,5",
+    "24",
+    "2,5"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    " ",
+    "1/2&#34;*",
+    "Art. 1/88100 (C)",
+    "14,5",
+    "29",
+    "1,75"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    " ",
+    "1/2&#34;*",
+    "<a href=/planskiver-iso-7094>ISO 7094</a> (<a href=/skiver-din-440>DIN 440</a> R Pk C)",
+    "13,5",
+    "44",
+    "4"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    " ",
+    "1/2&#34;*",
+    "ANSI B 18.22.1 Typ A (N = narrow)",
+    "0,531 (inch)",
+    "1,062 (inch)",
+    "0,095 (inch)"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    " ",
+    "1/2&#34;*",
+    "ANSI B 18.22.1 Typ A (W = wide)",
+    "0,562 (inch)",
+    "1,375 (inch)",
+    "0,109 (inch)"
+    ,"Plain washer - skive (Rund)"],
+
+
+
+
+    [
+    "14",
+    "",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "15",
+    "28",
+    "2,5"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "14",
+    "",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "15,5",
+    "28",
+    "2,5"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "14",
+    "",
+    "<a href=planskiver-iso-7092>ISO 7092</a> (<a href=skiver-din-433>DIN 433</a> Pk A)",
+    "15",
+    "24",
+    "2,5"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "14",
+    "",
+    "<a href=/planskiver-iso-7094>ISO 7094</a> (<a href=/skiver-din-440>DIN 440</a> R Pk C)",
+    "15,5",
+    "50",
+    "4"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "14",
+    "",
+    "DIN 7349 (Pk A)",
+    "15",
+    "36",
+    "6"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "14",
+    "",
+    "ISO 7093-1,2 (DIN 9021 Pk A/Pk C)",
+    "15",
+    "44",
+    "3"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "14",
+    "",
+    "<a href=/jernskiver-iso-8738>ISO 8738</a> (Pk A) + (<a href=/jernskiver-din-1440>DIN 1440</a> (Pk A)) + <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)",
+    "14 (15)",
+    "22 (28)",
+    "3"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "14",
+    "",
+    "<a href=/passkiver-din-988>DIN 988</a> -S (Pk C)",
+    "14",
+    "20",
+    "1,5"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "",
+    "9/16&#34;*",
+    "Art. 1/88100 (C)",
+    "16",
+    "32",
+    "2"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "",
+    "9/16&#34;*",
+    "ANSI B 18.22.1 Typ A (N = narrow)",
+    "0,594 (inch)",
+    "1,156 (inch)",
+    "0,095 (inch)"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "",
+    "9/16&#34;*",
+    "ANSI B 18.22.1 Typ A (W = wide)",
+    "0,625 (inch)",
+    "1,469 (inch)",
+    "0,109 (inch)"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "16",
+    "5/8&#34;*",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "17",
+    "30",
+    "3"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "16",
+    "5/8&#34;*",
+    "Art. 1/88100 (C)",
+    "17,5",
+    "35",
+    "2"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "16",
+    "5/8&#34;*",
+    "<a href=planskiver-iso-7092>ISO 7092</a> (<a href=skiver-din-433>DIN 433</a> Pk A)",
+    "17",
+    "28",
+    "2,5"
+    ,"Plain washer - skive (Rund)"],
+
+
+    [
+    "16",
+    "5/8&#34;*",
+    "<a href=/planskiver-iso-7094>ISO 7094</a> (<a href=/skiver-din-440>DIN 440</a> R Pk C)",
+    "17,5",
+    "56",
+    "5"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "16",
+    "5/8&#34;*",
+    "<a href=/planskiver-iso-7094>ISO 7094</a> (<a href=/skiver-din-440>DIN 440</a> R Pk C)",
+    "17,5",
+    "56",
+    "5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "16",
+    "5/8&#34;*",
+    "EN 14399-6 (Pk A) DIN 34820 (Pk A)*",
+    "17",
+    "30",
+    "4 (3)"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "16",
+    "5/8&#34;*",
+    "DIN 7349 (Pk A)",
+    "17",
+    "40",
+    "6"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "16",
+    "5/8&#34;*",
+    "<a href=/konstruktionsskiver-din-7989-tyk>DIN 7989-1</a> (Pk C) DIN 7989-2 (Pk A)",
+    "17,5",
+    "30",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "16",
+    "5/8&#34;*",
+    "ISO 7093-1,2 (DIN 9021 Pk A/Pk C)",
+    "17",
+    "50",
+    "3"
+    ,"Plain washer - skive (Rund)"]
+    ,
+
+    [
+    "16",
+    "5/8&#34;*",
+    "ANSI B 18.22.1 Typ A (N = narrow)",
+    "0,656 (inch)",
+    "1,312 (inch)",
+    "0,095 (inch)"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "16",
+    "5/8&#34;*",
+    "ANSI B 18.22.1 Typ A (W = wide)",
+    "0,688 (inch)",
+    "1,750 (inch)",
+    "0,134 (inch)"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "16",
+    "5/8&#34;*",
+    "<a href=/skiver-til-trae-din-1052>DIN 1052</a> (Pk C)",
+    "18",
+    "68",
+    "6"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "16",
+    "5/8&#34;*",
+    "<a href=/jernskiver-iso-8738>ISO 8738</a> (Pk A) (<a href=/jernskiver-din-1440>DIN 1440</a> (Pk A)) <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)",
+    "16 (17)",
+    "24 (28)",
+    "3"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "16",
+    "5/8&#34;*",
+    "<a href=/jernskiver-iso-8738>ISO 8738</a> (Pk A) (<a href=/jernskiver-din-1440>DIN 1440</a> (Pk A)) <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)",
+    "16",
+    "22",
+    "1,5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "18",
+    "",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "19",
+    "34",
+    "3"
+    ,"Plain washer - skive (Rund)"]
+    ,
+
+    [
+    "18",
+    "",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "20",
+    "34",
+    "3"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "18",
+    "",
+    "Art. 1/88100 (C)",
+    "19,5",
+    "39",
+    "2,5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "18",
+    "",
+    "<a href=planskiver-iso-7092>ISO 7092</a> (<a href=skiver-din-433>DIN 433</a> Pk A)",
+    "19",
+    "30",
+    "3"
+    ,"Plain washer - skive (Rund)"]
+    ,
+
+    [
+    "18",
+    "",
+    "<a href=/planskiver-iso-7094>ISO 7094</a> (<a href=/skiver-din-440>DIN 440</a> R Pk C)",
+    "20",
+    "60",
+    "5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "18",
+    "",
+    "DIN 7349 (Pk A)",
+    "19",
+    "44",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "18",
+    "",
+    "ISO 7093-1,2 (DIN 9021 Pk A/Pk C)",
+    "20",
+    "56",
+    "4"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "18",
+    "",
+    "<a href=/jernskiver-iso-8738>ISO 8738</a> (Pk A) (<a href=/jernskiver-din-1440>DIN 1440</a> (Pk A))  <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)",
+    "18 (19)",
+    "– (30)",
+    "4"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "18",
+    "",
+    "<a href=/passkiver-din-988>DIN 988</a> -S (Pk C)",
+    "18",
+    "25",
+    "1,5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "20",
+    "3/4&#34;*",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "21",
+    "37",
+    "3"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "20",
+    "3/4&#34;*",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "22",
+    "37",
+    "3"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "20",
+    "3/4&#34;*",
+    "Art. 1/88100 (C)",
+    "21",
+    "42",
+    "2,5"
+    ,"Plain washer - skive (Rund)"]
+    ,
+
+    [
+    "20",
+    "3/4&#34;*",
+    "<a href=planskiver-iso-7092>ISO 7092</a> (<a href=skiver-din-433>DIN 433</a> Pk A)",
+    "21",
+    "34",
+    "3"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "20",
+    "3/4&#34;*",
+    "<a href=/planskiver-iso-7094>ISO 7094</a> (<a href=/skiver-din-440>DIN 440</a> R Pk C)",
+    "22",
+    "72",
+    "6"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "20",
+    "3/4&#34;*",
+    "DIN 6340 (Pk A)",
+    "21",
+    "50",
+    "6"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "20",
+    "3/4&#34;*",
+    "EN 14399-6 (Pk A) DIN 34820 (Pk A)*",
+    "21",
+    "37",
+    "4 (3)"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "20",
+    "3/4&#34;*",
+    "DIN 7349 (Pk A)",
+    "21",
+    "44",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "20",
+    "3/4&#34;*",
+    "<a href=/konstruktionsskiver-din-7989-tyk>DIN 7989-1</a> (Pk C) DIN 7989-2 (Pk A)",
+    "22",
+    "37",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "20",
+    "3/4&#34;*",
+    "ISO 7093-1,2 (DIN 9021 Pk A/Pk C)",
+    "22",
+    "60",
+    "4"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "20",
+    "3/4&#34;*",
+    "ANSI B 18.22.1 Typ A (N = narrow)",
+    "0,812 (inch)",
+    "1,469 (inch)",
+    "0,134 (inch)"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "20",
+    "3/4&#34;*",
+    "ANSI B 18.22.1 Typ A (W = wide)",
+    "0,812 (inch)",
+    "2,000 (inch)",
+    "0,148 (inch)"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "20",
+    "3/4&#34;*",
+    "<a href=/skiver-til-trae-din-1052>DIN 1052</a> (Pk C)",
+    "23",
+    "80",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "20",
+    "3/4&#34;*",
+    "<a href=/jernskiver-iso-8738>ISO 8738</a> (Pk A) (<a href=/jernskiver-din-1440>DIN 1440</a> (Pk A))  <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)",
+    "20 (21)",
+    "30 (32)",
+    "4"
+    ,"Plain washer - skive (Rund)"]
+    ,
+
+    [
+    "20",
+    "3/4&#34;*",
+    "<a href=/passkiver-din-988>DIN 988</a> -S (Pk C)",
+    "20",
+    "28",
+    "2"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "",
+    "13/16&#34;*",
+    "Art. 1/88100 (C)",
+    "23",
+    "46",
+    "3"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "22",
+    "7/8&#34;*",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "23",
+    "39",
+    "3"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "22",
+    "7/8&#34;*",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "23",
+    "39",
+    "3"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "22",
+    "7/8&#34;*",
+    "Art. 1/88100 (C)",
+    "24,5",
+    "49",
+    "3"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "22",
+    "7/8&#34;*",
+    "<a href=planskiver-iso-7092>ISO 7092</a> (<a href=skiver-din-433>DIN 433</a> Pk A)",
+    "23",
+    "37",
+    "3"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "22",
+    "7/8&#34;*",
+    "<a href=/planskiver-iso-7094>ISO 7094</a> (<a href=/skiver-din-440>DIN 440</a> R Pk C)",
+    "24",
+    "80",
+    "6"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "22",
+    "7/8&#34;*",
+    "EN 14399-6 (Pk A) DIN 34820 (Pk A)*",
+    "23",
+    "39",
+    "4 (3)"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "22",
+    "7/8&#34;*",
+    "DIN 7349 (Pk A)",
+    "23",
+    "50",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "22",
+    "7/8&#34;*",
+    "<a href=/konstruktionsskiver-din-7989-tyk>DIN 7989-1</a> (Pk C) DIN 7989-2 (Pk A)",
+    "24",
+    "39",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "22",
+    "7/8&#34;*",
+    "ISO 7093-1,2 (DIN 9021 Pk A/Pk C)",
+    "23/24",
+    "66",
+    "5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "22",
+    "7/8&#34;*",
+    "<a href=/skiver-til-trae-din-1052>DIN 1052</a> (Pk C)",
+    "25",
+    "92",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "22",
+    "7/8&#34;*",
+    "<a href=/jernskiver-iso-8738>ISO 8738</a> (Pk A) (<a href=/jernskiver-din-1440>DIN 1440</a> (Pk A))  <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)",
+    "22 (23)",
+    "34 (34)",
+    "4"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "22",
+    "7/8&#34;*",
+    "<a href=/passkiver-din-988>DIN 988</a> -S (Pk C)",
+    "22",
+    "30/32",
+    "2"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "24",
+    "",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "25",
+    "44",
+    "4"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "24",
+    "",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "26",
+    "44",
+    "4"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "24",
+    "",
+    "Art. 1/88100 (C)",
+    "27,5",
+    "55",
+    "3,5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "24",
+    "",
+    "<a href=planskiver-iso-7092>ISO 7092</a> (<a href=skiver-din-433>DIN 433</a> Pk A)",
+    "25",
+    "39",
+    "4"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "24",
+    "",
+    "<a href=/planskiver-iso-7094>ISO 7094</a> (<a href=/skiver-din-440>DIN 440</a> R Pk C)",
+    "26",
+    "85",
+    "6"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "24",
+    "",
+    "DIN 6340 (Pk A)",
+    "25",
+    "60",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "24",
+    "",
+    "EN 14399-6 (Pk A) DIN 34820 (Pk A)*",
+    "25",
+    "44",
+    "4 (4)"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "24",
+    "",
+    "DIN 7349 (Pk A)",
+    "25",
+    "50",
+    "10"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "24",
+    "",
+    "<a href=/konstruktionsskiver-din-7989-tyk>DIN 7989-1</a> (Pk C) DIN 7989-2 (Pk A)",
+    "26",
+    "44",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "24",
+    "",
+    "<a href=/konstruktionsskiver-din-7989-tyk>DIN 7989-1</a> (Pk C) DIN 7989-2 (Pk A)",
+    "26",
+    "72",
+    "5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "24",
+    "",
+    "<a href=/konstruktionsskiver-din-7989-tyk>DIN 7989-1</a> (Pk C) DIN 7989-2 (Pk A)",
+    "27",
+    "105",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "24",
+    "",
+    "<a href=/konstruktionsskiver-din-7989-tyk>DIN 7989-1</a> (Pk C) DIN 7989-2 (Pk A)",
+    "24 (25)",
+    "37 (38)",
+    "4"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "",
+    "1&#34;*",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "27",
+    "50",
+    "4"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "",
+    "1&#34;*",
+    "Art. 1/88100 (C)",
+    "27,5",
+    "55",
+    "3,5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "",
+    "1&#34;*",
+    "<a href=/planskiver-iso-7094>ISO 7094</a> (<a href=/skiver-din-440>DIN 440</a> R Pk C)",
+    "26",
+    "85",
+    "6"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "27",
+    "1&#34;*",
+    "EN 14399-6 (Pk A) DIN 34820 (Pk A)*",
+    "28",
+    "50",
+    "5 (4)"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "27",
+    "1&#34;*",
+    "DIN 7349 (Pk A)",
+    "28",
+    "60",
+    "10"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "27",
+    "1&#34;*",
+    "DIN 7349 (Pk A)",
+    "30",
+    "50",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "27",
+    "1&#34;*",
+    "ISO 7093-1,2 (DIN 9021 Pk A/Pk C)",
+    "30",
+    "85",
+    "6"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "27",
+    "1&#34;*",
+    "<a href=/jernskiver-iso-8738>ISO 8738</a> (Pk A) (<a href=/jernskiver-din-1440>DIN 1440</a> (Pk A))  <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)",
+    "27 (28)",
+    "39 (40)",
+    "5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "30",
+    "1 1/8*&#34;",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "31",
+    "56",
+    "4"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "30",
+    "1 1/8&#34;*",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "33",
+    "56",
+    "4"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "30",
+    "1 1/8&#34;*",
+    "Art. 1/88100 (C)",
+    "31",
+    "62",
+    "3,5"
+    ,"Plain washer - skive (Rund)"]
+    ,
+
+    [
+    "30",
+    "1 1/8&#34;*",
+    "<a href=planskiver-iso-7092>ISO 7092</a> (<a href=skiver-din-433>DIN 433</a> Pk A)",
+    "31",
+    "50",
+    "4"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "30",
+    "1 1/8&#34;*",
+    "<a href=/planskiver-iso-7094>ISO 7094</a> (<a href=/skiver-din-440>DIN 440</a> R Pk C)",
+    "33",
+    "105",
+    "6"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "30",
+    "1 1/8&#34;*",
+    "<a href=/planskiver-iso-7094>ISO 7094</a> (<a href=/skiver-din-440>DIN 440</a> R Pk C)",
+    "31",
+    "68",
+    "10"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "30",
+    "1 1/8&#34;*",
+    "EN 14399-6 (Pk A) DIN 34820 (Pk A)*",
+    "31",
+    "56",
+    "5(4)"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "30",
+    "1 1/8&#34;*",
+    "DIN 7349 (Pk A)",
+    "31",
+    "68",
+    "10"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "30",
+    "1 1/8&#34;*",
+    "<a href=/konstruktionsskiver-din-7989-tyk>DIN 7989-1</a> (Pk C) DIN 7989-2 (Pk A)",
+    "33",
+    "56",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+    ,
+
+    [
+    "30",
+    "1 1/8&#34;*",
+    "ISO 7093-1,2 (DIN 9021 Pk A/Pk C)",
+    "33",
+    "92",
+    "6"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "30",
+    "1 1/8&#34;*",
+    "<a href=/jernskiver-iso-8738>ISO 8738</a> (Pk A) (<a href=/jernskiver-din-1440>DIN 1440</a> (Pk A)) <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)",
+    "30 (31)",
+    "44 (45)",
+    "5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "30",
+    "1 1/8&#34;*",
+    "<a href=/passkiver-din-988>DIN 988</a> -S (Pk C)",
+    "30",
+    "42",
+    "2,5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "33",
+    "1 1/4&#34;*",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "34",
+    "60",
+    "5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "33",
+    "1 1/4&#34;*",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "36",
+    "60",
+    "5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "33",
+    "1 1/4&#34;*",
+    "Art. 1/88100 (C)",
+    "34",
+    "68",
+    "4"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "33",
+    "1 1/4&#34;*",
+    "<a href=planskiver-iso-7092>ISO 7092</a> (<a href=skiver-din-433>DIN 433</a> Pk A)",
+    "34",
+    "56",
+    "5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "33",
+    "1 1/4&#34;*",
+    "<a href=/planskiver-iso-7094>ISO 7094</a> (<a href=/skiver-din-440>DIN 440</a> R Pk C)",
+    "36",
+    "115",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "33",
+    "1 1/4&#34;*",
+    "<a href=/konstruktionsskiver-din-7989-tyk>DIN 7989-1</a> (Pk C) DIN 7989-2 (Pk A)",
+    "39",
+    "66",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "33",
+    "1 1/4&#34;*",
+    "ISO 7093-1,2 (DIN 9021 Pk A/Pk C)",
+    "36",
+    "105",
+    "6"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "33",
+    "1 1/4&#34;*",
+    "ISO 7093-1,2 (DIN 9021 Pk A/Pk C)",
+    "33 (34)",
+    "47 (50)",
+    "5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "35",
+    "",
+    "<a href=/jernskiver-din-1440>DIN 1440</a> (Pk C) <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)*",
+    "35",
+    "52",
+    "6"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "35",
+    "",
+    "<a href=/passkiver-din-988>DIN 988</a> -S (Pk C)",
+    "35",
+    "45",
+    "2,5"
+    ,"Plain washer - skive (Rund)"]
+
+
+
+    ,
+
+    [
+    "36",
+    "1 3/8&#34;*",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "37",
+    "66",
+    "5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "36",
+    "1 3/8&#34;*",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "39",
+    "66",
+    "5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "36",
+    "1 3/8&#34;*",
+    "Art. 1/88100 (C)",
+    "40",
+    "80",
+    "5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "36",
+    "1 3/8&#34;*",
+    "<a href=planskiver-iso-7092>ISO 7092</a> (<a href=skiver-din-433>DIN 433</a> Pk A)",
+    "37",
+    "60",
+    "5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "36",
+    "1 3/8&#34;*",
+    "<a href=/planskiver-iso-7094>ISO 7094</a> (<a href=/skiver-din-440>DIN 440</a> R Pk C)",
+    "39",
+    "125",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "36",
+    "1 3/8&#34;*",
+    "EN 14399-6 (Pk A) DIN 34820 (Pk A)*",
+    "37",
+    "66",
+    "6 (5)"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "36",
+    "1 3/8&#34;*",
+    "<a href=/konstruktionsskiver-din-7989-tyk>DIN 7989-1</a> (Pk C) DIN 7989-2 (Pk A)",
+    "39",
+    "66",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "36",
+    "1 3/8&#34;*",
+    "ISO 7093-1,2 (DIN 9021 Pk A/Pk C)",
+    "39",
+    "110",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "36",
+    "1 3/8&#34;*",
+    "<a href=/jernskiver-din-1440>DIN 1440</a> (Pk C) <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)*",
+    "36 (37",
+    "52",
+    "6"
+    ,"Plain washer - skive (Rund)"]
+    ,
+
+    [
+    "37",
+    "",
+    "<a href=/passkiver-din-988>DIN 988</a> -S (Pk C)",
+    "37",
+    "47",
+    "2,5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "39",
+    "1 1/2&#34;*",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "42 (40)",
+    "72",
+    "6"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "39",
+    "1 1/2&#34;*",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "42",
+    "72",
+    "6"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "39",
+    "1 1/2&#34;*",
+    "Art. 1/88100 (C)",
+    "40",
+    "80",
+    "5"
+    ,"Plain washer - skive (Rund)"],
+
+    [
+    "39",
+    "1 1/2&#34;*",
+    "<a href=/planskiver-iso-7094>ISO 7094</a> (<a href=/skiver-din-440>DIN 440</a> R Pk C)",
+    "42",
+    "140",
+    "10"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "40",
+    "",
+    "<a href=/jernskiver-din-1440>DIN 1440</a> (Pk C) <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)*",
+    "40 (41)",
+    "58",
+    "6"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "40",
+    "",
+    "<a href=/passkiver-din-988>DIN 988</a> -S (Pk C)",
+    "40",
+    "50",
+    "2,5"
+    ,"Plain washer - skive (Rund)"]
+
+
+    ,
+
+    [
+    "42",
+    "",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "45 (43)",
+    "78",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "42",
+    "",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "45",
+    "78",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "42",
+    "",
+    "Art. 1/88100 (C)",
+    "43",
+    "85",
+    "5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "42",
+    "",
+    "<a href=/planskiver-iso-7094>ISO 7094</a> (<a href=/skiver-din-440>DIN 440</a> R Pk C)",
+    "*45",
+    "150",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "42",
+    "",
+    "<a href=/planskiver-iso-7094>ISO 7094</a> (<a href=/skiver-din-440>DIN 440</a> R Pk C)",
+    "*45",
+    "150",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "45",
+    "1 3/4&#34;*",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "48 (46)",
+    "85",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "45",
+    "1 3/4&#34;*",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "48",
+    "85",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+    ,
+
+    [
+    "45",
+    "1 3/4&#34;*",
+    "Art. 1/88100 (C)",
+    "46",
+    "90",
+    "5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "45",
+    "1 3/4&#34;*",
+    "<a href=/planskiver-iso-7094>ISO 7094</a> (<a href=/skiver-din-440>DIN 440</a> R Pk C)",
+    "*48",
+    "160",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "45",
+    "1 3/4&#34;*",
+    "<a href=/jernskiver-din-1440>DIN 1440</a> (Pk C) <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)*",
+    "45 (46)",
+    "62",
+    "7"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "45",
+    "1 3/4&#34;*",
+    "<a href=/passkiver-din-988>DIN 988</a> -S (Pk C)",
+    "45",
+    "55",
+    "3"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "48",
+    "",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "52 (50)",
+    "92",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "48",
+    "",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "52",
+    "92",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "48",
+    "",
+    "Art. 1/88100 (C)",
+    "50",
+    "97",
+    "6"
+    ,"Plain washer - skive (Rund)"]
+    ,
+
+    [
+    "48",
+    "",
+    "<a href=/planskiver-iso-7094>ISO 7094</a> (<a href=/skiver-din-440>DIN 440</a> R Pk C)",
+    "*52",
+    "170",
+    "10"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "50",
+    "",
+    "<a href=/jernskiver-din-1440>DIN 1440</a> (Pk C) <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)*",
+    "50 (51)",
+    "68",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "50",
+    "",
+    "<a href=/passkiver-din-988>DIN 988</a> -S (Pk C)",
+    "50",
+    "62/63",
+    "3"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "52",
+    "*2&#34;",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "56 (54)",
+    "98",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "52",
+    "*2&#34;",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "56",
+    "98",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "52",
+    "*2&#34;",
+    "Art. 1/88100 (C)",
+    "58",
+    "110",
+    "8"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "52",
+    "*2&#34;",
+    "<a href=/planskiver-iso-7094>ISO 7094</a> (<a href=/skiver-din-440>DIN 440</a> R Pk C)",
+    "*52",
+    "170",
+    "10"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "55",
+    "",
+    "<a href=/jernskiver-din-1440>DIN 1440</a> (Pk C) <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)*",
+    "55 (56)",
+    "75",
+    "9"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "55",
+    "",
+    "<a href=/passkiver-din-988>DIN 988</a> -S (Pk C)",
+    "55",
+    "68",
+    "3"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "56",
+    "",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "62 (58)",
+    "105",
+    "10"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "56",
+    "",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "62",
+    "105",
+    "10"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+    [
+    "56",
+    "",
+    "Art. 1/88100 (C)",
+    "58",
+    "110",
+    "8"
+    ,"Plain washer - skive (Rund)"],
+
+
+    [
+    "",
+    "*2 1/4&#34;",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "60",
+    "110",
+    "9"
+    ,"Plain washer - skive (Rund)"],
+
+
+    [
+    "",
+    "*2 1/4&#34;",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "62",
+    "105",
+    "10"
+    ,"Plain washer - skive (Rund)"],
+
+
+    [
+    "63",
+    "",
+    "<a href=/passkiver-din-988>DIN 988</a> -S (Pk C)",
+    "63",
+    "80",
+    "3"
+    ,"Plain washer - skive (Rund)"]
+    ,
+
+
+    [
+    "64",
+    "2 1/2&#34;*",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "70 (66)",
+    "115",
+    "10"
+    ,"Plain washer - skive (Rund)"],
+
+
+    [
+    "64",
+    "2 1/2&#34;*",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "70",
+    "115",
+    "10"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+
+    [
+    "65",
+    "",
+    "<a href=/jernskiver-din-1440>DIN 1440</a> (Pk C)  <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)*",
+    "65 (68)",
+    "90",
+    "9"
+    ,"Plain washer - skive (Rund)"]
+    ,
+
+
+    [
+    "65",
+    "",
+    "<a href=/passkiver-din-988>DIN 988</a> -S (Pk C)",
+    "65",
+    "85",
+    "3,5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+
+    [
+    "68",
+    "",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "74 (70)",
+    "120",
+    "10"
+    ,"Plain washer - skive (Rund)"]
+    ,
+
+
+    [
+    "68",
+    "",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "74",
+    "120",
+    "10"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+
+    [
+    "70",
+    "",
+    "<a href=/jernskiver-din-1440>DIN 1440</a> (Pk C)  <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)*",
+    "70 (72)",
+    "95",
+    "10"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+
+    [
+    "70",
+    "",
+    "<a href=/passkiver-din-988>DIN 988</a> -S (Pk C)",
+    "70",
+    "90",
+    "3,5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+
+    [
+    "72",
+    "2 3/4&#34; *",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "78 (74)",
+    "125",
+    "10"
+    ,"Plain washer - skive (Rund)"]
+    ,
+
+
+    [
+    "72",
+    "2 3/4&#34; *",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "78",
+    "125",
+    "10"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+
+    [
+    "72",
+    "2 3/4&#34; *",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "78",
+    "125",
+    "10"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+
+    [
+    "75",
+    "",
+    "<a href=/jernskiver-din-1440>DIN 1440</a> (Pk C) <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)*",
+    "75 (78)",
+    "100",
+    "10"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+
+    [
+    "75",
+    "",
+    "<a href=/passkiver-din-988>DIN 988</a> -S (Pk C)",
+    "75",
+    "95",
+    "3,5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+
+    [
+    "76",
+    "3&#34;*",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "82 (78)",
+    "135",
+    "10"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+
+    [
+    "76",
+    "3&#34;*",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "82",
+    "135",
+    "10"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+
+    [
+    "80",
+    "",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "86 (82)",
+    "140",
+    "12"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+
+    [
+    "80",
+    "",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "86",
+    "140",
+    "12"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+
+    [
+    "80",
+    "",
+    "<a href=/jernskiver-din-1440>DIN 1440</a> (Pk C)  <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)*",
+    "80 (82)",
+    "110",
+    "12"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+
+    [
+    "80",
+    "",
+    "<a href=/passkiver-din-988>DIN 988</a> -S (Pk C)",
+    "80",
+    "100",
+    "3,5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+
+    [
+    "85",
+    "",
+    "<a href=/jernskiver-din-1440>DIN 1440</a> (Pk C)  <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)*",
+    "85 (86)",
+    "110",
+    "12"
+    ,"Plain washer - skive (Rund)"]
+    ,
+
+
+    [
+    "85",
+    "",
+    "<a href=/passkiver-din-988>DIN 988</a> -S (Pk C)",
+    "85",
+    "105",
+    "3,5"
+    ,"Plain washer - skive (Rund)"]
+    ,
+
+
+    [
+    "90",
+    "3 1/2&#34;*",
+    "<a href=/planskiver-iso-7089>ISO 7089</a>, <a href=/facetskiver-iso-7090>ISO 7090</a> (<a href=/planskiver-din-125-a>DIN 125-1 (a)</a> Pk A)",
+    "96 (93)",
+    "160",
+    "12"
+    ,"Plain washer - skive (Rund)"]
+    ,
+
+
+    [
+    "90",
+    "3 1/2&#34;*",
+    "<a href=/skiver-iso-7091>ISO 7091</a> (<a href=/underlagsskive-din-126>DIN 126</a> Pk C)",
+    "96",
+    "160",
+    "12"
+    ,"Plain washer - skive (Rund)"]
+    ,
+
+
+    [
+    "90",
+    "",
+    "<a href=/jernskiver-din-1440>DIN 1440</a> (Pk C) <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)*",
+    "90 (92)",
+    "115",
+    "12"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+
+    [
+    "90",
+    "",
+    "<a href=/passkiver-din-988>DIN 988</a> -S (Pk C)",
+    "90",
+    "110",
+    "3,5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+
+    [
+    "100",
+    "",
+    "<a href=/jernskiver-din-1440>DIN 1440</a> (Pk C) <a href=/skiver-til-slitpinde-din-1441>DIN 1441</a> (Pk C)*",
+    "100",
+    "120/125",
+    "3,5"
+    ,"Plain washer - skive (Rund)"]
+
+    ,
+
+
+    [
+    "8",
+    "5/16&#34;",
+    "DIN 436 (Pk C) 0%",
+    "9",
+    "22/22",
+    "3,8/2"
+    ,"Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+
+    [
+    "8",
+    "5/16&#34;",
+    "DIN 435 (Pk C) 14%",
+    "9",
+    "22/22",
+    "4,6/1,5"
+    ,"Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+
+    [
+    "10",
+    "3/8&#34;",
+    "DIN 436 (Pk C) 0%",
+    "11",
+    "30",
+    "3"
+    ,"Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+
+    [
+    "10",
+    "3/8&#34;",
+    "DIN 434 (Pk C) 8%",
+    "11",
+    "22/22",
+    "3,8/2"
+    ,"Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+
+    [
+    "10",
+    "3/8&#34;",
+    "DIN 435 (Pk C) 14%",
+    "11",
+    "22/22",
+    "4,6/1,5"
+    ,"Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+
+    [
+    "10",
+    "3/8&#34;",
+    "DIN 6917 (Pk C) 14%",
+    "13",
+    "26/30",
+    "6,2/2"
+    ,"Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+
+    [
+    "10",
+    "3/8&#34;",
+    "DIN 6918 (Pk C) 8%",
+    "13",
+    "26/30",
+    "4,9/2,5"
+    ,"Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+
+    [
+    "12",
+    "7/16&#34;",
+    "DIN 436 (Pk C) 0%",
+    "13,5",
+    "40",
+    "4"
+    ,"Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+
+    [
+    "12",
+    "7/16&#34;",
+    "DIN 434 (Pk C) 8%",
+    "13,5",
+    "26/30",
+    "4,9/2,5"
+    ,"Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+
+
+    [
+    "12",
+    "7/16&#34;",
+    "DIN 435 (Pk C) 14%",
+    "13,5",
+    "26/30",
+    "6,2/2"
+    ,"Square washers/taper washers - skive (Firkantet)"]
+
+
+    ,
+
+
+    [
+    "",
+    "1/2&#34;",
+    "DIN 436 (Pk C) 0%",
+    "13,5",
+    "40",
+    "4"
+    ,"Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "",
+    "1/2&#34;",
+    "DIN 434 (Pk C) 8%",
+    "13,5",
+    "26/30",
+    "4,9/2,5"
+    ,"Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "",
+    "1/2&#34;",
+    "DIN 435 (Pk C) 14%",
+    "13,5",
+    "26/30",
+    "6,2/2"
+    ,"Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "16",
+    "5/8&#34;",
+    "DIN 436 (Pk C) 0%",
+    "17,5",
+    "50",
+    "5"
+    ,"Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "16",
+    "5/8&#34;",
+    "DIN 434 (Pk C) 8%",
+    "17,5",
+    "32/36",
+    "5,9/3"
+    ,"Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "16",
+    "5/8&#34;",
+    "DIN 435 (Pk C) 14%",
+    "17,5",
+    "32/36",
+    "7,5/2,5"
+    ,"Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "16",
+    "5/8&#34;",
+    "DIN 6917 (Pk C) 14%",
+    "17",
+    "32/36",
+    "7,5/2,5"
+    ,"Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "16",
+    "5/8&#34;",
+    "DIN 6918 (Pk C) 8%",
+    "17",
+    "32/36",
+    "5,9/3"
+    ,"Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "20",
+    "3/4&#34;",
+    "DIN 436 (Pk C) 0%",
+    "22",
+    "60",
+    "5"
+    ,"Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "20",
+    "3/4&#34;",
+    "DIN 434 (Pk C) 8%",
+    "22",
+    "40/44",
+    "7/3,5"
+    ,"Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "20",
+    "3/4&#34;",
+    "DIN 435 (Pk C) 14%",
+    "22",
+    "40/44",
+    "9,2/3"
+    ,"Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "20",
+    "3/4&#34;",
+    "DIN 6917 (Pk C) 14%",
+    "21",
+    "40/44",
+    "9,2/3"
+    ,"Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "20",
+    "3/4&#34;",
+    "DIN 6917 (Pk C) 14%",
+    "21",
+    "40/44",
+    "7/3,5"
+    ,"Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "22",
+    "7/8&#34;",
+    "DIN 436 (Pk C) 0%",
+    "24",
+    "70",
+    "6"
+    ,"Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "22",
+    "7/8&#34;",
+    "DIN 434 (Pk C) 8%",
+    "24",
+    "44/50",
+    "8/4",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "22",
+    "7/8&#34;",
+    "DIN 435 (Pk C) 14%",
+    "24",
+    "44/50",
+    "10/3",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "22",
+    "7/8&#34;",
+    "DIN 6917 (Pk C) 14%",
+    "23",
+    "44/50",
+    "10/3",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "22",
+    "7/8&#34;",
+    "DIN 6918 (Pk C) 8%",
+    "23",
+    "44/50",
+    "8/4",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "24",
+    "",
+    "DIN 436 (Pk C) 0%",
+    "26",
+    "80",
+    "6",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "24",
+    "",
+    "DIN 434 (Pk C) 8%",
+    "26",
+    "56/56",
+    "8,5/4",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "24",
+    "",
+    "DIN 435 (Pk C) 14%",
+    "26",
+    "56/56",
+    "10,8/3",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "24",
+    "",
+    "DIN 6917 (Pk C) 14%",
+    "25",
+    "56/56",
+    "10,8/3",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "24",
+    "",
+    "DIN 6918 (Pk C) 8%",
+    "25*",
+    "56/56",
+    "8,5/4",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "",
+    "1&#34;",
+    "DIN 436 (Pk C) 0%",
+    "26",
+    "80",
+    "6",
+    "Square washers/taper washers - skive (Firkantet)"]
+    ,
+
+    [
+    "",
+    "1&#34;",
+    "DIN 434 (Pk C) 8%",
+    "26",
+    "56/56",
+    "8,5/4",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "",
+    "1&#34;",
+    "DIN 435 (Pk C) 14%",
+    "26",
+    "56/56",
+    "10,8/3",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "",
+    "1&#34;",
+    "DIN 435 (Pk C) 14%",
+    "26",
+    "56/56",
+    "10,8/3",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "27",
+    "",
+    "DIN 436 (Pk C) 0%",
+    "30",
+    "90",
+    "6",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "27",
+    "",
+    "DIN 434 (Pk C) 8%",
+    "30",
+    "56/56",
+    "8,5/4",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "27",
+    "",
+    "DIN 435 (Pk C) 14%",
+    "30",
+    "56/56",
+    "10,8/3",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "27",
+    "",
+    "DIN 6917 (Pk C) 14%",
+    "28",
+    "56/56",
+    "10,8/3",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "27",
+    "",
+    "DIN 6918 (Pk C) 8%",
+    "28*",
+    "56/56",
+    "8,5/4",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "30",
+    "1 1/8 &#34;",
+    "DIN 436 (Pk C) 0%",
+    "33",
+    "95",
+    "6",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "30",
+    "1 1/8 &#34;",
+    "DIN 434 (Pk C) 8%",
+    "33",
+    "62/62",
+    "9/4 ",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "30",
+    "1 1/8 &#34;",
+    "DIN 435 (Pk C) 14%",
+    "33",
+    "62/62",
+    "11,7/3",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "30",
+    "1 1/8 &#34;",
+    "DIN 6917 (Pk C) 14%",
+    "31",
+    "62/62",
+    "11,7/3",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "30",
+    "1 1/8 &#34;",
+    "DIN 6918 (Pk C) 8%",
+    "31*",
+    "62/62",
+    "9/4",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "33",
+    "1 1/4 &#34;",
+    "DIN 436 (Pk C) 0%",
+    "36*",
+    "100",
+    "6",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+    [
+    "36",
+    "1 3/8 &#34;",
+    "DIN 436 (Pk C) 0%",
+    "39",
+    "110",
+    "8",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "36",
+    "1 3/8 &#34;",
+    "DIN 6917 (Pk C) 14%",
+    "37",
+    "68/68",
+    "12,5/3",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "36",
+    "1 3/8 &#34;",
+    "DIN 6918 (Pk C) 8%",
+    "37*",
+    "68/68",
+    "9,4/4",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "39",
+    "1 1/2 &#34;",
+    "DIN 436 (Pk C) 0%",
+    "42",
+    "125",
+    "8",
+    "Square washers/taper washers - skive (Firkantet)"]
+    
+    ,
+
+    [
+    "42",
+    "",
+    "DIN 436 (Pk C) 0%",
+    "45",
+    "135",
+    "8",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "45",
+    "1 3/4 &#34;",
+    "DIN 436 (Pk C) 0%",
+    "48",
+    "140",
+    "8",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+    [
+    "48",
+    "",
+    "DIN 436 (Pk C) 0%",
+    "52",
+    "150",
+    "10",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    ,
+
+    [
+    "52",
+    "2 &#34;",
+    "DIN 436 (Pk C) 0%",
+    "56",
+    "160",
+    "10",
+    "Square washers/taper washers - skive (Firkantet)"]
+
+    
+  ]
+}

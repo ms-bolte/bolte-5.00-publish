@@ -1,0 +1,608 @@
+﻿@model ProductDetailsModel
+
+@using Nop.Core.Domain.Catalog
+@using Nop.Core.Domain.Seo
+@using Nop.Services.Helpers
+@using Nop.Core
+@using Nop.Services.Html
+@using Nop.Services.Catalog
+@using Nop.Services.Seo
+@using System.Text.RegularExpressions
+@using Microsoft.Data.SqlClient
+
+
+@inject IHtmlFormatter htmlFormatter
+@inject IWebHelper webHelper
+@inject CatalogSettings catalogSettings
+@inject SeoSettings seoSettings
+@inject ISettingService settingService
+@inject IStoreContext storeContext
+@inject IProductService productService
+@inject ICategoryService categoryService
+@inject IUrlRecordService urlRecordService
+
+
+
+@{
+    Layout = "_ColumnsOne";
+
+    NopHtml.AddTitleParts(!string.IsNullOrEmpty(Model.MetaTitle) ? Model.MetaTitle : Model.Name);
+    NopHtml.AddMetaDescriptionParts(Model.MetaDescription);
+    NopHtml.AddMetaKeywordParts(Model.MetaKeywords);
+    NopHtml.AppendPageCssClassParts("html-product-details-page");
+
+    if (seoSettings.CanonicalUrlsEnabled)
+    {
+        var productUrl = (await NopUrl.RouteGenericUrlAsync<Product>(new { SeName = Model.SeName }, webHelper.GetCurrentRequestProtocol())).ToLowerInvariant();
+        NopHtml.AddCanonicalUrlParts(productUrl, seoSettings.QueryStringInCanonicalUrlsEnabled);
+    }
+
+    if (seoSettings.OpenGraphMetaTags)
+    {
+        NopHtml.AddHeadCustomParts("<meta property=\"og:type\" content=\"product\" />");
+        NopHtml.AddHeadCustomParts("<meta property=\"og:title\" content=\"" + Html.Encode(Model.Name) + "\" />");
+        NopHtml.AddHeadCustomParts("<meta property=\"og:description\" content=\"" + Html.Encode(htmlFormatter.StripTags(Model.MetaDescription)) + "\" />");
+        NopHtml.AddHeadCustomParts("<meta property=\"og:image\" content=\"" + Model.DefaultPictureModel.ImageUrl + "\" />");
+        NopHtml.AddHeadCustomParts("<meta property=\"og:image:url\" content=\"" + Model.DefaultPictureModel.ImageUrl + "\" />");
+        NopHtml.AddHeadCustomParts("<meta property=\"og:url\" content=\"" + webHelper.GetThisPageUrl(false) + "\" />");
+        NopHtml.AddHeadCustomParts("<meta property=\"og:site_name\" content=\"" + Html.Encode(Model.CurrentStoreName) + "\" />");
+    }
+
+    if (seoSettings.TwitterMetaTags)
+    {
+        NopHtml.AddHeadCustomParts("<meta property=\"twitter:card\" content=\"summary\" />");
+        NopHtml.AddHeadCustomParts("<meta property=\"twitter:site\" content=\"" + Html.Encode(Model.CurrentStoreName) + "\" />");
+        NopHtml.AddHeadCustomParts("<meta property=\"twitter:title\" content=\"" + Html.Encode(Model.Name) + "\" />");
+        NopHtml.AddHeadCustomParts("<meta property=\"twitter:description\" content=\"" + Html.Encode(htmlFormatter.StripTags(Model.MetaDescription)) + "\" />");
+        NopHtml.AddHeadCustomParts("<meta property=\"twitter:image\" content=\"" + Model.DefaultPictureModel.ImageUrl + "\" />");
+        NopHtml.AddHeadCustomParts("<meta property=\"twitter:url\" content=\"" + webHelper.GetThisPageUrl(false) + "\" />");
+    }
+
+    var showShareButton = catalogSettings.ShowShareButton;
+    string PdfBaseUrl = await settingService.GetSettingByKeyAsync<string>("pdf.url.location");
+    PdfBaseUrl = PdfBaseUrl + Model.PdfFile;
+}
+@{
+    var productCategories = await categoryService.GetProductCategoriesByProductIdAsync(Model.Id);
+
+    var deepestCategory = productCategories
+        .OrderByDescending(x => x.DisplayOrder)
+        .FirstOrDefault();
+
+    var variantProducts = new List<Product>();
+
+    if (deepestCategory != null)
+    {
+        var categoryProducts = await productService.SearchProductsAsync(
+            categoryIds: new List<int> { deepestCategory.CategoryId },
+            visibleIndividuallyOnly: true);
+
+        variantProducts = categoryProducts
+            .Where(p => p.Published && !p.Deleted)
+            .Select(p =>
+            {
+                decimal diameter = 9999;
+                decimal length = 0;
+
+                var matchWithLength = Regex.Match(
+                    p.Name,
+                    @"(?:M\s*)?(\d+(?:[,.]\d+)?)\s*[xX]\s*(\d+(?:[,.]\d+)?)",
+                    RegexOptions.IgnoreCase
+                );
+
+                var matchOnlyM = Regex.Match(
+                    p.Name,
+                    @"\bM\s*(\d+(?:[,.]\d+)?)\b",
+                    RegexOptions.IgnoreCase
+                );
+
+                if (matchWithLength.Success)
+                {
+                    decimal.TryParse(
+                        matchWithLength.Groups[1].Value.Replace(",", "."),
+                        System.Globalization.NumberStyles.Any,
+                        System.Globalization.CultureInfo.InvariantCulture,
+                        out diameter
+                    );
+
+                    decimal.TryParse(
+                        matchWithLength.Groups[2].Value.Replace(",", "."),
+                        System.Globalization.NumberStyles.Any,
+                        System.Globalization.CultureInfo.InvariantCulture,
+                        out length
+                    );
+                }
+                else if (matchOnlyM.Success)
+                {
+                    decimal.TryParse(
+                        matchOnlyM.Groups[1].Value.Replace(",", "."),
+                        System.Globalization.NumberStyles.Any,
+                        System.Globalization.CultureInfo.InvariantCulture,
+                        out diameter
+                    );
+
+                    length = 0;
+                }
+
+                return new
+                {
+                    Product = p,
+                    Diameter = diameter,
+                    Length = length
+                };
+            })
+            .OrderBy(x => x.Diameter)
+            .ThenBy(x => x.Length)
+            .ThenBy(x => x.Product.Name)
+            .Select(x => x.Product)
+            .ToList();
+    }
+}
+@await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.ProductDetailsAfterBreadcrumb, additionalData = Model })
+
+<div class="page product-details-page">
+    <div class="page-body">
+        @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.ProductDetailsTop, additionalData = Model })
+
+        <form asp-route="Product" asp-route-sename="@Model.SeName" method="post" id="product-details-form">
+            <div itemscope itemtype="http://schema.org/Product" data-productid="@Model.Id">
+              @await Html.PartialAsync("_ProductJsonLd", Model)
+                <div class="product-essential">
+                    <div class="mobile-name-holder"></div>
+                    <div class="mobile-prev-next-holder"></div>
+
+                    @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.ProductDetailsEssentialTop, additionalData = Model })
+
+                    @{
+                        var cloudZoom = await Component.InvokeAsync("Widget", new { widgetZone = "sevenspikes_cloud_zoom" });
+                    }
+
+                    @if (!String.IsNullOrEmpty(await cloudZoom.RenderHtmlContentAsync()))
+                    {
+                        @cloudZoom
+                    }
+                    else
+                    {
+                        @await Html.PartialAsync("_ProductDetailsPictures", Model)
+                    }
+
+                    <div class="overview">
+                        <div class="prev-next-holder">
+                            @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.ProductDetailsOverviewTop, additionalData = Model })
+                        </div>
+
+                        @await Html.PartialAsync("_ProductBreadcrumb", Model.Breadcrumb)
+                        @await Html.PartialAsync("_Discontinued", Model)
+
+                        <p style="font-size: 16px;">
+                            Er der krav om en af eller flere af nedestående direktiver eller ønskes der et
+                            <a href="/certifikater">3.1 Certifikat</a> med til produktet, skal du oplyse dette i kommentarfeltet eller på anden måde gøre os opmærksom på dette.
+                        </p>
+
+                        @await Html.PartialAsync("_Availability", Model)
+
+                        @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.ProductDetailsInsideOverviewButtonsBefore, additionalData = Model })
+
+                        <div class="product-name">
+                            <h1 itemprop="name">
+                                @Model.Name
+                            </h1>
+                        </div>
+
+                        @await Html.PartialAsync("_ProductTechnicalBadges", Model)
+
+                        <div class="reviews-and-compare">
+                            @await Html.PartialAsync("_ProductReviewOverview", Model.ProductReviewOverview)
+                            @await Html.PartialAsync("_CompareProductsButton", Model)
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(Model.ShortDescription))
+                        {
+                            <div class="short-description" itemprop="description">
+                                <p>@Html.Raw(Model.ShortDescription)</p>
+                            </div>
+                        }
+                        @await Html.PartialAsync("_ProductSeoText", Model)
+
+
+                        @await Html.PartialAsync("_SKU_Man_GTIN_Ven", Model)
+
+
+                        @await Html.PartialAsync("_ProductTechnicalSpecifications", Model.ProductSpecificationModel)
+
+                        @if (!string.IsNullOrEmpty(Model.PdfFile))
+                        {
+                            <span class="originalpdflink">
+                                <a href="@PdfBaseUrl" target="_blank">Donwload PDF</a>
+                            </span>
+                        }
+
+                        @{
+      var prisPrStk = Convert.ToDecimal(Model.ProductPrice.PriceValue);
+      var antalIKasse = Convert.ToDecimal(Model.AddToCart.EnteredQuantity);
+      var prisPrKasse = prisPrStk * antalIKasse;
+      var prisErNul = prisPrStk <= 0;
+  }
+  <div class="product-match-box">
+      <h3>Passende tilbehør</h3>
+
+      <div id="matching-nuts">
+          <h4>Møtrikker</h4>
+      </div>
+
+      <div id="matching-locknuts">
+          <h4>Låsemøtrikker</h4>
+      </div>
+
+      <div id="matching-washers">
+          <h4>Skiver</h4>
+      </div>
+  </div>
+
+  <div class="product-price-summary">
+
+      <div class="product-main-price-card">
+          <div class="main-price-icon">
+              <i class="bi bi-stack"></i>
+          </div>
+
+          <div>
+              <div class="main-price-label">Pris pr. kasse</div>
+
+              @if (prisErNul)
+              {
+                  <div class="main-price-value main-price-value--offer">Pris oplyses ved tilbud</div>
+                  <div class="main-price-meta">
+                      @antalIKasse.ToString("N0") stk pr. kasse
+                  </div>
+              }
+              else
+              {
+                  <div class="main-price-value">@String.Format("{0:N2}", prisPrKasse) kr.</div>
+                  <div class="main-price-meta">
+                    min @antalIKasse.ToString("N0") stk pr. kasse /  @Model.ProductPrice.Price pr. stk.
+                  </div>
+              }
+          </div>
+      </div>
+
+      <div class="product-info-strip">
+          <div class="product-info-item">
+              <i class="bi bi-box-seam"></i>
+              <div>
+                  <span>Antal i kasse</span>
+                  <strong>@antalIKasse.ToString("N0") stk.</strong>
+              </div>
+          </div>
+
+          <div class="product-info-item">
+              <i class="bi bi-truck"></i>
+              <div>
+                  <span>Forventet levering</span>
+                  <strong>@(prisErNul ? "Oplyses ved tilbud" : "Ca. 1-3 hverdage")</strong>
+              </div>
+          </div>
+
+          <div class="product-info-item product-info-item--certificate">
+              <i class="bi bi-folde "></i>
+              <div>
+                  <span>Dokumentation f.eks 3.1 Certifikat</span>
+                  <strong>Kan forespørges ved checkout</strong>
+              </div>
+          </div>
+      </div>
+
+  </div>
+
+  <p class="box-note-remark">
+      Bemærk denne vare sælges kun i minimum antal på @antalIKasse.ToString("N0") stk.
+      <br>
+      Priser ekskl. moms
+  </p>
+
+  @if (variantProducts.Any() && variantProducts.Count > 1)
+  {
+  <details class="variant-table-wrapper">
+    <summary class="variant-table-header">
+    @{
+var breadcrumbTitle = Model.Breadcrumb?
+    .CategoryBreadcrumb?
+    .LastOrDefault()?
+    .Name ?? "samme gruppe";
+}
+
+<h2>Se de andre varianter af @breadcrumbTitle</h2>
+        <small>
+    Vis varianter
+    <i class="bi bi-chevron-down variant-chevron"></i>
+</small>
+    </summary>
+
+          <div class="variant-table-scroll">
+              <table class="variant-table">
+                  <thead>
+                      <tr>
+                          <th>Vare</th>
+                          <th>Varenr.</th>
+                          <th class="text-center">Status</th>
+                          <th class="text-right">Handling</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      @foreach (var product in variantProducts)
+                      {
+                          var seName = await urlRecordService.GetSeNameAsync(product);
+                          var isCurrent = product.Id == Model.Id;
+
+                          <tr class="@(isCurrent ? "is-current" : "") @(variantProducts.IndexOf(product) >= 10 ? "variant-row-extra" : "")">
+                              <td>
+                                  <strong>@product.Name</strong>
+                                  @if (isCurrent)
+                                  {
+                                      <span class="current-variant-badge">Aktuel vare</span>
+                                  }
+                              </td>
+                              <td>@product.Sku</td>
+                              <td class="text-center">Tilgængelig</td>
+                              <td class="text-right">
+                                  @if (isCurrent)
+                                  {
+                                      <span class="variant-current-text">Du ser denne</span>
+                                  }
+                                  else
+                                  {
+                                      <a class="variant-table-button" href="/@seName">Gå til produktet</a>
+                                  }
+                              </td>
+                          </tr>
+                      }
+                  </tbody>
+              </table>
+              @if (variantProducts.Count > 10)
+{
+    <button type="button" class="variant-load-more" onclick="this.closest('.variant-table-wrapper').classList.add('show-all-variants'); this.style.display='none';">
+        Vis flere varianter
+    </button>
+}
+          </div>
+      </details>
+  }
+
+
+
+                        <div class="product-two-columns">
+                            <div class="product-two-columns__col product-two-columns__col--left text-center">
+                                <div class="product-two-columns__header">
+                                    <h2>@T("technical.data.tab.title")</h2>
+                                </div>
+                                <div class="product-two-columns__body">
+                                    <div class="technicaldata"></div>
+                                    @await Html.PartialAsync("_ProductTechnicalSpecifications", Model.ProductSpecificationModel)
+                                </div>
+                            </div>
+
+                            <div class="product-two-columns__col product-two-columns__col--right text-center">
+                                <div class="product-two-columns__header">
+                                    <h2>@T("Products.Specs")</h2>
+                                </div>
+                                <div class="product-two-columns__body">
+                                    @await Html.PartialAsync("_ProductSpecifications", Model.ProductSpecificationModel)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="attributes-wrapper">
+                            @{
+                                var dataDictGiftCard = new ViewDataDictionary(ViewData);
+                                dataDictGiftCard.TemplateInfo.HtmlFieldPrefix = $"giftcard_{Model.Id}";
+                                @await Html.PartialAsync("_GiftCardInfo", Model.GiftCard, dataDictGiftCard)
+                            }
+
+                            @{
+                                var dataDictRental = new ViewDataDictionary(ViewData);
+                                dataDictRental.TemplateInfo.HtmlFieldPrefix = $"rental_{Model.Id}";
+                                @await Html.PartialAsync("_RentalInfo", Model, dataDictRental)
+                            }
+
+                            @await Html.PartialAsync("_ProductTierPrices", Model.TierPrices)
+                        </div>
+
+                        @if (showShareButton)
+                        {
+                            @await Html.PartialAsync("_ShareButton", Model)
+                        }
+
+                        @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.ProductDetailsOverviewBottom, additionalData = Model })
+
+                        <div class="product-prices-box" style="background-color: #f6f6f6;">
+                            <div>
+                                @{
+                                    var dataDictAddToCart = new ViewDataDictionary(ViewData);
+                                    dataDictAddToCart.TemplateInfo.HtmlFieldPrefix = $"addtocart_{Model.Id}";
+                                    @await Html.PartialAsync("_AddToCart", Model.AddToCart, dataDictAddToCart)
+                                }
+
+                                <div class="col-xs-12 product-sidebar-info" style="margin-top: 15px;">
+                                    <span class="bolt-price-holder product-side-price-holder">
+
+                                        @if (Model.ProductPrice.PriceValue > 0)
+                                        {
+                                            <div class="bolt-price-box product-side-price-card"
+                                                 data-price-per-100="@Model.ProductPrice.PricePr100"
+                                                 data-box-qty="@Model.AddToCart.EnteredQuantity">
+
+                                                <div class="bolt-price-box__main product-side-price-main">
+                                                    <div class="bolt-price-box__title product-side-price-label">
+                                                        Pris pr. kasse
+                                                    </div>
+
+                                                    <div class="bolt-price-box__price product-side-price-value">
+                                                        @prisPrKasse.ToString("N2") kr.
+                                                </div>
+                                                </div>
+
+                                                <div class="bolt-price-box__meta product-side-price-meta">
+                                                    <div class="bolt-price-box__meta-item product-side-price-meta-item">
+                                                        <div class="bolt-price-box__meta-label product-side-price-meta-label">
+                                                            Pris pr. stk
+                                                        </div>
+
+                                                        <div class="bolt-price-box__meta-value product-side-price-meta-value">
+                                                            @prisPrStk.ToString("N2") kr.
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="bolt-price-box__meta-item bolt-price-box__meta-item--highlight product-side-price-meta-item">
+                                                        <div class="bolt-price-box__meta-label product-side-price-meta-label">
+                                                            Pris pr. 100 stk
+                                                        </div>
+
+                                                        <div class="bolt-price-box__meta-value product-side-price-meta-value">
+                                                            @Model.ProductPrice.PricePr100
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="bolt-price-box__qty product-side-price-qty">
+                                                    @Model.AddToCart.EnteredQuantity STK PR/KASSE
+                                                </div>
+
+                                                @if (Model.ReyherQuantityAvailable > 0)
+                                                {
+                                                    <div class="bolt-price-box__footer product-side-price-footer">
+                                                        Lager: @Model.ReyherQuantityAvailable.Value.ToString("N0", new System.Globalization.CultureInfo("da-DK")) stk
+                                                    </div>
+                                                }
+
+                                                @if (Model.ReyherUpdateDateTimeUtc.HasValue)
+                                                {
+                                                    <div class="bolt-price-box__footer product-side-price-footer">
+                                                        Pris sidst opdateret @Model.ReyherUpdateDateTimeUtc.Value.ToString("dd-MM-yyyy")
+                                                    </div>
+                                                }
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="bolt-price-box bolt-price-box--no-price product-side-price-card product-side-price-card--no-price">
+                                                <div class="bolt-price-box__main product-side-price-main">
+                                                    <div class="bolt-price-box__title product-side-price-label">
+                                                        Pris pr. kasse
+                                                    </div>
+
+                                                    <div class="bolt-price-box__price bolt-price-box__price--small product-side-price-value product-side-price-value--small">
+                                                        Pris oplyses ved forespørgsel
+                                                    </div>
+
+                                                    <div class="bolt-price-box__qty product-side-price-qty">
+                                                        Læg varen i tilbudskurven for pris
+                                                    </div>
+                                                </div>
+
+                                                <div class="bolt-price-box__meta product-side-price-meta">
+                                                    <div class="bolt-price-box__meta-item bolt-price-box__meta-item--full product-side-price-meta-item product-side-price-meta-item--full">
+                                                        <div class="bolt-price-box__meta-label product-side-price-meta-label">
+                                                            Pris ukendt
+                                                        </div>
+
+                                                        <div class="bolt-price-box__meta-value product-side-price-meta-value">
+                                                            Kontakt os for pris og levering
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        }
+
+                                    </span>
+
+                                    <div class="product-side-service-card">
+                                        <div class="product-side-service-title">
+                                            <i class="bi bi-headset"></i>
+                                            Kundeservice
+                                        </div>
+
+                                        <div class="product-side-service-text">
+                                            Har du spørgsmål eller brug for hjælp, er du velkommen til at kontakte kundeservice:
+                                        </div>
+
+                                        <div class="product-side-service-phone">
+                                            <i class="bi bi-telephone"></i>
+                                            +45 75 15 49 99
+                                        </div>
+
+
+                                    </div>
+                                </div>
+
+                                @await Html.PartialAsync("_DownloadSample", Model)
+
+                                @{
+                                    var dataDictAddToWishlist = new ViewDataDictionary(ViewData);
+                                    dataDictAddToWishlist.TemplateInfo.HtmlFieldPrefix = $"addtocart_{Model.Id}";
+                                    @await Html.PartialAsync("_AddToWishlist", Model.AddToCart, dataDictAddToWishlist)
+                                }
+
+                                @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.ProductDetailsInsideOverviewButtonsAfter, additionalData = Model })
+                            </div>
+
+                            @await Html.PartialAsync("_DeliveryInfo", Model)
+                        </div>
+                    </div>
+
+                    @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.ProductDetailsEssentialBottom, additionalData = Model })
+                </div>
+
+                @{
+                    var productTabs = await Component.InvokeAsync("Widget", new { widgetZone = "seven_spikes_product_tabs", additionalData = Model });
+                    var store = await storeContext.GetCurrentStoreAsync();
+                    int storeId = store.Id;
+
+                    var productsTabAreEnabled = !string.IsNullOrEmpty(await productTabs.RenderHtmlContentAsync());
+
+                    var isDescriptionTabEnabled = await settingService.GetSettingByKeyAsync("tabsettings.enableproductfulldescriptiontab", false, storeId, true);
+                    var isSpecificationsTabEnabled = await settingService.GetSettingByKeyAsync("tabsettings.enableproductspecificationstab", false, storeId, true);
+                }
+
+                @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.ProductDetailsBeforeCollateral, additionalData = Model })
+
+                @await Html.PartialAsync("_ProductTags", Model.ProductTags)
+
+                @{
+                    var relatedProducts = await Component.InvokeAsync("Widget", new { widgetZone = "productdetails_related_carosuel" });
+                    var alsoPurchased = await Component.InvokeAsync("Widget", new { widgetZone = "productdetails_purchased_carosuel" });
+
+                    if (String.IsNullOrEmpty(await relatedProducts.RenderHtmlContentAsync()))
+                    {
+                        @await Component.InvokeAsync("RelatedProducts", new { productId = Model.Id })
+                    }
+
+                    if (String.IsNullOrEmpty(await alsoPurchased.RenderHtmlContentAsync()))
+                    {
+                        @await Component.InvokeAsync("ProductsAlsoPurchased", new { productId = Model.Id })
+                    }
+                }
+
+                <div class="carousel-wrapper">
+                    @if (!String.IsNullOrEmpty(await relatedProducts.RenderHtmlContentAsync()))
+                    {
+                        @relatedProducts
+                    }
+
+                    @if (!String.IsNullOrEmpty(await alsoPurchased.RenderHtmlContentAsync()))
+                    {
+                        @alsoPurchased
+                    }
+                </div>
+            </div>
+        </form>
+
+        @await Component.InvokeAsync("Widget", new { widgetZone = PublicWidgetZones.ProductDetailsBottom, additionalData = Model })
+    </div>
+</div>
+
+@{
+    if (Model.Sku.Length == 15)
+    {
+        @* Reyher script disabled *@
+    }
+}

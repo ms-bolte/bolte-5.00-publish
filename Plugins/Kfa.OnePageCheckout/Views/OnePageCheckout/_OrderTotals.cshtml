@@ -1,0 +1,11 @@
+@model OnePageCheckoutPageModel
+
+<h2 class="opc-section-title">@T("Plugins.Nop2doit.OnePageCheckout.Public.OrderTotals")</h2>
+
+<div class="opc-section-body">
+    @*
+        The core order totals component is reused, so tax display, discounts, gift cards and reward
+        points all behave exactly as they do elsewhere in the store.
+    *@
+    @await Component.InvokeAsync("OrderTotals", new { isEditable = false })
+</div>

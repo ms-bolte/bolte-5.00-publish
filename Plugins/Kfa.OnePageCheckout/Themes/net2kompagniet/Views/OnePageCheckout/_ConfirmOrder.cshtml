@@ -1,0 +1,55 @@
+@model Nop.Web.Models.Checkout.CheckoutConfirmModel
+@using Nop.Web.Framework.Infrastructure
+
+@*
+    net2kompagniet skin: the 4.50 "Bekræft og godkend" block (combine.css .check-list / #AcceptTerms .button).
+    The terms checkbox is always shown, as it was in 4.50, and keeps the id main.js checks before placing
+    the order. The button label is switched between "Bestil ordre" and "Indhent tilbud" by net2kompagniet.js.
+*@
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutConfirmTop, additionalData = Model })
+
+<div class="opc-confirm">
+    @if (!string.IsNullOrEmpty(Model.MinOrderTotalWarning))
+    {
+        <div class="opc-message-error">@Model.MinOrderTotalWarning</div>
+    }
+
+    <ul class="check-list">
+        <li>
+            <label>
+                <input type="checkbox" id="Confirm" name="Confirm" checked="checked" />
+                Jeg bekræfter at de indtastede oplysninger er korrekte
+            </label>
+        </li>
+        <li>
+            <label>
+                <input type="checkbox" id="termsofservice" name="termsofservice" value="true" />
+                <strong>@T("Checkout.TermsOfService.IAccept")</strong>
+                <a class="read" href="/handelsbetingelser" target="_blank" rel="noopener">@T("Checkout.TermsOfService.Read")</a>
+            </label>
+        </li>
+    </ul>
+
+    @if (Model.DisplayCaptcha)
+    {
+        <div class="opc-captcha">
+            <nop-captcha />
+        </div>
+    }
+
+    <div class="opc-general-errors" data-opc-general-errors role="alert"></div>
+
+    <div class="button-holder">
+        <button type="button"
+                class="button"
+                id="bnSubmit"
+                data-opc-confirm
+                data-n2k-submit
+                data-processing-text="@T("Plugins.Nop2doit.OnePageCheckout.Public.ProcessingButton")">
+            Bestil ordre
+        </button>
+    </div>
+</div>
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutConfirmBottom, additionalData = Model })

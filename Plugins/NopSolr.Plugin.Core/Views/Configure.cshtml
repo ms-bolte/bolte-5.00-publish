@@ -1,0 +1,325 @@
+﻿@model NopSolr.Plugin.Core.Model.ConfigurationModel
+@inject Nop.Services.Helpers.IWebHelper webHelper
+@{
+    Layout = "_ConfigurePlugin";
+    //active menu item (system name)
+    NopHtml.SetActiveMenuItemSystemName("plugin.nopsolr.core.configure");
+}
+<link href="~/Plugins/NopSolr.Plugin.Core/Content/css/adminConfigure.css" rel="stylesheet" />
+
+<div class="cards-group">
+    <div class="card card-default">
+        <div class="card-body">
+            <div class="row">
+
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 mb-4">
+                    <div class="progress-section">
+                        <h4>@T("NopSolr.Plugins.Fields.SolrIndexingStatus")</h4>
+                        <h4>
+                            <div class="progress-btn-section">
+                                <input type="button" class="btn btn-link" value="@T("NopSolr.Core.Button.Refresh")" id="Refresh" style="margin-top:-7px" />
+                            </div>
+                        </h4>
+                        <div class="progress">
+                            <div class="progress-bar progress-bar-success progress-bar-striped" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" style="width: 0%;" id="Progressbar">
+                                <label id="PecentageCount" class="mb-0">0%</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="setting-button">
+                    <input type="button" class="btn btn-primary mr-2" value="@T("NopSolr.Core.Button.StartIndexing")" id="StartIndexing" />
+                </div>
+                <div class="setting-button">
+                    <input type="button" class="btn btn-primary mr-2" value="@T("NopSolr.Core.Button.ReIndexData")" id="ReIndexData" />
+                </div>
+                <div class="setting-button">
+                    <input type="button" class="btn btn-primary mr-2" value="@T("NopSolr.Core.Button.ClearIndexData")" id="ClearIndexData" />
+                </div>
+                <div class="setting-button">
+                    <input type="button" class="btn btn-primary mr-2" value="@T("NopSolr.Core.Button.ReloadSolr")" id="ReloadSolr" />
+                </div>
+                <div class="setting-button">
+                    <input type="button" class="btn btn-primary mr-2" value="@T("NopSolr.Core.Button.GenerateSchema")" id="GenerateSchema" />
+                </div>
+                <div class="setting-button">
+                    <input type="button" class="btn btn-primary mr-2" value="@T("NopSolr.Core.Button.UpdateSchema")" id="UpdateSchema" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+<form asp-controller="NopSolrCoreConfigure" asp-action="Configure" method="post">
+
+
+    <nop-action-confirmation asp-button-id="ClearIndexData" />
+
+
+    <div class="cards-group">
+        <div class="card card-default">
+            <div class="card-body">
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="SolrUrl" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="SolrUrl" />
+                        <span asp-validation-for="SolrUrl"></span>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="IndexingBatchSize" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="IndexingBatchSize" />
+                        <span asp-validation-for="IndexingBatchSize"></span>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="DeleteBatchSize" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="DeleteBatchSize" />
+                        <span asp-validation-for="DeleteBatchSize"></span>
+                    </div>
+                </div>
+
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="LoadCategoryProductsFromSolr" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="LoadCategoryProductsFromSolr" />
+                        <span asp-validation-for="LoadCategoryProductsFromSolr"></span>
+                    </div>
+                </div>
+
+                 <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="UsePriceFromSolr" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="UsePriceFromSolr" />
+                        <span asp-validation-for="UsePriceFromSolr"></span>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="ApiKey" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="ApiKey" />
+                        <span asp-validation-for="ApiKey"></span>
+                    </div>
+                </div>
+
+
+                <div class="form-group row">
+                    <div class="col-md-9 offset-md-3">
+                        <input type="submit" name="save" class="btn bg-primary" value="@T("Admin.Common.Save")" />
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</form>
+<!-- Modal -->
+<div class="modal fade" id="myModal" role="dialog">
+    <div class="modal-dialog">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">nopAccelerate Plus</h4>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Model Popup Message</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Modal -->
+
+<script>
+    $(document).ready(function () {
+
+        function showModelPopup(title, text) {
+            $("#myModal").find(".modal-title").text(title);
+            $("#myModal").find(".modal-body").text(text);
+            $('#myModal').modal('show');
+        }
+        // Refresh
+        $('#Refresh').on('click', function () {
+            Refresh();
+        });
+
+        function Refresh() {
+            var requestUrl = '@Url.Action("GetCountPercentage", "NopSolrCoreProduct")';
+            $.ajax({
+                type: 'GET',
+                url: requestUrl,
+                success: function (data) {
+                    $('#Progressbar').css("width", data);
+                    $('#PecentageCount').text(data);
+                },
+                error: function (error) {
+                    console.log(error);
+                }
+            });
+            return false;
+        }
+        Refresh();
+
+
+        // Start StartIndexing
+        $('#StartIndexing').on('click', function () {
+            $("#StartIndexing").attr("disabled", true);
+            var requestUrl = '@Url.Action("StartIndexing", "NopSolrCoreProduct")';
+            $.ajax({
+                type: 'GET',
+                url: requestUrl,
+                success: function (data) {
+
+
+                    //clearInterval(myInterval);
+                    $('#StartIndexing').removeAttr("disabled");
+                    $('#ReIndexData').removeAttr("disabled");
+                },
+                error: function (error) {
+
+                    //clearInterval(myInterval);
+                    $('#StartIndexing').removeAttr("disabled");
+                    $('#ReIndexData').removeAttr("disabled");
+                    console.log(error);
+                }
+            });
+            return false;
+        });
+
+        // ReIndex Data
+        $('#ReIndexData').on('click', function () {
+            $("#ReIndexData").attr("disabled", true);
+            var requestUrl = '@Url.Action("ReIndexProducts", "NopSolrCoreProduct")';
+            $.ajax({
+                type: 'GET',
+                url: requestUrl,
+                success: function (data) {
+
+               
+                    //clearInterval(myInterval);
+                    $('#StartIndexing').removeAttr("disabled");
+                    $('#ReIndexData').removeAttr("disabled");
+                },
+                error: function (error) {
+
+                    //clearInterval(myInterval);
+                    $('#StartIndexing').removeAttr("disabled");
+                    $('#ReIndexData').removeAttr("disabled");
+                    console.log(error);
+                }
+            });
+            return false;
+        });
+
+        // Clear Index Data
+        $('#ClearIndexData-action-confirmation-submit-button').on('click', function () {
+            $("#ClearIndexData").attr("disabled", true);
+            var requestUrl = '@Url.Action("ClearIndexProducts", "NopSolrCoreProduct")';
+            $.ajax({
+                type: 'GET',
+                url: requestUrl,
+                success: function (data) {
+                    $('#ClearIndexData').removeAttr("disabled");
+                    Refresh();
+                    $('#ClearIndexData-action-confirmation').modal('toggle');
+                    return false;
+                },
+                error: function (error) {
+
+                    $('#ClearIndexData').removeAttr("disabled");
+                    console.log(error);
+                }
+            });
+            return false;
+
+        });
+
+
+        // Update schema
+        $('#UpdateSchema').on('click', function () {
+            $("#UpdateSchema").attr("disabled", true);
+            var requestUrl = '@Url.Action("UpdateSchema", "NopSolrCoreProduct")';
+            $.ajax({
+                type: 'GET',
+                url: requestUrl,
+                success: function (data) {
+                    showModelPopup("Success", "Schema Successfully Updated");
+                    $('#UpdateSchema').removeAttr("disabled");
+                },
+                error: function (error) {
+
+                    $('#UpdateSchema').removeAttr("disabled");
+                }
+            });
+            return false;
+        });
+
+        // Update schema
+        $('#GenerateSchema').on('click', function () {
+            $("#GenerateSchema").attr("disabled", true);
+            var requestUrl = '@Url.Action("CreateSchema", "NopSolrCoreProduct")';
+            $.ajax({
+                type: 'GET',
+                url: requestUrl,
+                success: function (data) {
+                    showModelPopup("Success", "Schema Successfully Updated");
+                    $('#GenerateSchema').removeAttr("disabled");
+                },
+                error: function (error) {
+                    $('#GenerateSchema').removeAttr("disabled");
+
+                }
+            });
+            return false;
+        });
+
+
+        // Reload Solr
+        $('#ReloadSolr').on('click', function () {
+            $("#ReloadSolr").attr("disabled", true);
+            var requestUrl = '@Url.Action("ReloadSolrCore", "NopSolrCoreProduct")';
+            $.ajax({
+                type: 'GET',
+                url: requestUrl,
+                success: function (data) {
+                    showModelPopup("Success", "Solr Successfully Reloaded");
+                    $('#ReloadSolr').removeAttr("disabled");
+                },
+                error: function (error) {
+                    showModelPopup("Error", error);
+                    $('#ReloadSolr').removeAttr("disabled");
+                }
+            });
+            return false;
+        });
+
+        
+    });
+</script>

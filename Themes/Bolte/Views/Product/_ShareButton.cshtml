@@ -1,0 +1,32 @@
+﻿@model ProductDetailsModel
+
+@using Nop.Core;
+
+@inject IWebHelper webHelper
+
+@{
+    var shareUrl = webHelper.GetStoreLocation() + Model.SeName;
+}
+
+<div class="product-social-buttons">
+    <label class="product-social-label">@T("SevenSpikes.Themes.Emporium.Common.Share")</label>
+    <ul class="product-social-sharing">
+    
+        <li>
+            
+            @await Html.PartialAsync("_ProductEmailAFriendButton", Model)
+        </li>
+    </ul>
+
+    <script>
+        function openShareWindow(url) {
+            var winWidth = 520;
+            var winHeight = 400;
+            var winTop = (screen.height / 2) - (winHeight / 2);
+            var winLeft = (screen.width / 2) - (winWidth / 2);
+
+            window.open(url, 'sharer', 'top=' + winTop + ',left=' + winLeft + ',toolbar=0,status=0,width=' + winWidth + ',height=' + winHeight);
+        }
+    </script>
+</div>
+

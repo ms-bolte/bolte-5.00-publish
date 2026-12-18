@@ -1,0 +1,35 @@
+@model Nop.Web.Areas.Admin.Models.Orders.OrderModel
+
+<button type="button" id="btn-erp-sync-order" class="btn bg-purple" onclick="syncErpOrder(); return false;">
+    <i class="fas fa-sync"></i>
+    ERP Sync
+</button>
+
+<script>
+    function syncErpOrder() {
+        var btn = $('#btn-erp-sync-order');
+        var originalHtml = btn.html();
+        btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Syncing...');
+
+        fetch('@Url.Action("SyncOrder", "ErpSync", new { area = "Admin" })', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: 'orderId=@Model.Id'
+        })
+        .then(function (response) { return response.json(); })
+        .then(function (result) {
+            if (result.success) {
+                displayBarNotification(result.message, 0, 5000);
+                setTimeout(function () { location.reload(); }, 1500);
+            } else {
+                displayBarNotification(result.message, 1, 0);
+            }
+        })
+        .catch(function (err) {
+            displayBarNotification('Failed to contact ERP sync endpoint: ' + err.message, 1, 0);
+        })
+        .finally(function () {
+            btn.prop('disabled', false).html(originalHtml);
+        });
+    }
+</script>

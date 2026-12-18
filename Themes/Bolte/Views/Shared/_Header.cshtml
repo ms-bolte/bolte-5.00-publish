@@ -1,0 +1,57 @@
+﻿@using Nop.Core
+@using Nop.Services.Configuration
+
+
+@inject IStoreContext storeContext
+@inject ISettingService settingService
+@{
+    bool stickyCategoryMenuFlyout = true;
+    bool showCategoriesInSideMenu = true;
+}
+<div class="header">
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderBefore })
+    <div class="header-upper">
+        <div class="header-selectors-wrapper">
+            @await Component.InvokeAsync(typeof(TaxTypeSelectorViewComponent))
+            @await Component.InvokeAsync(typeof(CurrencySelectorViewComponent))
+            @await Component.InvokeAsync(typeof(LanguageSelectorViewComponent))
+            @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderSelectors })
+        </div>
+    </div>
+    <div class="header-lower">
+        <div class="header-logo">
+            <a href="/">
+        <img src="/images/thumbs/0398058_0397970_0001520_logo.png"
+             alt="Bolte.dk - En del af Kongerslev Fasteners ApS"
+             title="Bolte.dk - En del af Kongerslev Fasteners ApS"
+             width="153" height="45" />
+        </a>
+
+
+
+        </div>
+        <div class="search-box store-search-box">
+            <div class="close-side-menu">
+                <span class="close-side-menu-text">@T("Search.SearchBox.Tooltip")</span>
+                <span class="close-side-menu-btn">@T("SevenSpikes.Themes.Common.CloseMenu")</span>
+            </div>
+            @await Component.InvokeAsync(typeof(SearchBoxViewComponent))
+        </div>
+
+        <div class="header-links-wrapper">
+            @await Component.InvokeAsync(typeof(HeaderLinksViewComponent))
+        </div>
+    </div>
+    <div class="header-menu-parent">
+        <div class="header-menu @if (showCategoriesInSideMenu){<text>categories-in-side-panel</text>}">
+		    <div class="close-menu">
+		    	<span class="close-menu-text">@T("SevenSpikes.Themes.Common.MenuTitle")</span>
+		        <span class="close-menu-btn">@T("SevenSpikes.Themes.Common.CloseMenu")</span>
+		    </div>
+            @*CustomCode - Bypass MegaMenu plugin, use native MainMenuViewComponent with Bolte theme*@
+            @await Component.InvokeAsync(typeof(MainMenuViewComponent))
+		    <div class="mobile-menu-items"></div>
+        </div>
+    </div>
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderAfter })
+</div>

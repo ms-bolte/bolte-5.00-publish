@@ -1,0 +1,107 @@
+﻿@model NopSolr.Plugin.Core.Model.NopSolrCataLogFilter
+
+@{
+    Layout = "";
+}
+<style>
+    #SolrSliderContainer {
+        position: relative;
+        width: 100%;
+    }
+
+    .slider-labels {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 5px;
+    }
+
+    .slider-min,
+    .slider-max {
+        font-size: 12px;
+        color: #555;
+    }
+
+    .selected-price-range {
+        border: 1px solid #ddd;
+        display: block;
+        padding: 3px 8px;
+        margin: 0 auto;
+        font-size: 12px;
+        font-weight: bold;
+        max-width: 105px;
+        text-align: center;
+    }
+</style>
+<div class="filter-content-header">
+    <button class="back-filter" type="button">@T("filter.back")</button>
+    <div class="filter-content-heading">@T("Filtering.PriceRangeFilter")</div>
+    <button class="close-filter" type="button">x</button>
+</div>
+<div id="SolrSliderContainer" style="position: relative;">
+    <div id="SolrSlider"></div>
+    <div class="slider-labels">
+        <span class="slider-min"></span>
+        <span class="slider-max"></span>
+    </div>
+</div>
+<div class="selected-price-range">
+    <span class="from"></span>
+    <span class="to"></span>
+</div>
+
+<script asp-location="Footer">
+    $(document).ready(function () {
+        var $priceRangeEl = $("#SolrSlider");
+        var minPrice = @Model.PriceRangeFilter.AvailablePriceRange.From;
+        var maxPrice = @Model.PriceRangeFilter.AvailablePriceRange.To;
+
+        // Flag to track if the slider has been interacted with
+        var isSliderMoved = false;
+
+        // Initialize the slider
+        $priceRangeEl.slider({
+            range: true,
+            min: minPrice,
+            max: maxPrice,
+            values: [
+    @Model.PriceRangeFilter.SelectedPriceRange.From,
+    @Model.PriceRangeFilter.SelectedPriceRange.To
+                ],
+            slide: function (event, ui) {
+                setSelectedPriceRange(ui.values[0], ui.values[1]);
+                isSliderMoved = true; // Mark the slider as moved
+            },
+            stop: function () {
+                SolrCatalogProducts.getProducts();
+            }
+        });
+
+        // Set the initial selected price range
+        setSelectedPriceRange(
+            $priceRangeEl.slider("values", 0),
+            $priceRangeEl.slider("values", 1)
+        );
+
+        // Add min and max labels
+        $('.slider-min').text(minPrice);
+        $('.slider-max').text(maxPrice);
+
+        // Handle before request to include price range in payload
+        $(SolrCatalogProducts).on('before', function (e) {
+            if (isSliderMoved) {
+                var priceRange = $priceRangeEl.slider('values');
+                if (priceRange && priceRange.length > 0) {
+                    e.payload.urlBuilder.addParameter('price', priceRange.join('-'));
+                }
+                isSliderMoved = false; // Reset the flag after use
+            }
+        });
+    });
+
+    // Function to update the displayed price range
+    function setSelectedPriceRange(from, to) {
+        var $selectedPriceRangeEl = $('.selected-price-range');
+        $('.from', $selectedPriceRangeEl).text(from);
+        $('.to', $selectedPriceRangeEl).text(to);
+    }
+</script>

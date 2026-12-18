@@ -1,0 +1,65 @@
+@model OnePageCheckoutPageModel
+@using Nop.Core.Domain.Orders
+@using Nop.Services.Orders
+@using Nop.Web.Factories
+@inject IStoreContext storeContext
+@inject IShoppingCartService shoppingCartService
+@inject IShoppingCartModelFactory shoppingCartModelFactory
+
+@*
+    net2kompagniet skin: the yellow 4.50 totals box. Built from the same factory method the core
+    OrderTotals component uses, so the amounts match the rest of the store; InstallationFee is filled in
+    by Nop.Web/Customization/Factories/ShoppingCartModelFactory.cs.
+*@
+
+@{
+    var customer = await workContext.GetCurrentCustomerAsync();
+    var store = await storeContext.GetCurrentStoreAsync();
+    var cart = await shoppingCartService.GetShoppingCartAsync(customer, ShoppingCartType.ShoppingCart, store.Id);
+    var totals = await shoppingCartModelFactory.PrepareOrderTotalsModelAsync(cart, false);
+    var calculatedLater = T("ShoppingCart.Totals.CalculatedDuringCheckout").Text;
+}
+
+<div class="n2k-totals">
+    <ul class="table-total">
+        <li style="background-color: #fff;">
+            <span class="title">Levering</span>
+            <strong class="amount">
+                @if (!totals.RequiresShipping)
+                {
+                    @T("ShoppingCart.Totals.Shipping.NotRequired")
+                }
+                else
+                {
+                    @(string.IsNullOrEmpty(totals.Shipping) ? calculatedLater : totals.Shipping)
+                }
+            </strong>
+        </li>
+        @if (!string.IsNullOrEmpty(totals.PaymentMethodAdditionalFee))
+        {
+            <li style="background-color: #fff;">
+                <span class="title">@T("ShoppingCart.Totals.PaymentMethodAdditionalFee")</span>
+                <span class="amount">@totals.PaymentMethodAdditionalFee</span>
+            </li>
+        }
+        @if (!string.IsNullOrEmpty(totals.OrderTotalDiscount))
+        {
+            <li style="background-color: #fff;">
+                <span class="title">@T("ShoppingCart.Totals.OrderTotalDiscount")</span>
+                <span class="amount">@totals.OrderTotalDiscount</span>
+            </li>
+        }
+        <li>
+            <strong class="title">Pris inkl. levering</strong>
+            <strong class="amount">@(string.IsNullOrEmpty(totals.OrderTotal) ? calculatedLater : totals.OrderTotal)</strong>
+        </li>
+        <li style="background-color: #fff;">
+            <span class="title">Moms udgør</span>
+            <span class="amount">@totals.Tax</span>
+        </li>
+        <li>
+            <span class="title">Vejl. monteringspris</span>
+            <span class="amount">@totals.InstallationFee</span>
+        </li>
+    </ul>
+</div>

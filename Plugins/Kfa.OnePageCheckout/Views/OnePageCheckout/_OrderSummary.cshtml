@@ -1,0 +1,135 @@
+@model OnePageCheckoutPageModel
+@using Nop.Core.Domain.Catalog
+@using Nop.Core.Domain.Orders
+@using Nop.Web.Framework.Infrastructure
+@using Nop.Web.Models.ShoppingCart
+@inject ShoppingCartSettings shoppingCartSettings
+
+<h2 class="opc-section-title">@T("ShoppingCart")</h2>
+
+<div class="opc-section-body">
+    @*
+        This deliberately is not the core OrderSummary component. Its markup contains a cart form,
+        while the checkout already has #opc-form around every section. Rendering the component here
+        would nest forms and make a remove click submit the wrong request.
+    *@
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OrderSummaryContentBefore, additionalData = Model.Cart })
+
+    @if (Model.Cart.Items.Any())
+    {
+        <div class="opc-cart-items">
+            @foreach (var item in Model.Cart.Items)
+            {
+                var productUrl = await NopUrl.RouteGenericUrlAsync<Product>(new { SeName = item.ProductSeName });
+
+                <div class="opc-cart-item">
+                    @if (Model.Cart.ShowProductImages)
+                    {
+                        <a class="opc-cart-item-photo" href="@productUrl">
+                            <img src="@item.Picture.ImageUrl" alt="@item.Picture.AlternateText" title="@item.Picture.Title" loading="lazy" />
+                        </a>
+                    }
+
+                    <div class="opc-cart-item-info">
+                        <a class="opc-cart-item-name" href="@productUrl">@item.ProductName</a>
+
+                        @if (!string.IsNullOrEmpty(item.AttributeInfo))
+                        {
+                            <div class="opc-cart-item-attributes">@Html.Raw(item.AttributeInfo)</div>
+                        }
+                        @if (!string.IsNullOrEmpty(item.RecurringInfo))
+                        {
+                            <div class="opc-cart-item-attributes">@Html.Raw(item.RecurringInfo)</div>
+                        }
+                        @if (!string.IsNullOrEmpty(item.RentalInfo))
+                        {
+                            <div class="opc-cart-item-attributes">@Html.Raw(item.RentalInfo)</div>
+                        }
+
+                        <div class="opc-cart-item-price">
+                            @if (item.Quantity > 1)
+                            {
+                                <span class="opc-cart-item-unit-price">@item.UnitPrice @T("Plugins.Nop2doit.OnePageCheckout.Public.CartItemUnitPriceSuffix")</span>
+                            }
+                            <span class="opc-cart-item-subtotal">@item.SubTotal</span>
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(item.Discount))
+                        {
+                            <div class="opc-cart-item-discount">
+                                @T("ShoppingCart.ItemYouSave", item.Discount)
+                                @if (item.MaximumDiscountedQty.HasValue)
+                                {
+                                    <span>@T("ShoppingCart.MaximumDiscountedQty", item.MaximumDiscountedQty.Value)</span>
+                                }
+                            </div>
+                        }
+
+                        @if (item.Warnings.Count > 0)
+                        {
+                            <div class="message-error">
+                                <ul>
+                                    @foreach (var warning in item.Warnings)
+                                    {
+                                        <li>@Html.Raw(warning)</li>
+                                    }
+                                </ul>
+                            </div>
+                        }
+
+                        @if (!shoppingCartSettings.AllowCartItemEditing)
+                        {
+                            <span class="opc-quantity-value">@item.Quantity</span>
+                        }
+                        else if (item.AllowedQuantities.Any())
+                        {
+                            <select class="opc-quantity-select" data-opc-quantity-select="@item.Id" aria-label="@T("ShoppingCart.Quantity")">
+                                @foreach (var qty in item.AllowedQuantities)
+                                {
+                                    <option value="@qty.Value" selected="@qty.Selected">@qty.Text</option>
+                                }
+                            </select>
+                        }
+                        else
+                        {
+                            <div class="opc-quantity-stepper">
+                                <button type="button"
+                                        class="opc-quantity-decrease"
+                                        data-opc-decrease-quantity="@item.Id"
+                                        aria-label="@T("Plugins.Nop2doit.OnePageCheckout.Public.DecreaseCartItemQuantity")"
+                                        disabled="@(item.Quantity <= 1)">&minus;</button>
+                                <input type="number"
+                                       class="opc-quantity-value"
+                                       data-opc-quantity-value="@item.Id"
+                                       value="@item.Quantity"
+                                       min="1"
+                                       step="1"
+                                       inputmode="numeric"
+                                       aria-label="@T("ShoppingCart.Quantity")" />
+                                <button type="button"
+                                        class="opc-quantity-increase"
+                                        data-opc-increase-quantity="@item.Id"
+                                        aria-label="@T("Plugins.Nop2doit.OnePageCheckout.Public.IncreaseCartItemQuantity")">&plus;</button>
+                            </div>
+                        }
+                    </div>
+
+                    @if (!item.DisableRemoval)
+                    {
+                        <button type="button"
+                                class="opc-delete-cart-item"
+                                data-opc-delete-cart-item="@item.Id"
+                                aria-label="@T("Plugins.Nop2doit.OnePageCheckout.Public.DeleteCartItem")">
+                            <svg class="opc-delete-cart-item-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false">
+                                <path fill="currentColor" d="M9 3a1 1 0 0 0-1 1v1H4a1 1 0 1 0 0 2h1v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7h1a1 1 0 1 0 0-2h-4V4a1 1 0 0 0-1-1H9zm1 2h4v0h-4zm-2 5a1 1 0 0 1 2 0v9a1 1 0 1 1-2 0v-9zm6 0a1 1 0 0 1 2 0v9a1 1 0 1 1-2 0v-9z"/>
+                            </svg>
+                            <span class="opc-delete-cart-item-label">@T("Plugins.Nop2doit.OnePageCheckout.Public.DeleteCartItem")</span>
+                        </button>
+                    }
+                </div>
+            }
+        </div>
+    }
+
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OrderSummaryContentAfter, additionalData = Model.Cart })
+</div>

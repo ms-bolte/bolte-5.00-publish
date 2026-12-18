@@ -1,0 +1,646 @@
+/* =========================================================
+   SOLR FILTER - BASE
+========================================================= */
+
+@media (min-width: 481px) {
+    #solrSidebarFilter .product-filter {
+        display: unset;
+    }
+}
+
+#solrSidebarFilter .filter-content-header,
+#SolrSliderContainer,
+.selected-price-range {
+    display: none !important;
+}
+
+#solrSidebarFilter .product-filter .filter-content {
+    padding: 0 !important;
+}
+
+#solrSidebarFilter .product-filter .group li.item:before {
+    content: unset !important;
+}
+
+#solrSidebarFilter .filter-content ul {
+    padding: 0;
+    margin: 0;
+}
+
+#solrSidebarFilter .filter-content ul li {
+    margin: 0;
+    border: 0;
+    padding: 0;
+}
+
+#solrSidebarFilter .filter-title {
+    border: 0 !important;
+}
+
+#solrSidebarFilter .selected-specs {
+    display: none !important;
+}
+
+
+/* =========================================================
+   HORIZONTAL FILTER TABS
+========================================================= */
+
+#sxsolr-filter-form #solrSidebarFilter .block.product-filters,
+#sxsolr-filter-form .solr-horizontal-mode .block.product-filters {
+    display: block !important;
+}
+
+#sxsolr-filter-form,
+#sxsolr-filter-form .block.product-filters,
+#solrSidebarFilter {
+    overflow: visible;
+}
+
+.solr-filter-wrapper {
+    background: #0d69a4;
+    padding: 15px;
+    text-align: left;
+    font-size: 0;
+    margin-bottom: 20px;
+    overflow: visible;
+}
+
+.solr-filter-block {
+    display: inline-block;
+    vertical-align: top;
+    width: calc(20% - 10px);
+    padding: 0 5px;
+    margin: 0 0 10px;
+    border-radius: 3px;
+    font-size: 14px;
+    position: relative;
+}
+
+.solr-filter-title {
+    display: block;
+    background: #f9f9f9;
+    padding: 14px 12px 14px 15px;
+    margin: 0 0 5px;
+    color: #337ab7;
+    font-size: 14px;
+    font-weight: 300;
+    cursor: pointer;
+    text-align: left;
+    line-height: normal;
+    border-radius: 0;
+}
+
+.solr-filter-title:hover,
+.solr-filter-title.active {
+    background: #fff;
+}
+
+.solr-filter-title .tab-icon {
+    display: inline-block;
+    margin-right: 6px;
+    color: #337ab7;
+    font-size: 10px;
+}
+
+.solr-filter-panel {
+    background: #fff;
+    border-radius: 0 0 3px 3px;
+    padding: 8px 0;
+    max-height: 173px;
+    overflow-y: auto;
+    position: absolute;
+    margin-top: -5px;
+    margin-left: 5px;
+    z-index: 100;
+    width: 96%;
+    left: 0;
+}
+
+.solr-checkbox-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.solr-check-item {
+    display: block;
+    padding: 3px 12px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.solr-check-item:hover {
+    background: #f5f5f5;
+}
+
+.solr-check-item input[type="checkbox"] {
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+.solr-check-item label {
+    cursor: pointer;
+    font-weight: 400;
+    color: #333;
+    margin-bottom: 0;
+}
+
+.solr-selected-specs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: rgba(255,255,255,.12);
+    border-radius: 3px;
+    padding: 8px 12px;
+    margin-top: 10px;
+    font-size: 0;
+}
+
+.solr-selected-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    flex: 1;
+}
+
+.solr-selected-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 0;
+    font-size: 12px;
+    color: #1a1a1a;
+    white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(0,0,0,.08);
+}
+
+.solr-selected-label {
+    color: #0d69a4;
+    font-weight: 600;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+}
+
+.solr-remove-spec {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #e8e8e8;
+    color: #666;
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+    flex-shrink: 0;
+}
+
+.solr-remove-spec:hover {
+    background: #c00;
+    color: #fff;
+}
+
+.solr-clear-all-btn {
+    background: rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px;
+    color: #fff;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .15s;
+    flex-shrink: 0;
+}
+
+.solr-clear-all-btn:hover {
+    background: rgba(255,255,255,.35);
+}
+
+@media (max-width: 480px) {
+    .solr-filter-block {
+        width: 100%;
+        padding: 0;
+    }
+}
+
+
+/* =========================================================
+   SIDEBAR FILTER - BOLTE MODERN
+========================================================= */
+
+.block-solr-filter-sidebar {
+    background: #fff;
+    border: 1px solid #dce5f3;
+    border-radius: 14px;
+    margin: 0 0 18px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0,0,0,.04);
+    font-family: inherit;
+    color: #2f3b4a;
+}
+
+.block-solr-filter-sidebar > .title {
+    display: flex;
+    align-items: center;
+    min-height: 58px;
+    padding: 0 20px;
+    background: linear-gradient(180deg,#3569a8,#2f5d96);
+    color: #fff;
+}
+
+.block-solr-filter-sidebar > .title strong {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.block-solr-filter-sidebar .bsf-body {
+    padding: 0;
+    background: #fff;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter {
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter > .block.product-filters {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+}
+
+
+/* Hide unused price header/slider in sidebar */
+
+.block-solr-filter-sidebar #SolrSliderContainer,
+.block-solr-filter-sidebar .selected-price-range,
+.block-solr-filter-sidebar .filter-content-header {
+    display: none !important;
+}
+
+
+/* Selected specs */
+
+.block-solr-filter-sidebar #solrSidebarFilter .selected-specs {
+    display: block !important;
+    background: #eef4ff;
+    border-bottom: 1px solid #d7e4ef;
+    padding: 14px 16px;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter .selected-specs:has(.selected-specs-list:empty) {
+    display: none !important;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter .selected-specs-heading {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 80px 10px 0 !important;
+    margin: 0;
+    color: #3569a8;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    position: relative;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter .clear-all-btn {
+    position: absolute !important;
+    top: -3px !important;
+    right: 0 !important;
+    background: #fff !important;
+    border: 1px solid #cfe0ff !important;
+    border-radius: 999px !important;
+    padding: 4px 10px !important;
+    color: #3569a8 !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter .clear-all-btn:hover {
+    background: #3569a8 !important;
+    color: #fff !important;
+    border-color: #3569a8 !important;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter .selected-specs-list,
+.block-solr-filter-sidebar #solrSidebarFilter .selected-specs-list .group-items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter .selected-specs-list .group-title {
+    margin: 8px 0 5px;
+    color: #5e6b82;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter .selected-specs-list .group-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter .selected-specs-list .group-items li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff !important;
+    color: #3569a8 !important;
+    border: 1px solid #cfe0ff !important;
+    border-radius: 999px !important;
+    padding: 5px 9px 5px 11px !important;
+    margin: 0 !important;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter .selected-specs-list .remove-spec {
+    color: #3569a8 !important;
+    opacity: .7;
+    cursor: pointer;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter .selected-specs-list .remove-spec:hover {
+    opacity: 1;
+    color: #c00 !important;
+}
+
+
+/* Spec filter */
+
+.block-solr-filter-sidebar #solrSidebarFilter .product-spec-filter {
+    background: #fff;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter .product-spec-filter > .filter-title {
+    display: none;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter .product-spec-filter .filter-content {
+    padding: 0 !important;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter ul.product-spec-group {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background: #fff !important;
+    border-bottom: 1px solid #edf1f6;
+    max-height: 330px !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin;
+    scrollbar-color: #3569a8 #eef4f9;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter ul.product-spec-group:last-child {
+    border-bottom: 0;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter ul.product-spec-group::-webkit-scrollbar {
+    width: 6px;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter ul.product-spec-group::-webkit-scrollbar-track {
+    background: #eef4f9;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter ul.product-spec-group::-webkit-scrollbar-thumb {
+    background: #3569a8;
+    border-radius: 999px;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter ul.product-spec-group.bsf-collapsed {
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+
+/* Group header */
+
+.block-solr-filter-sidebar #solrSidebarFilter ul.product-spec-group li.name {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    background: #fff;
+    border: 0 !important;
+    border-bottom: 1px solid #edf1f6 !important;
+    cursor: pointer;
+    user-select: none;
+    transition: background .2s ease;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter ul.product-spec-group li.name:hover {
+    background: #f7f9fc;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter ul.product-spec-group li.name strong {
+    flex: 1;
+    min-width: 0;
+    color: #2f3b4a;
+    font-size: 15px;
+    font-weight: 800;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* Chevron */
+
+.block-solr-filter-sidebar #solrSidebarFilter ul.product-spec-group li.name .toggle-button {
+    position: relative !important;
+    inset: auto !important;
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    background: #eef4ff !important;
+    border: 1px solid #cfe0ff !important;
+    border-radius: 999px;
+    margin: 0 !important;
+    padding: 0 !important;
+    cursor: pointer;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter ul.product-spec-group li.name .toggle-button .toggle-icon {
+    display: none;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter ul.product-spec-group li.name .toggle-button::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid #3569a8;
+    border-bottom: 2px solid #3569a8;
+    transform: translate(-50%, -65%) rotate(45deg);
+    transition: transform .2s ease;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter ul.product-spec-group.bsf-collapsed li.name .toggle-button::before {
+    transform: translate(-50%, -35%) rotate(-135deg);
+}
+
+
+/* Items */
+
+.block-solr-filter-sidebar #solrSidebarFilter ul.product-spec-group li.item {
+    display: flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 0 18px !important;
+    margin: 0 !important;
+    background: #fff;
+    border: 0 !important;
+    position: relative;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter ul.product-spec-group li.item:hover {
+    background: #f7f9fc;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter ul.product-spec-group li.item.bsf-no-results {
+    display: none !important;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter ul.product-spec-group li.item input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter ul.product-spec-group li.item label {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 38px;
+    margin: 0 !important;
+    padding: 0 !important;
+    cursor: pointer;
+    color: #5b6778;
+    font-size: 14px;
+    font-weight: 500;
+    position: relative;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter ul.product-spec-group li.item label::before {
+    content: "" !important;
+    flex: 0 0 auto;
+    width: 18px !important;
+    height: 18px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid #b9cbe5 !important;
+    background: #fff !important;
+    border-radius: 4px !important;
+    position: static !important;
+    box-shadow: none !important;
+    transition: all .2s ease;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter ul.product-spec-group li.item label::after {
+    content: none !important;
+    display: none !important;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter ul.product-spec-group li.item input[type="checkbox"]:checked + label {
+    color: #2f3b4a;
+    font-weight: 800;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter ul.product-spec-group li.item input[type="checkbox"]:checked + label::before {
+    background: #3569a8 !important;
+    border-color: #3569a8 !important;
+    box-shadow: inset 0 0 0 4px #fff !important;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter ul.product-spec-group li.item label > .bsf-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter ul.product-spec-group li.item label > .bsf-count {
+    flex: 0 0 auto;
+    margin-left: auto;
+    padding-left: 10px;
+    color: #98a2b3;
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* Defensive cleanup */
+
+.block-solr-filter-sidebar #solrSidebarFilter .filter-content ul li:first-child {
+    margin-bottom: 0;
+}
+
+.block-solr-filter-sidebar #solrSidebarFilter .filter-content ul li.item label::before,
+.block-solr-filter-sidebar #solrSidebarFilter .filter-content ul li.item label:after {
+    top: auto !important;
+    left: auto !important;
+}
+
+
+/* Hide duplicate standard nopCommerce filter beside Solr sidebar */
+
+body:has(.block-solr-filter-sidebar) .side-2 .block.product-filters .product-spec-filter:not(.block-solr-filter-sidebar *) {
+    display: none !important;
+}
+
+.block-solr-filter-sidebar:not(.bsf-ready) ul.product-spec-group li.item {
+    display: none !important;
+}
+/* Mobile */
+
+@media (max-width: 768px) {
+    .block-solr-filter-sidebar {
+        margin-bottom: 14px;
+    }
+
+    .block-solr-filter-sidebar #solrSidebarFilter ul.product-spec-group li.item {
+        min-height: 42px;
+    }
+
+    .block-solr-filter-sidebar #solrSidebarFilter ul.product-spec-group li.item label {
+        min-height: 42px;
+    }
+}

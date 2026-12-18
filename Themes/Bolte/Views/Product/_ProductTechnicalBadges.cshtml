@@ -1,0 +1,380 @@
+@model ProductDetailsModel
+@using System
+@using System.Linq
+@using System.Text.RegularExpressions
+@using System.Net
+@using System.Collections.Generic
+@using System.Globalization
+@using Nop.Web.Models.Catalog
+
+@functions {
+    public class MetricInfo
+    {
+        public decimal Diameter { get; set; }
+        public decimal? Pitch { get; set; }
+        public decimal? Length { get; set; }
+        public string DiameterText { get; set; }
+        public string DimensionText { get; set; }
+    }
+
+    string GetSpecValue(ProductDetailsModel model, params string[] names)
+    {
+        if (model.ProductSpecificationModel?.Groups == null)
+            return "";
+
+        foreach (var attr in model.ProductSpecificationModel.Groups.SelectMany(g => g.Attributes))
+        {
+            if (names.Any(n => attr.Name.Equals(n, StringComparison.OrdinalIgnoreCase)))
+            {
+                return string.Join(", ", attr.Values.Select(v =>
+                    WebUtility.HtmlDecode(
+                        Regex.Replace(v.ValueRaw ?? "", "<.*?>", "")
+                    ).Trim()
+                ));
+            }
+        }
+
+        return "";
+    }
+
+    string Normalize(string value)
+    {
+        return (value ?? "").Trim().ToUpperInvariant().Replace(" ", "");
+    }
+
+    decimal ParseDecimal(string value)
+    {
+        decimal result = 0;
+        decimal.TryParse(
+            (value ?? "").Replace(",", "."),
+            NumberStyles.Any,
+            CultureInfo.InvariantCulture,
+            out result
+        );
+        return result;
+    }
+
+    string FormatDecimal(decimal value)
+    {
+        return value.ToString("0.##", CultureInfo.InvariantCulture).Replace(".", ",");
+    }
+
+    MetricInfo GetMetricInfo(string dimension, string productName)
+{
+    var combined = $"{dimension} {productName}";
+
+    var match = Regex.Match(
+        combined,
+        @"M\s*(\d+(?:[,.]\d+)?)(?:\s*[xX]\s*(\d+(?:[,.]\d+)?))?(?:\s*[xX]\s*(\d+(?:[,.]\d+)?))?",
+        RegexOptions.IgnoreCase
+    );
+
+    if (!match.Success)
+        return null;
+
+    var d = ParseDecimal(match.Groups[1].Value);
+    decimal? pitch = null;
+    decimal? length = null;
+
+    if (match.Groups[2].Success && match.Groups[3].Success)
+    {
+        pitch = ParseDecimal(match.Groups[2].Value);
+        length = ParseDecimal(match.Groups[3].Value);
+    }
+    else if (match.Groups[2].Success)
+    {
+        var second = ParseDecimal(match.Groups[2].Value);
+
+        if (second <= 6)
+            pitch = second;
+        else
+            length = second;
+    }
+
+    // Fallback: hent længde fra produktspecifikation
+    if (!length.HasValue)
+    {
+        var specLength = GetSpecValue(Model, "Længde", "Længde mm", "Length");
+
+        if (!string.IsNullOrWhiteSpace(specLength))
+        {
+            var lengthMatch = Regex.Match(specLength, @"\d+(?:[,.]\d+)?");
+
+            if (lengthMatch.Success)
+                length = ParseDecimal(lengthMatch.Value);
+        }
+    }
+
+    return new MetricInfo
+    {
+        Diameter = d,
+        Pitch = pitch,
+        Length = length,
+        DiameterText = "M" + FormatDecimal(d),
+        DimensionText = match.Value.Replace(" ", "").ToUpperInvariant()
+    };
+}
+
+    string GetStrengthClassCss(string value)
+    {
+        value = Normalize(value);
+
+        if (value.Contains("A4")) return "badge-a4";
+        if (value.Contains("A2")) return "badge-a2";
+
+        if (value.Contains("12.9")) return "badge-129";
+        if (value.Contains("10.9")) return "badge-109";
+        if (value.Contains("8.8")) return "badge-88";
+        if (value.Contains("5.8")) return "badge-58";
+        if (value.Contains("5.6")) return "badge-56";
+
+        return "";
+    }
+
+    string GetNormNumber(string norm)
+    {
+        var match = Regex.Match(norm ?? "", @"\d+");
+        return match.Success ? match.Value : "";
+    }
+
+    string GetWrenchSize(string norm, decimal d)
+    {
+        var normNo = GetNormNumber(norm);
+
+        var dinIsoOld = new Dictionary<decimal, decimal>
+        {
+            { 4, 7 }, { 5, 8 }, { 6, 10 }, { 8, 13 },
+            { 10, 17 }, { 12, 19 }, { 14, 22 },
+            { 16, 24 }, { 20, 30 }, { 22, 32 },
+            { 24, 36 }, { 27, 41 }, { 30, 46 }, { 36, 55 }
+        };
+
+        var isoNew = new Dictionary<decimal, decimal>
+        {
+            { 4, 7 }, { 5, 8 }, { 6, 10 }, { 8, 13 },
+            { 10, 16 }, { 12, 18 }, { 14, 21 },
+            { 16, 24 }, { 20, 30 }, { 22, 34 },
+            { 24, 36 }, { 27, 41 }, { 30, 46 }, { 36, 55 }
+        };
+
+        var isoNewNorms = new[] { "4014", "4017", "4032", "4033", "8673", "8765", "8676", "4035", "8675", "7042", "10511" };
+        var oldNorms = new[] { "931", "933", "934", "960", "961", "439", "980", "985" };
+
+        if (isoNewNorms.Contains(normNo) && isoNew.ContainsKey(d))
+            return FormatDecimal(isoNew[d]);
+
+        if (oldNorms.Contains(normNo) && dinIsoOld.ContainsKey(d))
+            return FormatDecimal(dinIsoOld[d]);
+
+        if (isoNew.ContainsKey(d))
+            return FormatDecimal(isoNew[d]);
+
+        return "";
+    }
+
+    string GetThreadLength(string norm, MetricInfo metric)
+    {
+        if (metric == null || !metric.Length.HasValue)
+            return "";
+
+        var normNo = GetNormNumber(norm);
+
+        var partialThreadNorms = new[] { "931", "4014", "960", "8765" };
+        var fullThreadNorms = new[] { "933", "4017", "961", "8676" };
+
+        if (fullThreadNorms.Contains(normNo))
+            return "Fuldgevind";
+
+        if (!partialThreadNorms.Contains(normNo))
+            return "";
+
+        var d = metric.Diameter;
+        var l = metric.Length.Value;
+
+        decimal b;
+
+        if (l <= 125)
+            b = (2 * d) + 6;
+        else if (l <= 200)
+            b = (2 * d) + 12;
+        else
+            b = (2 * d) + 25;
+
+        return FormatDecimal(b) + " mm";
+    }
+
+    Dictionary<decimal, decimal[]> ClearanceHoles()
+    {
+        return new Dictionary<decimal, decimal[]>
+        {
+            { 3, new decimal[] { 3.2m, 3.35m, 3.6m } },
+            { 4, new decimal[] { 4.3m, 4.5m, 4.8m } },
+            { 5, new decimal[] { 5.3m, 5.5m, 5.8m } },
+            { 6, new decimal[] { 6.4m, 6.5m, 7m } },
+            { 8, new decimal[] { 8.4m, 9m, 10m } },
+            { 10, new decimal[] { 10.5m, 11m, 12m } },
+            { 12, new decimal[] { 13m, 14m, 15m } },
+            { 16, new decimal[] { 17m, 18m, 19m } },
+            { 20, new decimal[] { 21m, 22m, 24m } },
+            { 24, new decimal[] { 25m, 26m, 28m } },
+            { 30, new decimal[] { 31m, 33m, 35m } },
+            { 36, new decimal[] { 37m, 39m, 42m } },
+            { 42, new decimal[] { 43m, 45m, 48m } },
+            { 48, new decimal[] { 50m, 52m, 56m } },
+            { 56, new decimal[] { 58m, 62m, 66m } },
+            { 64, new decimal[] { 66m, 70m, 74m } },
+            { 72, new decimal[] { 74m, 78m, 82m } },
+            { 80, new decimal[] { 82m, 86m, 91m } },
+            { 90, new decimal[] { 93m, 96m, 101m } },
+            { 100, new decimal[] { 104m, 107m, 112m } }
+        };
+    }
+
+    Dictionary<string, decimal[]> ThreadData()
+    {
+        return new Dictionary<string, decimal[]>
+        {
+            { "M3", new decimal[] { 0.5m, 2.5m, 2.8m } },
+            { "M4", new decimal[] { 0.7m, 3.3m, 3.7m } },
+            { "M5", new decimal[] { 0.8m, 4.2m, 4.65m } },
+            { "M6", new decimal[] { 1.0m, 5.0m, 5.55m } },
+            { "M8", new decimal[] { 1.25m, 6.8m, 7.4m } },
+            { "M10", new decimal[] { 1.5m, 8.5m, 9.3m } },
+            { "M12", new decimal[] { 1.75m, 10.25m, 11.2m } },
+            { "M14", new decimal[] { 2.0m, 12.0m, 13.1m } },
+            { "M16", new decimal[] { 2.0m, 14.0m, 15.1m } },
+            { "M18", new decimal[] { 2.5m, 15.5m, 16.8m } },
+            { "M20", new decimal[] { 2.5m, 17.5m, 18.8m } },
+            { "M22", new decimal[] { 2.5m, 19.5m, 20.8m } },
+            { "M24", new decimal[] { 3.0m, 21.0m, 22.6m } },
+            { "M27", new decimal[] { 3.0m, 24.0m, 25.6m } },
+            { "M30", new decimal[] { 3.5m, 26.5m, 28.0m } },
+            { "M36", new decimal[] { 4.0m, 32.0m, 34.0m } }
+        };
+    }
+}
+
+@{
+    var norm = GetSpecValue(Model, "Norm");
+    var dimension = GetSpecValue(Model, "Dimension");
+    var materiale = GetSpecValue(Model, "Materiale");
+    var kvalitet = GetSpecValue(Model, "Kvalitet", "Styrkeklasse");
+    var overflade = GetSpecValue(Model, "Overflade");
+
+    var metric = GetMetricInfo(dimension, Model.Name);
+
+    var sw = metric != null ? GetWrenchSize(norm, metric.Diameter) : "";
+    var threadLength = GetThreadLength(norm, metric);
+
+    var clearanceText = "";
+    var clearanceTooltip = "";
+
+    if (metric != null)
+    {
+        var clearance = ClearanceHoles();
+
+        if (clearance.ContainsKey(metric.Diameter))
+        {
+            var values = clearance[metric.Diameter];
+            clearanceText = "Ø" + FormatDecimal(values[1]);
+            clearanceTooltip = $"Frigangshul: snæver Ø{FormatDecimal(values[0])}, normal Ø{FormatDecimal(values[1])}, stor Ø{FormatDecimal(values[2])}";
+        }
+    }
+
+    var pitchText = "";
+    var tapDrillText = "";
+    var formingText = "";
+
+    if (metric != null)
+    {
+        var threadKey = metric.DiameterText;
+        var threadData = ThreadData();
+
+        if (threadData.ContainsKey(threadKey))
+        {
+            var data = threadData[threadKey];
+            var pitch = metric.Pitch ?? data[0];
+
+            pitchText = FormatDecimal(pitch);
+
+            if (!metric.Pitch.HasValue || metric.Pitch.Value == data[0])
+            {
+                tapDrillText = "Ø" + FormatDecimal(data[1]);
+                formingText = "Ø" + FormatDecimal(data[2]);
+            }
+            else
+            {
+                var calculatedTapDrill = metric.Diameter - metric.Pitch.Value;
+                tapDrillText = "Ø" + FormatDecimal(calculatedTapDrill);
+            }
+        }
+    }
+}
+
+@if (!string.IsNullOrWhiteSpace(norm) ||
+     !string.IsNullOrWhiteSpace(dimension) ||
+     !string.IsNullOrWhiteSpace(kvalitet) ||
+     !string.IsNullOrWhiteSpace(materiale) ||
+     !string.IsNullOrWhiteSpace(overflade))
+{
+    <div class="technical-badges">
+
+        @if (!string.IsNullOrWhiteSpace(norm))
+        {
+            <span class="tech-badge"><i class="bi bi-journal-code"></i> @norm</span>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(dimension))
+        {
+            <span class="tech-badge"><i class="bi bi-rulers"></i> @dimension</span>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(kvalitet))
+        {
+            <span class="tech-badge @GetStrengthClassCss(kvalitet)"><i class="bi bi-shield-check"></i> @kvalitet</span>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(materiale))
+        {
+            <span class="tech-badge"><i class="bi bi-hexagon"></i> @materiale</span>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(overflade))
+        {
+            <span class="tech-badge"><i class="bi bi-palette"></i> @overflade</span>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(sw))
+        {
+            <span class="tech-badge tech-badge-tool"><i class="bi bi-wrench-adjustable"></i> SW @sw</span>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(threadLength))
+        {
+            <span class="tech-badge tech-badge-tool"><i class="bi bi-arrows-expand"></i>Gevind b = @threadLength</span>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(pitchText))
+        {
+            <span class="tech-badge tech-badge-tool"><i class="bi bi-distribute-horizontal"></i> Gevindstigning @pitchText mm</span>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(clearanceText))
+        {
+            <span class="tech-badge tech-badge-tool" title="@clearanceTooltip"><i class="bi bi-circle"></i>️ Frigang @clearanceText</span>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(tapDrillText))
+        {
+            <span class="tech-badge tech-badge-tool" title="Kernebor ved gevindskæring"><i class="bi bi-screwdriver"></i> Kernebor @tapDrillText</span>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(formingText))
+        {
+            <span class="tech-badge tech-badge-tool" title="Bor ved gevindformning uden spåntagning"><i class="bi bi-gear-wide-connected"></i> Formning @formingText</span>
+        }
+
+    </div>
+
+
+}

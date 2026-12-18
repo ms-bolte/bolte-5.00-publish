@@ -1,0 +1,77 @@
+@using Nop.Web.Framework.Infrastructure
+@inject Nop.Services.Configuration.ISettingService settingService
+@inject Nop.Core.IStoreContext storeContext
+@inject Microsoft.AspNetCore.Mvc.ViewEngines.ICompositeViewEngine viewEngine
+
+@*
+    The standalone checkout layout.
+
+    It chains to _Root.Head rather than writing its own <html> document, and that is deliberate.
+    _Root.Head is where jQuery, jquery-validate, jquery-validate-unobtrusive and public.common.js are
+    registered, where <nop-antiforgery-token /> is emitted, where NopHtml.GenerateCssFiles and
+    GenerateScripts run, and where the head_html_tag widget zone renders. Google Analytics and the
+    Facebook Pixel both register against that zone, so a hand written document here would silently stop
+    conversion tracking on the one page where it matters most, and would leave the checkout without the
+    jQuery that its validation depends on.
+
+    What this layout does replace is the body chrome: the main navigation and the site footer are gone,
+    and a checkout specific header and a minimal footer take their place. That is the distraction free
+    part of "standalone".
+
+    The four things carried over from the theme's _Root.cshtml below are not optional:
+      - the body start and end widget zones, where body level tracking injects
+      - _Notifications, which is how success and error messages surface
+      - the EU cookie law component, which is a compliance requirement on a Danish store
+      - the no-JavaScript warning, since this checkout needs JavaScript to complete
+*@
+
+@{
+    Layout = "_Root.Head";
+
+    NopHtml.AppendPageCssClassParts("html-checkout-page");
+    NopHtml.AppendPageCssClassParts("html-opc-standalone");
+
+    //a theme that sets things up in its own _Root.cshtml (page classes, presets) can do the same here by
+    //shipping a _CheckoutLayout.Theme partial; this layout replaces _Root, so it would otherwise be skipped.
+    //It runs before _Root.Head, so page classes still reach the <html> tag. Themes without one are unaffected.
+    if (viewEngine.FindView(ViewContext, "_CheckoutLayout.Theme", isMainPage: false).Success)
+    {
+        await Html.RenderPartialAsync("_CheckoutLayout.Theme");
+    }
+}
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.BodyStartHtmlTagAfter })
+
+@{ await Html.RenderPartialAsync("_Notifications"); }
+@{ await Html.RenderPartialAsync("_JavaScriptDisabledWarning"); }
+
+<div class="opc-page">
+    <header class="opc-header">
+        @*LogoViewComponent renders its own anchor to the homepage, so it must not be wrapped in another*@
+        <div class="opc-logo">
+            @await Component.InvokeAsync(typeof(LogoViewComponent))
+        </div>
+
+        @if (IsSectionDefined("CheckoutSteps"))
+        {
+            @RenderSection("CheckoutSteps")
+        }
+    </header>
+
+    <main class="opc-content" id="main">
+        @RenderBody()
+    </main>
+
+    <footer class="opc-footer">
+        @*
+            Deliberately minimal. A checkout footer carries reassurance, not navigation: anything that
+            invites the customer away from the page belongs on the rest of the site instead.
+        *@
+        <div class="opc-footer-inner">
+            <span class="opc-footer-copy">&copy; @DateTime.UtcNow.Year @((await storeContext.GetCurrentStoreAsync()).Name)</span>
+        </div>
+    </footer>
+</div>
+
+@await Component.InvokeAsync(typeof(EuCookieLawViewComponent))
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.BodyEndHtmlTagBefore })

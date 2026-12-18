@@ -1,0 +1,38 @@
+@model OnePageCheckoutPageModel
+
+@*
+    Model.DiscountBox comes from IShoppingCartModelFactory.PrepareShoppingCartModelAsync, so
+    AppliedDiscountsWithCodes reflects coupons already on the customer's session even before any
+    JavaScript has run. Model.DiscountBox.Display mirrors core's ShoppingCartSettings.ShowDiscountBox;
+    whether the section renders at all is decided in Index.cshtml by this plugin's own
+    OnePageCheckoutSettings.ShowDiscountBox, so both settings apply and the stricter one wins.
+*@
+
+<div class="opc-section-body opc-discount-box">
+    <label for="discountcouponcode">@T("ShoppingCart.DiscountCouponCode")</label>
+
+    <div class="opc-coupon-row">
+        <input type="text" id="discountcouponcode" name="discountcouponcode" autocomplete="off" />
+        <button type="button" data-opc-apply-discount>@T("ShoppingCart.DiscountCouponCode.Button")</button>
+    </div>
+
+    <div class="opc-coupon-message" data-opc-discount-message>
+        @foreach (var message in Model.DiscountBox.Messages)
+        {
+            <div class="@(Model.DiscountBox.IsApplied ? "opc-message-success" : "opc-message-error")">@message</div>
+        }
+    </div>
+
+    @if (Model.DiscountBox.AppliedDiscountsWithCodes.Any())
+    {
+        <ul class="opc-applied-coupons">
+            @foreach (var discount in Model.DiscountBox.AppliedDiscountsWithCodes)
+            {
+                <li>
+                    <span>@string.Format(T("ShoppingCart.DiscountCouponCode.CurrentCode").Text, discount.CouponCode)</span>
+                    <button type="button" data-opc-remove-discount="@discount.Id" aria-label="@T("Common.Remove")">&times;</button>
+                </li>
+            }
+        </ul>
+    }
+</div>

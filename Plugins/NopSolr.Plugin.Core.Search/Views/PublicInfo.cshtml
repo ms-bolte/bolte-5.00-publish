@@ -1,0 +1,65 @@
+﻿@model NopSolr.Plugin.Core.Model.NopSolrCataLogFilter
+@using Microsoft.Extensions.Primitives
+@{
+    Layout = "";
+    NopHtml.AppendScriptParts(ResourceLocation.Footer, "~/Plugins/NopSolr.Plugin.Core.Search/Content/js/public.catalogproducts.js");
+    NopHtml.AppendScriptParts(ResourceLocation.Footer, "~/Plugins/NopSolr.Plugin.Core.Search/Content/js/script.js");
+
+    string QueryString = string.Empty;
+    StringValues queryValue;
+    if (Context.Request.Query.TryGetValue("q", out queryValue) && !StringValues.IsNullOrEmpty(queryValue))
+    {
+        QueryString = "?q=" + queryValue.ToString();
+    }
+    string CategoryIdParam = $"?categoryId={Model.CategoryId}";
+    if (!string.IsNullOrEmpty(QueryString))
+    {
+        CategoryIdParam = QueryString;
+    }
+}
+<link rel="stylesheet" href="~/Plugins/NopSolr.Plugin.Core.Search/Content/Css/filter.css" />
+<script asp-location="Footer">
+    $(document).ready(function () {
+         $(".catalog-filter-selector").remove(); // hide original filter
+        $(".price-range-filter").remove(); // hide original price filter
+
+        SolrCatalogProducts.init({
+            ajax: true,
+            browserPath: '@Context.Request.Path' + '@QueryString',
+            fetchUrl: '/nopsolrcategoryproducts' + '@CategoryIdParam'
+        });
+
+        // Defer to next tick so we run AFTER the standard NopCommerce
+        // _CatalogProducts.cshtml ready callback attaches its [data-page] click handler;
+        // solrAddPagerHandlers() then strips it via .off('click') before binding the Solr handler.
+        // Note: must use a unique name — both scripts otherwise declare a global `addPagerHandlers`,
+        // and the later (standard) declaration overwrites this one.
+        setTimeout(solrAddPagerHandlers, 0);
+        $(SolrCatalogProducts).on('loaded', function () {
+            solrAddPagerHandlers();
+        });
+    });
+
+    function solrAddPagerHandlers() {
+        $('[data-page]').off('click').on('click', function (e) {
+            e.preventDefault();
+            SolrCatalogProducts.getProducts($(this).data('page'));
+            return false;
+        });
+    }
+</script>
+@if (Model != null)
+{
+
+    <script asp-exclude-from-bundle="true" src="~/lib_npm/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js" asp-location="Footer"></script>
+    <div id="solrSidebarFilter">
+        <div class="block product-filters">
+            @await Html.PartialAsync("~/Plugins/NopSolr.Plugin.Core.Search/Views/Shared/_PriceFilter.cshtml", Model)
+            @await Html.PartialAsync("~/Plugins/NopSolr.Plugin.Core.Search/Views/Shared/_SpecFilter.cshtml", Model)
+        </div>
+
+    </div>
+
+
+}
+

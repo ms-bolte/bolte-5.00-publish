@@ -1,0 +1,784 @@
+/* Custom filtering function which will search data in column four between two values */
+(function () {
+    var box = document.querySelector(".bolt-price-box");
+    if (!box) return;
+
+    var rawPer100 = box.getAttribute("data-price-per-100");
+    if (!rawPer100) return;
+
+    function parseDaNumber(value) {
+        if (!value) return 0;
+
+        var cleaned = String(value)
+            .replace(/\s/g, "")
+            .replace(/kr\./gi, "")
+            .replace(/kr/gi, "")
+            .replace(/dkk/gi, "")
+            .replace(/\./g, "")
+            .replace(",", ".")
+            .replace(/[^\d.-]/g, "");
+
+        return parseFloat(cleaned) || 0;
+    }
+
+    function formatDaCurrency(value) {
+        return value.toLocaleString("da-DK", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }) + " kr.";
+    }
+
+    function formatDaInteger(value) {
+        return value.toLocaleString("da-DK");
+    }
+
+    var rawBoxQty = box.getAttribute("data-box-qty");
+    var pricePer100 = parseDaNumber(rawPer100);
+    var boxQty = parseInt(rawBoxQty, 10) || 1;
+
+    var pricePerPiece = pricePer100 / 100;
+    var pricePerBox = pricePerPiece * boxQty;
+
+    var pieceEl = box.querySelector(".js-piece-price");
+    var hundredEl = box.querySelector(".js-hundred-price");
+    var boxEl = box.querySelector(".js-box-price");
+    var qtyEl = box.querySelector(".js-box-qty-text");
+
+    if (pieceEl) pieceEl.textContent = formatDaCurrency(pricePerPiece);
+    if (hundredEl) hundredEl.textContent = formatDaCurrency(pricePer100);
+    if (boxEl) boxEl.textContent = formatDaCurrency(pricePerBox);
+    if (qtyEl) qtyEl.textContent = formatDaInteger(boxQty) + " stk. i kassen";
+})();
+
+    // highlight current day on opeining hours
+    $(document).ready(function() {
+    var day = new Date().getDay() - 1;
+        $('.opening-hours tr').eq(day < 0 ? 6 : day).addClass('today');
+
+
+
+    });
+
+$.fn.dataTable.ext.search.push(
+    function (settings, data, dataIndex) { //This is working
+        console.log(settings.nTable.id);
+        if (settings.nTable.id !== 'example') {
+            return true;
+        }
+       var min = parseFloat($('#d1min').val().replace(',', '.'));
+        var max = parseFloat($('#d1max').val().replace(',', '.'));
+        var age = parseFloat(data[3].replace(',', '.')) || 0; // use data for the age column
+
+        if ((isNaN(min) && isNaN(max)) ||
+            (isNaN(min) && age <= max) ||
+            (min <= age && isNaN(max)) ||
+            (min <= age && age <= max)) {
+            return true;
+        }
+        return false;
+    }
+);
+
+
+$.fn.dataTable.ext.search.push(
+    function (settings, data, dataIndex) { //This is working
+        if (settings.nTable.id !== 'example') {
+            return true;
+        }
+        var min = parseFloat($('#d2min').val().replace(',', '.'));
+        var max = parseFloat($('#d2max').val().replace(',', '.'));
+        var age = parseFloat(data[4].replace(',', '.')) || 0; // us
+
+        if ((isNaN(min) && isNaN(max)) ||
+            (isNaN(min) && age <= max) ||
+            (min <= age && isNaN(max)) ||
+            (min <= age && age <= max)) {
+            return true;
+        }
+        return false;
+    }
+);
+
+
+$.fn.dataTable.ext.search.push(
+    function (settings, data, dataIndex) { //This is working
+        if(settings.nTable.id !== 'example') {
+            return true;
+        }
+        var min = parseFloat($('#hmin').val().replace(',', '.'));
+        var max = parseFloat($('#hmax').val().replace(',', '.'));
+        var age = parseFloat(data[5].replace(',', '.')) || 0; // us
+
+        if ((isNaN(min) && isNaN(max)) ||
+            (isNaN(min) && age <= max) ||
+            (min <= age && isNaN(max)) ||
+            (min <= age && age <= max)) {
+            return true;
+        }
+        return false;
+    }
+);
+
+
+
+$(document).ready(function () {
+    var table1 = $('#example').DataTable({
+        "responsive": true,
+        "language": {
+            "sProcessing": "Henter...",
+            "sLengthMenu": "Vis _MENU_ linjer",
+            "sZeroRecords": "Ingen linjer matcher s&oslash;gningen",
+            "sInfo": "Viser _START_ til _END_ af _TOTAL_ linjer",
+            "sInfoEmpty": "Viser 0 til 0 af 0 linjer",
+            "sInfoFiltered": "(filtreret fra _MAX_ linjer)",
+            "sInfoPostFix": "",
+            "sSearch": "S&oslash;g norm:",
+            "sUrl": "",
+            "oPaginate": {
+                "sFirst": "F&oslash;rste",
+                "sPrevious": "Forrige",
+                "sNext": "N&aelig;ste",
+                "sLast": "Sidste"
+            }
+        },
+        "ajax": "/themes/Bolte/content/data/data.txt"
+
+    });
+
+
+
+
+
+    // Event listener to the two range filtering inputs to redraw on input
+    $('#d1min, #d1max, #d2min, #d2max, #hmin, #hmax').keyup(function () {
+        table1.draw();
+    });
+});
+
+
+$(document).ready(function () {
+    var table1 = $('#moetrik-haardheder').DataTable({
+        "responsive": true,
+        "language": {
+            "sProcessing": "Henter...",
+            "sLengthMenu": "Vis _MENU_ linjer",
+            "sZeroRecords": "Ingen linjer matcher s&oslash;gningen",
+            "sInfo": "Viser _START_ til _END_ af _TOTAL_ linjer",
+            "sInfoEmpty": "Viser 0 til 0 af 0 linjer",
+            "sInfoFiltered": "(filtreret fra _MAX_ linjer)",
+            "sInfoPostFix": "",
+            "sSearch": "S&oslash;g norm:",
+            "sUrl": "",
+            "oPaginate": {
+                "sFirst": "F&oslash;rste",
+                "sPrevious": "Forrige",
+                "sNext": "N&aelig;ste",
+                "sLast": "Sidste"
+            }
+        },
+        "ajax": "/themes/Bolte/content/data/moetrik-hardness.txt"
+
+    });
+
+
+
+
+
+    // Event listener to the two range filtering inputs to redraw on input
+    $('#d1min, #d1max, #d2min, #d2max, #hmin, #hmax').keyup(function () {
+        table1.draw();
+    });
+});
+
+$(document).ready(function () {
+    var table1 = $('#unc-unf').DataTable({
+        "responsive": true,
+        "language": {
+            "sProcessing": "Henter...",
+            "sLengthMenu": "Vis _MENU_ linjer",
+            "sZeroRecords": "Ingen linjer matcher s&oslash;gningen",
+            "sInfo": "Viser _START_ til _END_ af _TOTAL_ linjer",
+            "sInfoEmpty": "Viser 0 til 0 af 0 linjer",
+            "sInfoFiltered": "(filtreret fra _MAX_ linjer)",
+            "sInfoPostFix": "",
+            "sSearch": "S&oslash;g norm:",
+            "sUrl": "",
+            "oPaginate": {
+                "sFirst": "F&oslash;rste",
+                "sPrevious": "Forrige",
+                "sNext": "N&aelig;ste",
+                "sLast": "Sidste"
+            }
+        },
+        "ajax": "/themes/Bolte/content/data/unc-unf.txt"
+
+    });
+
+
+
+
+
+    // Event listener to the two range filtering inputs to redraw on input
+    $('#d1min, #d1max, #d2min, #d2max, #hmin, #hmax').keyup(function () {
+        table1.draw();
+    });
+});
+
+
+$(document).ready(function () {
+    var table = $('#hardness').DataTable({
+        "responsive": true,
+        "order": [],
+
+        "language": {
+            "sProcessing": "Henter...",
+            "sLengthMenu": "Vis _MENU_ linjer",
+            "sZeroRecords": "Ingen linjer matcher s&oslash;gningen",
+            "sInfo": "Viser _START_ til _END_ af _TOTAL_ linjer",
+            "sInfoEmpty": "Viser 0 til 0 af 0 linjer",
+            "sInfoFiltered": "(filtreret fra _MAX_ linjer)",
+            "sInfoPostFix": "",
+            "sSearch": "S&oslash;g i tabellen:",
+            "sUrl": "",
+            "oPaginate": {
+                "sFirst": "F&oslash;rste",
+                "sPrevious": "Forrige",
+                "sNext": "N&aelig;ste",
+                "sLast": "Sidste"
+            }
+        },
+        "ajax": "/themes/Bolte/content/data/hardness.txt"
+
+    });
+
+
+
+
+
+    // Event listener to the two range filtering inputs to redraw on input
+    $('#hrc, #rockwell, #hrb, #hrf, #hv, #hmax').keyup(function () {
+        table.draw();
+    });
+});
+
+
+$(document).ready(function () {
+    var table = $('#mekaniske-egenskaber').DataTable({
+        "responsive": true,
+        "order": [],
+        "aoColumns": [
+            {"sWidth": "45%"},
+            { "sWidth": "5%"},
+             { "sWidth": "5%" },
+            { "sWidth": "5%" },
+            { "sWidth": "5%" },
+            { "sWidth": "5%" },
+            { "sWidth": "5%" },
+            { "sWidth": "5%" },
+            { "sWidth": "5%" },
+            { "sWidth": "5%" },
+            { "sWidth": "5%" },
+            { "sWidth": "5%" }
+
+        ],
+        'rowsGroup': [2],
+            "language": {
+            "sProcessing": "Henter...",
+            "sLengthMenu": "Vis _MENU_ linjer",
+            "sZeroRecords": "Ingen linjer matcher s&oslash;gningen",
+            "sInfo": "Viser _START_ til _END_ af _TOTAL_ linjer",
+            "sInfoEmpty": "Viser 0 til 0 af 0 linjer",
+            "sInfoFiltered": "(filtreret fra _MAX_ linjer)",
+            "sInfoPostFix": "",
+            "sSearch": "S&oslash;g i tabellen",
+            "sUrl": "",
+            "oPaginate": {
+                "sFirst": "F&oslash;rste",
+                "sPrevious": "Forrige",
+                "sNext": "N&aelig;ste",
+                "sLast": "Sidste"
+            }
+        },
+        "ajax": "/themes/Bolte/content/data/mekaniske-egenskaber.txt"
+
+    });
+
+
+
+
+
+    // Event listener to the two range filtering inputs to redraw on input
+    $('#hrc, #rockwell, #hrb, #hrf, #hv, #hmax').keyup(function () {
+        table.draw();
+    });
+});
+
+$(document).ready(function () {
+    var table = $('#hardness-bumax').DataTable({
+        "responsive": true,
+        "order": [],
+
+        "language": {
+            "sProcessing": "Henter...",
+            "sLengthMenu": "Vis _MENU_ linjer",
+            "sZeroRecords": "Ingen linjer matcher s&oslash;gningen",
+            "sInfo": "Viser _START_ til _END_ af _TOTAL_ linjer",
+            "sInfoEmpty": "Viser 0 til 0 af 0 linjer",
+            "sInfoFiltered": "(filtreret fra _MAX_ linjer)",
+            "sInfoPostFix": "",
+            "sSearch": "S&oslash;g i tabellen:",
+            "sUrl": "",
+            "oPaginate": {
+                "sFirst": "F&oslash;rste",
+                "sPrevious": "Forrige",
+                "sNext": "N&aelig;ste",
+                "sLast": "Sidste"
+            }
+        },
+        "ajax": "/themes/Bolte/content/data/hardness-bumax.txt"
+
+    });
+
+
+
+
+
+    // Event listener to the two range filtering inputs to redraw on input
+    $('#hrc, #rockwell, #hrb, #hrf, #hv, #hmax').keyup(function () {
+        table.draw();
+    });
+});
+
+$(document).ready(function () {
+    var table = $('#moment').DataTable({
+        "responsive": true,
+        "order": [],
+
+        "language": {
+            "sProcessing": "Henter...",
+            "sLengthMenu": "Vis _MENU_ linjer",
+            "sZeroRecords": "Ingen linjer matcher s&oslash;gningen",
+            "sInfo": "Viser _START_ til _END_ af _TOTAL_ linjer",
+            "sInfoEmpty": "Viser 0 til 0 af 0 linjer",
+            "sInfoFiltered": "(filtreret fra _MAX_ linjer)",
+            "sInfoPostFix": "",
+            "sSearch": "S&oslash;g i tabellen:",
+            "sUrl": "",
+            "oPaginate": {
+                "sFirst": "F&oslash;rste",
+                "sPrevious": "Forrige",
+                "sNext": "N&aelig;ste",
+                "sLast": "Sidste"
+            }
+        },
+        "ajax": "/themes/Bolte/content/data/moment.txt"
+
+    });
+
+
+
+
+
+    // Event listener to the two range filtering inputs to redraw on input
+    $('#hrc, #rockwell, #hrb, #hrf, #hv, #hmax').keyup(function () {
+        table.draw();
+    });
+});
+
+$(document).ready(function () {
+    var table = $('#moment-unc-unf').DataTable({
+        "responsive": true,
+        "order": [],
+
+        "language": {
+            "sProcessing": "Henter...",
+            "sLengthMenu": "Vis _MENU_ linjer",
+            "sZeroRecords": "Ingen linjer matcher s&oslash;gningen",
+            "sInfo": "Viser _START_ til _END_ af _TOTAL_ linjer",
+            "sInfoEmpty": "Viser 0 til 0 af 0 linjer",
+            "sInfoFiltered": "(filtreret fra _MAX_ linjer)",
+            "sInfoPostFix": "",
+            "sSearch": "S&oslash;g i tabellen:",
+            "sUrl": "",
+            "oPaginate": {
+                "sFirst": "F&oslash;rste",
+                "sPrevious": "Forrige",
+                "sNext": "N&aelig;ste",
+                "sLast": "Sidste"
+            }
+        },
+        "ajax": "/themes/Bolte/content/data/moment-unc.txt"
+
+    });
+
+
+
+
+
+    // Event listener to the two range filtering inputs to redraw on input
+    $('#hrc, #rockwell, #hrb, #hrf, #hv, #hmax').keyup(function () {
+        table.draw();
+    });
+});
+
+$(document).ready(function () {
+    var table = $('#moment-din-2510').DataTable({
+        "responsive": true,
+        "order": [],
+
+        "language": {
+            "sProcessing": "Henter...",
+            "sLengthMenu": "Vis _MENU_ linjer",
+            "sZeroRecords": "Ingen linjer matcher s&oslash;gningen",
+            "sInfo": "Viser _START_ til _END_ af _TOTAL_ linjer",
+            "sInfoEmpty": "Viser 0 til 0 af 0 linjer",
+            "sInfoFiltered": "(filtreret fra _MAX_ linjer)",
+            "sInfoPostFix": "",
+            "sSearch": "S&oslash;g i tabellen:",
+            "sUrl": "",
+            "oPaginate": {
+                "sFirst": "F&oslash;rste",
+                "sPrevious": "Forrige",
+                "sNext": "N&aelig;ste",
+                "sLast": "Sidste"
+            }
+        },
+        "ajax": "/themes/Bolte/content/data/moment-din-2510.txt"
+
+    });
+
+
+
+
+
+    // Event listener to the two range filtering inputs to redraw on input
+    $('#hrc, #rockwell, #hrb, #hrf, #hv, #hmax').keyup(function () {
+        table.draw();
+    });
+});
+
+$(document).ready(function () {
+    var table = $('#moment-25CrMo4').DataTable({
+        "responsive": true,
+        "order": [],
+
+        "language": {
+            "sProcessing": "Henter...",
+            "sLengthMenu": "Vis _MENU_ linjer",
+            "sZeroRecords": "Ingen linjer matcher s&oslash;gningen",
+            "sInfo": "Viser _START_ til _END_ af _TOTAL_ linjer",
+            "sInfoEmpty": "Viser 0 til 0 af 0 linjer",
+            "sInfoFiltered": "(filtreret fra _MAX_ linjer)",
+            "sInfoPostFix": "",
+            "sSearch": "S&oslash;g i tabellen:",
+            "sUrl": "",
+            "oPaginate": {
+                "sFirst": "F&oslash;rste",
+                "sPrevious": "Forrige",
+                "sNext": "N&aelig;ste",
+                "sLast": "Sidste"
+            }
+        },
+        "ajax": "/themes/Bolte/content/data/moment-25CrMo4.txt"
+
+    });
+
+
+
+
+
+    // Event listener to the two range filtering inputs to redraw on input
+    $('#hrc, #rockwell, #hrb, #hrf, #hv, #hmax').keyup(function () {
+        table.draw();
+    });
+});
+
+$(document).ready(function () {
+    var table = $('#moment-din-912').DataTable({
+        "responsive": true,
+        "order": [],
+
+        "language": {
+            "sProcessing": "Henter...",
+            "sLengthMenu": "Vis _MENU_ linjer",
+            "sZeroRecords": "Ingen linjer matcher s&oslash;gningen",
+            "sInfo": "Viser _START_ til _END_ af _TOTAL_ linjer",
+            "sInfoEmpty": "Viser 0 til 0 af 0 linjer",
+            "sInfoFiltered": "(filtreret fra _MAX_ linjer)",
+            "sInfoPostFix": "",
+            "sSearch": "S&oslash;g i tabellen:",
+            "sUrl": "",
+            "oPaginate": {
+                "sFirst": "F&oslash;rste",
+                "sPrevious": "Forrige",
+                "sNext": "N&aelig;ste",
+                "sLast": "Sidste"
+            }
+        },
+        "ajax": "/themes/Bolte/content/data/moment-din-912.txt"
+
+    });
+
+
+
+
+
+    // Event listener to the two range filtering inputs to redraw on input
+    $('#hrc, #rockwell, #hrb, #hrf, #hv, #hmax').keyup(function () {
+        table.draw();
+    });
+});
+
+$(document).ready(function () {
+    var table = $('#moment-nordlock').DataTable({
+        "responsive": true,
+        "order": [],
+
+        "language": {
+            "sProcessing": "Henter...",
+            "sLengthMenu": "Vis _MENU_ linjer",
+            "sZeroRecords": "Ingen linjer matcher s&oslash;gningen",
+            "sInfo": "Viser _START_ til _END_ af _TOTAL_ linjer",
+            "sInfoEmpty": "Viser 0 til 0 af 0 linjer",
+            "sInfoFiltered": "(filtreret fra _MAX_ linjer)",
+            "sInfoPostFix": "",
+            "sSearch": "S&oslash;g i tabellen:",
+            "sUrl": "",
+            "oPaginate": {
+                "sFirst": "F&oslash;rste",
+                "sPrevious": "Forrige",
+                "sNext": "N&aelig;ste",
+                "sLast": "Sidste"
+            }
+        },
+        "ajax": "/themes/Bolte/content/data/moment-nordlock.txt"
+
+    });
+
+
+
+
+
+    // Event listener to the two range filtering inputs to redraw on input
+    $('#hrc, #rockwell, #hrb, #hrf, #hv, #hmax').keyup(function () {
+        table.draw();
+    });
+});
+
+$(document).ready(function () {
+    var table = $('#moment-en-14399').DataTable({
+        "responsive": true,
+        "order": [],
+
+        "language": {
+            "sProcessing": "Henter...",
+            "sLengthMenu": "Vis _MENU_ linjer",
+            "sZeroRecords": "Ingen linjer matcher s&oslash;gningen",
+            "sInfo": "Viser _START_ til _END_ af _TOTAL_ linjer",
+            "sInfoEmpty": "Viser 0 til 0 af 0 linjer",
+            "sInfoFiltered": "(filtreret fra _MAX_ linjer)",
+            "sInfoPostFix": "",
+            "sSearch": "S&oslash;g i tabellen:",
+            "sUrl": "",
+            "oPaginate": {
+                "sFirst": "F&oslash;rste",
+                "sPrevious": "Forrige",
+                "sNext": "N&aelig;ste",
+                "sLast": "Sidste"
+            }
+        },
+        "ajax": "/themes/Bolte/content/data/moment-en-14399.txt"
+
+    });
+
+
+
+
+
+    // Event listener to the two range filtering inputs to redraw on input
+    $('#hrc, #rockwell, #hrb, #hrf, #hv, #hmax').keyup(function () {
+        table.draw();
+    });
+});
+
+$(document).ready(function () {
+    var table = $('#moment-rustfri').DataTable({
+        "responsive": true,
+        "order": [],
+
+        "language": {
+            "sProcessing": "Henter...",
+            "sLengthMenu": "Vis _MENU_ linjer",
+            "sZeroRecords": "Ingen linjer matcher s&oslash;gningen",
+            "sInfo": "Viser _START_ til _END_ af _TOTAL_ linjer",
+            "sInfoEmpty": "Viser 0 til 0 af 0 linjer",
+            "sInfoFiltered": "(filtreret fra _MAX_ linjer)",
+            "sInfoPostFix": "",
+            "sSearch": "S&oslash;g i tabellen:",
+            "sUrl": "",
+            "oPaginate": {
+                "sFirst": "F&oslash;rste",
+                "sPrevious": "Forrige",
+                "sNext": "N&aelig;ste",
+                "sLast": "Sidste"
+            }
+        },
+        "ajax": "/themes/Bolte/content/data/moment-rustfri.txt"
+
+    });
+
+
+
+
+
+    // Event listener to the two range filtering inputs to redraw on input
+    $('#hrc, #rockwell, #hrb, #hrf, #hv, #hmax').keyup(function () {
+        table.draw();
+    });
+});
+
+$(document).ready(function () {
+    var table = $('#moment-bumax').DataTable({
+        "responsive": true,
+        "order": [],
+
+        "language": {
+            "sProcessing": "Henter...",
+            "sLengthMenu": "Vis _MENU_ linjer",
+            "sZeroRecords": "Ingen linjer matcher s&oslash;gningen",
+            "sInfo": "Viser _START_ til _END_ af _TOTAL_ linjer",
+            "sInfoEmpty": "Viser 0 til 0 af 0 linjer",
+            "sInfoFiltered": "(filtreret fra _MAX_ linjer)",
+            "sInfoPostFix": "",
+            "sSearch": "S&oslash;g i tabellen:",
+            "sUrl": "",
+            "oPaginate": {
+                "sFirst": "F&oslash;rste",
+                "sPrevious": "Forrige",
+                "sNext": "N&aelig;ste",
+                "sLast": "Sidste"
+            }
+        },
+        "ajax": "/themes/Bolte/content/data/moment-bumax.txt"
+
+    });
+
+
+
+
+
+    // Event listener to the two range filtering inputs to redraw on input
+    $('#hrc, #rockwell, #hrb, #hrf, #hv, #hmax').keyup(function () {
+        table.draw();
+    });
+});
+
+$(document).ready(function () {
+    var table = $('#moment-messing').DataTable({
+        "responsive": true,
+        "order": [],
+
+        "language": {
+            "sProcessing": "Henter...",
+            "sLengthMenu": "Vis _MENU_ linjer",
+            "sZeroRecords": "Ingen linjer matcher s&oslash;gningen",
+            "sInfo": "Viser _START_ til _END_ af _TOTAL_ linjer",
+            "sInfoEmpty": "Viser 0 til 0 af 0 linjer",
+            "sInfoFiltered": "(filtreret fra _MAX_ linjer)",
+            "sInfoPostFix": "",
+            "sSearch": "S&oslash;g i tabellen:",
+            "sUrl": "",
+            "oPaginate": {
+                "sFirst": "F&oslash;rste",
+                "sPrevious": "Forrige",
+                "sNext": "N&aelig;ste",
+                "sLast": "Sidste"
+            }
+        },
+        "ajax": "/themes/Bolte/content/data/moment-messing.txt"
+
+    });
+
+
+
+
+
+    // Event listener to the two range filtering inputs to redraw on input
+    $('#hrc, #rockwell, #hrb, #hrf, #hv, #hmax').keyup(function () {
+        table.draw();
+    });
+});
+
+$(document).ready(function () {
+    var table = $('#moment-polyamid').DataTable({
+        "responsive": true,
+        "order": [],
+
+
+        "language": {
+            "sProcessing": "Henter...",
+            "sLengthMenu": "Vis _MENU_ linjer",
+            "sZeroRecords": "Ingen linjer matcher s&oslash;gningen",
+            "sInfo": "Viser _START_ til _END_ af _TOTAL_ linjer",
+            "sInfoEmpty": "Viser 0 til 0 af 0 linjer",
+            "sInfoFiltered": "(filtreret fra _MAX_ linjer)",
+            "sInfoPostFix": "",
+            "sSearch": "S&oslash;g i tabellen:",
+            "sUrl": "",
+            "oPaginate": {
+                "sFirst": "F&oslash;rste",
+                "sPrevious": "Forrige",
+                "sNext": "N&aelig;ste",
+                "sLast": "Sidste"
+            }
+        },
+        "ajax": "/themes/Bolte/content/data/moment-polyamid.txt"
+
+    });
+
+
+
+
+
+    // Event listener to the two range filtering inputs to redraw on input
+    $('#hrc, #rockwell, #hrb, #hrf, #hv, #hmax').keyup(function () {
+        table.draw();
+    });
+});
+
+$(document).ready(function () {
+    var table = $('#rustfri-komposition').DataTable({
+        "responsive": true,
+        "order": [],
+
+
+        "language": {
+            "sProcessing": "Henter...",
+            "sLengthMenu": "Vis _MENU_ linjer",
+            "sZeroRecords": "Ingen linjer matcher s&oslash;gningen",
+            "sInfo": "Viser _START_ til _END_ af _TOTAL_ linjer",
+            "sInfoEmpty": "Viser 0 til 0 af 0 linjer",
+            "sInfoFiltered": "(filtreret fra _MAX_ linjer)",
+            "sInfoPostFix": "",
+            "sSearch": "S&oslash;g",
+            "sUrl": "",
+            "oPaginate": {
+                "sFirst": "F&oslash;rste",
+                "sPrevious": "Forrige",
+                "sNext": "N&aelig;ste",
+                "sLast": "Sidste"
+            }
+        },
+        "ajax": "/themes/Bolte/content/data/rustfri-komposition.txt"
+
+    });
+
+
+
+
+
+    // Event listener to the two range filtering inputs to redraw on input
+    $('#hrc, #rockwell, #hrb, #hrf, #hv, #hmax').keyup(function () {
+        table.draw();
+    });
+});

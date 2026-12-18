@@ -1,0 +1,208 @@
+@model OnePageCheckoutPageModel
+@using Nop.Web.Framework.Infrastructure
+@inject Nop.Services.Themes.IThemeContext themeContext
+@inject OnePageCheckoutSettings onePageCheckoutSettings
+@*
+    Bolte skin: a copy of the 4.90 SevenSpikes RealOnePageCheckout Bolte page
+    (RealOnePageCheckout.cshtml). It reproduces that page's markup - .page.checkout-page, .ropc,
+    the .panel-group-* columns, .section / .section-title.title / .section-body - so the Bolte site
+    theme's existing checkout CSS (custom.css, pl.css, theme.custom-1.css) applies unchanged, and the
+    old SevenSpikes plugin sheets are ported into Themes/Bolte/Content/checkout.css.
+
+    The plugin's base stylesheet is deliberately NOT loaded here: it would restyle the old markup.
+    The UseStandaloneLayout setting is ignored: like the old page, it always uses _ColumnsOne.
+    Everything the client depends on is kept exactly as in the base Index.cshtml (docs/THEMING.md):
+    every data-checkout-section element, the widget zones, #opc, #opc-form, #opc-config,
+    #opc-confirm-dialog and the module script. The data-checkout-section elements double as the old
+    .section boxes, because swap.js only replaces their innerHTML, so classes set here survive a swap.
+*@
+
+@{
+    //as the old SevenSpikes Bolte checkout: always the normal site layout (Bolte header, menu, footer),
+    //whatever the plugin's "Use standalone layout" setting says
+    Layout = "~/Views/Shared/_ColumnsOne.cshtml";
+
+    NopHtml.AddTitleParts(T("Plugins.Nop2doit.OnePageCheckout.Public.CheckoutTitle").Text);
+    NopHtml.AppendPageCssClassParts("html-real-opc-page");
+    NopHtml.AppendPageCssClassParts("html-opc-bolte");
+
+    var themeName = await themeContext.GetWorkingThemeNameAsync();
+    NopHtml.AddCssFileParts(string.Format(Nop2doitOnePageCheckoutDefaults.Assets.ThemeCssFormat, themeName), excludeFromBundle: true);
+
+    var skinPath = Nop2doitOnePageCheckoutDefaults.PluginPath + "/Themes/Bolte/Content";
+}
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpcContentBefore })
+
+<div class="page checkout-page">
+    <div class="page-title">
+        <h1>@T("Plugins.Nop2doit.OnePageCheckout.Public.CheckoutTitle")</h1>
+    </div>
+    <div class="page-body">
+        <div class="ropc" id="opc">
+            @if (!Model.CartHasItems)
+            {
+                <span>@T("Plugins.Nop2doit.OnePageCheckout.Public.EmptyShoppingCart")</span>
+            }
+            else
+            {
+                @if (Model.CartWarnings.Any())
+                {
+                    <div class="message-error cart-warnings" role="alert">
+                        <ul>
+                            @foreach (var warning in Model.CartWarnings)
+                            {
+                                <li>@warning</li>
+                            }
+                        </ul>
+                    </div>
+                }
+
+                <form id="opc-form" name="checkoutForm" method="post" novalidate>
+                    @Html.AntiForgeryToken()
+
+                    <div class="panel-group panel-group-left">
+                        <div class="panel billing-address-panel">
+                            <div class="section billing-address" data-checkout-section="billing">
+                                @await Html.PartialAsync("_Billing", Model.BillingAddress)
+                            </div>
+                        </div>
+
+                        @if (Model.ShippingRequired)
+                        {
+                            <div class="panel shipping-address-panel">
+                                <div class="section shipping-address" data-checkout-section="shipping" hidden="@Model.BillingAddress.ShipToSameAddress">
+                                    @await Html.PartialAsync("_Shipping", Model.ShippingAddress)
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    @* hidden by the site theme (custom.css: .checkout-page .shipping-method-panel /
+                       .payment-method-panel), exactly as in the old quote flow *@
+                    <div class="panel-group panel-group-right-top">
+                        <div class="panel shipping-method-panel">
+                            <div class="section shipping-method" data-checkout-section="shipping-method">
+                                @await Html.PartialAsync("_ShippingMethod", Model.ShippingMethod)
+                            </div>
+                        </div>
+                        <div class="panel payment-method-panel">
+                            <div class="section payment-method" data-checkout-section="payment-method">
+                                @await Html.PartialAsync("_PaymentMethod", Model.PaymentMethod)
+                            </div>
+                            <div class="section payment-info" data-checkout-section="payment-info">
+                                @await Html.PartialAsync("_PaymentInfo", Model.PaymentInfo)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-group panel-group-right-middle">
+                        <div class="panel order-summary-panel">
+                            @* The old OrderSummary.cshtml rendered the cart and the totals inside one
+                               .section-body. Here they are two independently refreshed sections, so the
+                               static title and body wrapper live on the page instead. *@
+                            <div class="section order-summary-content">
+                                <div class="section-title title">
+                                    <strong>@T("Checkout.OrderSummary")</strong>
+                                </div>
+                                <div class="section-body">
+                                    <div data-checkout-section="order-summary">
+                                        @await Html.PartialAsync("_OrderSummary", Model)
+                                    </div>
+                                    <div class="total-info checkout-summary-wrapper" data-checkout-section="order-totals">
+                                        @await Html.PartialAsync("_OrderTotals", Model)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-group panel-group-right-bottom">
+                        <div class="panels-left">
+                            @if (Model.CheckoutAttributes.Count > 0)
+                            {
+                                <div class="panel attributes-panel">
+                                    <div class="section checkout-attributes" data-checkout-section="checkout-attributes">
+                                        @await Html.PartialAsync("_CheckoutAttributes", Model)
+                                    </div>
+                                </div>
+                            }
+
+                            @if (onePageCheckoutSettings.ShowDiscountBox)
+                            {
+                                <div class="panel coupon-box-panel">
+                                    <div class="section coupon-box" data-checkout-section="discount-box">
+                                        @await Html.PartialAsync("_DiscountBox", Model)
+                                    </div>
+                                </div>
+                            }
+
+                            @if (onePageCheckoutSettings.ShowGiftCardBox)
+                            {
+                                <div class="panel giftcard-box-panel">
+                                    <div class="section giftcard-box" data-checkout-section="gift-card-box">
+                                        @await Html.PartialAsync("_GiftCardBox", Model)
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        <div class="panels-right">
+                            <div class="panel complete-order-panel" data-checkout-section="confirm-order">
+                                @await Html.PartialAsync("_ConfirmOrder", Model.ConfirmOrder)
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                @* outside #opc-form and outside the swapped sections, as in the base view (dialog.js) *@
+                <dialog class="opc-confirm-dialog" id="opc-confirm-dialog" aria-describedby="opc-confirm-dialog-message">
+                    <form method="dialog" class="opc-confirm-dialog-body">
+                        <p class="opc-confirm-dialog-message" id="opc-confirm-dialog-message" data-opc-confirm-dialog-message></p>
+                        <div class="opc-confirm-dialog-actions">
+                            <button type="submit" value="cancel" class="opc-confirm-dialog-cancel">@T("Common.Cancel")</button>
+                            <button type="submit" value="confirm" class="opc-confirm-dialog-confirm" autofocus>@T("Common.Delete")</button>
+                        </div>
+                    </form>
+                </dialog>
+
+                <div id="opc-config"
+                     hidden
+                     data-url-save-billing="@Url.Action("SaveBilling", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                     data-url-save-ship-to-same-address="@Url.Action("SaveShipToSameAddress", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                     data-url-save-shipping="@Url.Action("SaveShipping", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                     data-url-get-address="@Url.Action("GetAddressForEdit", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                     data-url-save-edit-billing="@Url.Action("SaveEditBillingAddress", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                     data-url-save-edit-shipping="@Url.Action("SaveEditShippingAddress", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                     data-url-delete-billing="@Url.Action("DeleteBillingAddress", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                     data-url-delete-shipping="@Url.Action("DeleteShippingAddress", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                     data-url-save-shipping-method="@Url.Action("SaveShippingMethod", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                     data-url-save-payment-method="@Url.Action("SavePaymentMethod", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                     data-url-save-payment-info="@Url.Action("SavePaymentInfo", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                     data-url-apply-discount="@Url.Action("ApplyDiscountCoupon", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                     data-url-remove-discount="@Url.Action("RemoveDiscountCoupon", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                     data-url-apply-gift-card="@Url.Action("ApplyGiftCard", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                     data-url-remove-gift-card="@Url.Action("RemoveGiftCard", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                     data-url-save-attributes="@Url.Action("SaveCheckoutAttributes", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                     data-url-remove-cart-item="@Url.Action("RemoveCartItem", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                     data-url-update-cart-item-quantity="@Url.Action("UpdateCartItemQuantity", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                     data-url-confirm="@Url.Action("ConfirmOrder", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+                     data-url-save-line-flag="@Url.Content("~/BolteTheme/SaveLineFlag")"
+                     data-header-cart-selector="@onePageCheckoutSettings.HeaderCartQuantitySelector"
+                     data-mini-cart-selector="@onePageCheckoutSettings.MiniCartSelector"
+                     data-msg-invalid-form="@T("Plugins.Nop2doit.OnePageCheckout.Public.InvalidForm")"
+                     data-msg-terms-not-checked="@T("Plugins.Nop2doit.OnePageCheckout.Public.TermsOfServiceNotChecked")"
+                     data-msg-confirm-delete-address="@T("Plugins.Nop2doit.OnePageCheckout.Public.ConfirmDeleteAddress")"
+                     data-msg-confirm-delete-cart-item="@T("Plugins.Nop2doit.OnePageCheckout.Public.ConfirmDeleteCartItem")"
+                     data-msg-unexpected-error="@T("Plugins.Nop2doit.OnePageCheckout.Public.UnexpectedError")"></div>
+
+                @* asp-location="None": see the base Index.cshtml - the module type must survive *@
+                <script type="module"
+                        src="@Url.Content(Nop2doitOnePageCheckoutDefaults.Assets.MainScript)"
+                        asp-location="None"></script>
+                <script src="@Url.Content(skinPath + "/bolte.js")" defer asp-location="None"></script>
+            }
+        </div>
+    </div>
+</div>
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpcContentAfter })

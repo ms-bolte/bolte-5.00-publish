@@ -1,0 +1,11 @@
+{
+  "Group": "Bolte.dk",
+  "FriendlyName": "Bolte Related Products (Match Engine)",
+  "SystemName": "Kfa.RelatedProducts",
+  "Version": "1.00",
+  "SupportedVersions": [ "5.00" ],
+  "Author": "Bolte.dk",
+  "DisplayOrder": 1,
+  "FileName": "Nop.Kfa.Plugin.RelatedProducts.dll",
+  "Description": "Automatisk matchmotor til relaterede produkter, møtrikker, skiver og alternativer."
+}

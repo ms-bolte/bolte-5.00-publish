@@ -1,0 +1,11 @@
+{
+  "Group": "Misc",
+  "FriendlyName": "REYHER Ordersimulate",
+  "SystemName": "Misc.ReyherOrdersimulate",
+  "Version": "5.00.0",
+  "SupportedVersions": [ "5.00" ],
+  "Author": "KONGERSLEV FASTENERS ApS",
+  "DisplayOrder": 1,
+  "FileName": "Nop.Kfa.Plugin.ReyherOrdersimulate.dll",
+  "Description": "Imports REYHER price and availability data through the Ordersimulate API and saves snapshots locally."
+}

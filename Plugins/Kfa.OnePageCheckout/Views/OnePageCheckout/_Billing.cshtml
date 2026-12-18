@@ -1,0 +1,65 @@
+@model Nop.Web.Models.Checkout.CheckoutBillingAddressModel
+@using Nop.Web.Framework.Infrastructure
+@inject OnePageCheckoutSettings onePageCheckoutSettings
+
+<h2 class="opc-section-title">@T("Checkout.BillingAddress")</h2>
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutBillingAddressTop, additionalData = Model })
+
+<div class="opc-section-body">
+    @if (Model.ExistingAddresses.Any())
+    {
+        //BillingNewAddress.Id reflects whichever existing address is currently selected - the same
+        //assumption the "selected" check on the options below already relies on - so it doubles as
+        //the flag for whether Edit/Delete should show on first render
+        var existingAddressSelected = Model.BillingNewAddress.Id > 0;
+        <div class="opc-address-select" hidden="@onePageCheckoutSettings.HideAddressSelectionDropdown">
+            <label for="billing_address_id">@T("Checkout.SelectBillingAddress")</label>
+            @*value 0 means "a new address", matching the core Opc partial*@
+            <select name="billing_address_id" id="billing_address_id" data-opc-address-select="billing">
+                @foreach (var address in Model.ExistingAddresses)
+                {
+                    <option value="@address.Id" selected="@(address.Id == Model.BillingNewAddress.Id)">
+                        @address.FirstName @address.LastName, @address.Address1, @address.City
+                    </option>
+                }
+                <option value="0" selected="@(!existingAddressSelected)">@T("Checkout.NewAddress")</option>
+            </select>
+            <button type="button" id="edit-billing-address-button" class="opc-address-action"
+                    data-opc-edit-address hidden="@(!existingAddressSelected)">@T("Common.Edit")</button>
+            <button type="button" id="delete-billing-address-button" class="opc-address-action"
+                    data-opc-delete-address hidden="@(!existingAddressSelected)">@T("Common.Delete")</button>
+        </div>
+    }
+
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutBillingAddressMiddle, additionalData = Model })
+
+    <div class="opc-address-form" id="billing-new-address-form">
+        @*
+            The core shared address partial is reused rather than reimplemented. It already emits the
+            data-val-* attributes that jquery-validate-unobtrusive needs, handles the country and state
+            cascade, and renders custom address attributes, all with nopCommerce's existing localised
+            validation messages. Reimplementing it would mean re-translating around thirty resources.
+
+            The field prefix goes on a COPY of ViewData, not the ambient one, matching core's own
+            OpcBillingAddress.cshtml. Setting it directly on ViewData.TemplateInfo would leak
+            "BillingNewAddress" into every field rendered afterward in this same request, including the
+            widget zones invoked below with additionalData = Model.
+        *@
+        @{
+            var billingAddressViewData = new ViewDataDictionary(ViewData);
+            billingAddressViewData.TemplateInfo.HtmlFieldPrefix = "BillingNewAddress";
+        }
+        @await Html.PartialAsync("_CreateOrUpdateAddress", Model.BillingNewAddress, billingAddressViewData)
+    </div>
+
+    @if (Model.ShipToSameAddressAllowed)
+    {
+        <div class="opc-ship-to-same">
+            <input type="checkbox" name="ShipToSameAddress" id="ShipToSameAddress" value="true" checked="@Model.ShipToSameAddress" data-opc-ship-to-same />
+            <label for="ShipToSameAddress">@T("Plugins.Nop2doit.OnePageCheckout.Public.ShipToSameAddress")</label>
+        </div>
+    }
+</div>
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutBillingAddressBottom, additionalData = Model })

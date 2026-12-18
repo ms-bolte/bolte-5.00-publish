@@ -1,0 +1,140 @@
+﻿/*@media (min-width: 481px) {
+  #solrSidebarFilter .product-filter {
+    display: unset;
+  }
+}
+#solrSidebarFilter .filter-content-header {
+  display: none !important;
+}*/
+#solrSidebarFilter .product-filter .filter-content {
+  padding: 0 !important;
+}
+#solrSidebarFilter .product-filter .group li.item:before {
+  content: unset !important;
+}
+#solrSidebarFilter .filter-content ul {
+  padding: 0;
+}
+#solrSidebarFilter .filter-content ul li {
+  margin-bottom: 0;
+  border-bottom: 0;
+  padding: 5px;
+}
+#solrSidebarFilter .filter-content ul li.item {
+  margin-bottom: 0.5rem;
+  border-bottom: 0;
+  padding: 0;
+  font-size: 13px;
+}
+#solrSidebarFilter .filter-content ul li.item label {
+  margin-bottom: 0;
+}
+#solrSidebarFilter .filter-content ul li.item label:after,
+#solrSidebarFilter .filter-content ul li.item label::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  margin-top: -8px;
+  border: #cec9c8 solid 1px !important;
+  border-color: #70665f !important;
+  width: 1.0625rem !important;
+  height: 1.0625rem !important;
+  background: none !important;
+}
+#solrSidebarFilter .filter-content ul li:first-child {
+  margin-bottom: 0.6rem;
+}
+#solrSidebarFilter .filter-title {
+  border: 0 !important;
+}
+#solrSidebarFilter .selected-specs {
+  border: 1px solid rgba(42, 42, 42, 0.3);
+  margin-top: 10px;
+  background: #fff;
+}
+#solrSidebarFilter .selected-specs .clear-all-btn {
+  background: transparent;
+  border: 0;
+  font-size: 10px;
+  position: absolute;
+  right: 8px;
+  top: 14px;
+}
+#solrSidebarFilter .selected-specs .selected-specs-heading {
+  background: rgba(163, 163, 163, 0.1215686275);
+  border-bottom: 1px solid #ddd;
+  padding: 10px;
+  font-weight: bold;
+  position: relative;
+  font-size: 14px;
+}
+#solrSidebarFilter .selected-specs .selected-specs-list {
+  list-style: none;
+  padding: 5px;
+  margin: 0;
+  font-size: 13px;
+}
+#solrSidebarFilter .selected-specs .selected-specs-list .group-title {
+  margin-top: 10px;
+  font-weight: bold;
+}
+#solrSidebarFilter .selected-specs .selected-specs-list .group-title:first-child {
+  margin-top: 0;
+}
+#solrSidebarFilter .selected-specs-list .group-items {
+  list-style: none;
+  padding: 0;
+  margin: 5px 0 0 0;
+}
+#solrSidebarFilter .selected-specs-list .group-items li {
+  display: inline-block;
+  margin-right: 10px;
+  margin-bottom: 5px;
+  background: #f0f0f0;
+  padding: 5px 10px;
+  border-radius: 3px;
+  border: 1px solid rgba(42, 42, 42, 0.3);
+}
+#solrSidebarFilter .selected-specs-list .remove-spec {
+  cursor: pointer;
+  color: red;
+  margin-left: 5px;
+}
+#solrSidebarFilter ul.group.product-spec-group {
+  margin-bottom: 0;
+  background: transparent;
+  width: 100%;
+}
+#solrSidebarFilter ul.group.product-spec-group .name {
+  border-bottom: 1px solid #ddd;
+  position: relative;
+}
+#solrSidebarFilter ul.group.product-spec-group .name .toggle-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-left: 8px;
+  font-size: 16px;
+  color: rgba(21, 20, 20, 0.4784313725);
+  position: absolute;
+  right: -9px;
+  top: 12px;
+}
+#solrSidebarFilter ul.group.product-spec-group .name .toggle-button:focus {
+  outline: none;
+}
+#solrSidebarFilter ul.group.product-spec-group .name .product-spec-group .item {
+  display: block; /* Default state: visible */
+  transition: opacity 0.3s, height 0.3s;
+}
+#solrSidebarFilter .ui-slider .ui-slider-handle {
+  width: 0.5em;
+  height: 1.2em;
+}
+#solrSidebarFilter .ui-slider-horizontal .ui-slider-handle {
+  top: -0.3em;
+  margin-left: -0.2em;
+}

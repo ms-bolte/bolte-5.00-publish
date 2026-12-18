@@ -1,0 +1,364 @@
+@model NopSolr.Plugin.Core.Model.NopSolrCataLogFilter
+@using Microsoft.Extensions.Primitives
+@using Nop.Web.Framework.Infrastructure
+@using Nop.Web.Framework.Themes
+@using Nop.Services.Themes
+@inject IThemeContext _themeContext
+
+@{
+    var themeName = await _themeContext.GetWorkingThemeNameAsync();
+    Layout = "";
+
+    NopHtml.AppendScriptParts(ResourceLocation.Footer, $"~/Plugins/NopSolr.Plugin.Core.Search/Themes/{themeName}/Content/js/public.catalogproducts.js");
+    NopHtml.AppendScriptParts(ResourceLocation.Footer, $"~/Plugins/NopSolr.Plugin.Core.Search/Themes/{themeName}/Content/js/script.js");
+
+    string QueryString = string.Empty;
+    StringValues queryValue;
+
+    if (Context.Request.Query.TryGetValue("q", out queryValue) && !StringValues.IsNullOrEmpty(queryValue))
+    {
+        QueryString = "?q=" + queryValue.ToString();
+    }
+
+    string CategoryIdParam = $"?categoryId={Model.CategoryId}";
+
+    if (!string.IsNullOrEmpty(QueryString))
+    {
+        CategoryIdParam = QueryString;
+    }
+
+    var isSidebarMode =
+        string.Equals(Model.WidgetZone, PublicWidgetZones.LeftSideColumnBefore, StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(Model.WidgetZone, PublicWidgetZones.LeftSideColumnAfter, StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(Model.WidgetZone, "category_details_subcategories_left", StringComparison.OrdinalIgnoreCase);
+}
+
+<link rel="stylesheet" href="~/Plugins/NopSolr.Plugin.Core.Search/Themes/@themeName/Content/Css/filter.css" />
+
+<script asp-location="Footer">
+    $(document).ready(function () {
+        $(".catalog-filter-selector").remove();
+        $(".price-range-filter").remove();
+
+        SolrCatalogProducts.init({
+            ajax: true,
+            browserPath: '@Context.Request.Path' + '@QueryString',
+            fetchUrl: '/nopsolrcategoryproducts' + '@CategoryIdParam'
+        });
+
+        setTimeout(solrAddPagerHandlers, 0);
+
+        $(SolrCatalogProducts).on('loaded', function () {
+            solrAddPagerHandlers();
+        });
+
+        (function initFilterAwareCollapse() {
+            function isFilterActive() {
+                if (/[?&](specs|price)=[^&]+/i.test(window.location.search)) return true;
+                return $('#solrSidebarFilter input[type="checkbox"]:checked').length > 0;
+            }
+
+            function syncCollapse() {
+                var active = isFilterActive();
+                var $blocks = $('.category-description, .bolte-subcategory-section');
+
+                if (!$blocks.length) return;
+
+                $blocks.collapse(active ? 'hide' : 'show');
+            }
+
+            syncCollapse();
+
+            $(SolrCatalogProducts).on('loaded', syncCollapse);
+        })();
+
+        var isSidebarMode = @(isSidebarMode ? "true" : "false");
+
+        if (!isSidebarMode)
+        (function initSolrFilterTabs() {
+            var $solrFilter = $('#solrSidebarFilter');
+            var $target = $('#sxsolr-filter-form');
+
+            if (!$solrFilter.length || !$target.length) {
+                $('#productfilter').on('click', function () {
+                    $('#sxsolr-filter-form').collapse('toggle');
+                    $('.category-description').collapse('toggle');
+                    $('.bolte-subcategory-section').collapse('toggle');
+                });
+
+                return;
+            }
+
+            $target.removeClass('collapse').hide();
+            $solrFilter.appendTo($target);
+            $solrFilter.find('.block.product-filters').css('display', 'block');
+
+            $solrFilter.find('.filter-title').hide();
+            $solrFilter.find('.filter-content-header').hide();
+            $solrFilter.find('#SolrSliderContainer').parent().hide();
+            $('.selected-price-range').hide();
+            $solrFilter.find('.product-spec-filter').hide();
+
+            var $filterWrap = $('<div class="solr-filter-wrapper"></div>');
+            var $groups = $solrFilter.find('.product-spec-group');
+
+            $groups.each(function (index) {
+                var $origGroup = $(this);
+                var groupName = $origGroup.find('.name strong').text().trim();
+
+                $origGroup.attr('data-group-index', index);
+
+                var $block = $('<div class="solr-filter-block" data-group-index="' + index + '"></div>');
+                var $title = $('<div class="solr-filter-title"><span class="tab-icon">&#x25BC;</span> ' + groupName + '</div>');
+                var $panel = $('<div class="solr-filter-panel" style="display:none"></div>');
+                var $list = $('<ul class="solr-checkbox-list"></ul>');
+
+                $origGroup.find('li.item').each(function () {
+                    var $origItem = $(this);
+                    var $input = $origItem.find('input');
+                    var $label = $origItem.find('label');
+                    var optionId = $input.data('option-id');
+                    var labelName = $label.contents().first().text().trim().replace(/\s*\(.*/, '');
+
+                    var $li = $('<li class="solr-check-item" data-bolte-option-id="' + optionId + '"></li>');
+
+                    $li.append('<input type="checkbox" id="solr-cb-' + optionId + '"' + ($input.is(':checked') ? ' checked' : '') + ' />');
+                    $li.append('<label for="solr-cb-' + optionId + '">' + labelName + ' (<span class="solr-count" data-bolte-option-id="' + optionId + '"></span>)</label>');
+
+                    $list.append($li);
+                });
+
+                $panel.append($list);
+                $block.append($title).append($panel);
+                $filterWrap.append($block);
+            });
+
+            $solrFilter.find('.selected-specs').hide();
+
+            var $selectedSpecs = $('<div class="solr-selected-specs" style="display:none"><div class="solr-selected-list"></div><button class="solr-clear-all-btn" type="button">&times; Ryd alle</button></div>');
+
+            $filterWrap.append($selectedSpecs);
+            $solrFilter.find('.block.product-filters').prepend($filterWrap);
+
+            $('#productfilter').on('click', function () {
+                $target.slideToggle(200);
+                $('.category-description').slideToggle(200);
+                $('.bolte-subcategory-section').slideToggle(200);
+            });
+
+            $filterWrap.on('click', '.solr-filter-title', function () {
+                var $t = $(this);
+                var $block = $t.closest('.solr-filter-block');
+                var $panel = $block.find('.solr-filter-panel');
+                var wasOpen = $panel.is(':visible');
+
+                $filterWrap.find('.solr-filter-panel').hide();
+                $filterWrap.find('.solr-filter-title').removeClass('active');
+
+                if (!wasOpen) {
+                    $panel.show();
+                    $t.addClass('active');
+                }
+            });
+
+            $filterWrap.on('change', 'input[type="checkbox"]', function () {
+                var $cb = $(this);
+                var $item = $cb.closest('.solr-check-item');
+                var optionId = $item.data('bolte-option-id');
+                var $origCb = $solrFilter.find('#attribute-option-' + optionId);
+
+                $origCb.prop('checked', $cb.is(':checked')).trigger('change');
+
+                syncSelectedSpecs();
+            });
+
+            $selectedSpecs.on('click', '.solr-clear-all-btn', function () {
+                $filterWrap.find('.solr-check-item input:checked').each(function () {
+                    $(this).prop('checked', false);
+
+                    var optionId = $(this).closest('.solr-check-item').data('bolte-option-id');
+
+                    $solrFilter.find('#attribute-option-' + optionId).prop('checked', false);
+                });
+
+                $solrFilter.find('[data-option-id]').prop('checked', false);
+
+                syncSelectedSpecs();
+
+                SolrCatalogProducts.getProducts();
+            });
+
+            $selectedSpecs.on('click', '.solr-remove-spec', function () {
+                var optionId = $(this).closest('.solr-selected-item').data('bolte-option-id');
+
+                $filterWrap.find('.solr-check-item[data-bolte-option-id="' + optionId + '"] input').prop('checked', false);
+                $solrFilter.find('#attribute-option-' + optionId).prop('checked', false).trigger('change');
+
+                syncSelectedSpecs();
+            });
+
+            function syncSelectedSpecs() {
+                var $list = $selectedSpecs.find('.solr-selected-list');
+
+                $list.empty();
+
+                var hasAny = false;
+
+                $groups.each(function () {
+                    var idx = $(this).data('group-index');
+                    var $block = $filterWrap.find('.solr-filter-block[data-group-index="' + idx + '"]');
+                    var groupName = $block.find('.solr-filter-title').text().replace(/[▼▾◀]/g, '').trim();
+
+                    $block.find('.solr-check-item input:checked').each(function () {
+                        hasAny = true;
+
+                        var $item = $(this).closest('.solr-check-item');
+                        var optionId = $item.data('bolte-option-id');
+                        var label = $item.find('label').text().replace(/\(\d+\)/g, '').trim();
+
+                        $list.append('<span class="solr-selected-item" data-bolte-option-id="' + optionId + '"><span class="solr-selected-label">' + groupName + ':</span> ' + label + '<span class="solr-remove-spec">&times;</span></span>');
+                    });
+                });
+
+                if (hasAny) {
+                    $selectedSpecs.show();
+                } else {
+                    $selectedSpecs.hide();
+                }
+            }
+
+            if (typeof SolrCatalogProducts !== 'undefined') {
+                var origUpdateSidebar = SolrCatalogProducts.updateSidebar;
+
+                SolrCatalogProducts.updateSidebar = function (idCon) {
+                    origUpdateSidebar.call(this, idCon);
+                    syncCounts();
+                };
+            }
+
+            function syncCounts() {
+                $groups.each(function () {
+                    var idx = $(this).data('group-index');
+                    var $block = $filterWrap.find('.solr-filter-block[data-group-index="' + idx + '"]');
+                    var hasAny = false;
+
+                    $(this).find('li.item').each(function () {
+                        var $origItem = $(this);
+                        var optionId = $origItem.find('input').data('option-id');
+                        var $newItem = $block.find('.solr-check-item[data-bolte-option-id="' + optionId + '"]');
+                        var isHidden = $origItem.css('display') === 'none';
+
+                        if (isHidden) {
+                            $newItem.hide();
+                        } else {
+                            $newItem.show();
+                            hasAny = true;
+                        }
+
+                        var count = $origItem.find('[id$="-count"]').text();
+
+                        $newItem.find('.solr-count').text(count);
+                        $newItem.find('input').prop('checked', $origItem.find('input').is(':checked'));
+                    });
+
+                    if (hasAny) {
+                        $block.show();
+                    } else {
+                        $block.hide();
+                    }
+                });
+
+                syncSelectedSpecs();
+            }
+
+            setTimeout(syncCounts, 700);
+        })();
+
+        if (isSidebarMode) {
+            var $sidebar = $('.block-solr-filter-sidebar');
+            var filterDefaultOpen = @(Model.FilterToggleStateOpen ? "true" : "false");
+
+            setTimeout(function () {
+                $sidebar.find('ul.product-spec-group').each(function () {
+                    var $group = $(this);
+
+                    if (!filterDefaultOpen) {
+                        var btn = $group.find('.toggle-button')[0];
+                        var firstItem = $group.find('li.item').get(0);
+                        var alreadyClosed = !!(firstItem && firstItem.style.display === 'none');
+
+                        if (!alreadyClosed && btn && typeof toggleGroup === 'function') {
+                            toggleGroup(btn);
+                        }
+
+                        $group.addClass('bsf-collapsed');
+                    } else {
+                        $group.removeClass('bsf-collapsed');
+                    }
+                });
+
+                $sidebar.addClass('bsf-ready');
+
+            }, 0);
+
+            $sidebar.on('click', 'ul.product-spec-group > li.name', function (e) {
+                if ($(e.target).closest('.toggle-button').length) return;
+
+                $(this).find('.toggle-button').trigger('click');
+            });
+
+            $sidebar.on('click', 'ul.product-spec-group .toggle-button', function () {
+                var $group = $(this).closest('ul.product-spec-group');
+
+                setTimeout(function () {
+                    var firstItem = $group.find('li.item').get(0);
+                    var collapsed = !!(firstItem && firstItem.style.display === 'none');
+
+                    $group.toggleClass('bsf-collapsed', collapsed);
+                }, 0);
+            });
+        }
+    });
+
+    function solrAddPagerHandlers() {
+        $('[data-page]').off('click').on('click', function (e) {
+            e.preventDefault();
+
+            SolrCatalogProducts.getProducts($(this).data('page'));
+
+            return false;
+        });
+    }
+</script>
+
+@if (Model != null)
+{
+    <script asp-exclude-from-bundle="true" src="~/lib_npm/jquery-ui-touch-punch/jquery.ui.touch-punch.min.js" asp-location="Footer"></script>
+
+    @if (isSidebarMode)
+    {
+        <div class="block block-solr-filter-sidebar" data-zone="@Model.WidgetZone">
+            <div class="title">
+                <strong>Filtrer</strong>
+            </div>
+
+            <div class="bsf-body">
+                <div id="solrSidebarFilter">
+                    <div class="block product-filters">
+                        @await Html.PartialAsync("~/Plugins/NopSolr.Plugin.Core.Search/Views/Shared/_PriceFilter.cshtml", Model)
+                        @await Html.PartialAsync("~/Plugins/NopSolr.Plugin.Core.Search/Views/Shared/_SpecFilter.cshtml", Model)
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div id="solrSidebarFilter">
+            <div class="block product-filters">
+                @await Html.PartialAsync("~/Plugins/NopSolr.Plugin.Core.Search/Views/Shared/_PriceFilter.cshtml", Model)
+                @await Html.PartialAsync("~/Plugins/NopSolr.Plugin.Core.Search/Views/Shared/_SpecFilter.cshtml", Model)
+            </div>
+        </div>
+    }
+}

@@ -1,0 +1,11 @@
+﻿{
+  "Group": "KONGERSLEV FASTENERS ApS",
+  "FriendlyName": "KFA HTML Widgets",
+  "SystemName": "plugin.kfa.htmlwidget",
+  "Version": "1.02",
+  "SupportedVersions": [ "5.00" ],
+  "Author": "KONGERSLEV FASTENERS ApS",
+  "DisplayOrder": 0,
+  "FileName": "Nop.Kfa.Plugin.HtmlWidget.dll",
+  "Description": "Create HTML content blocks and render them in any widget zone. Supports multiple zones per widget, per-language content, store mapping, customer role restrictions and scheduling."
+}

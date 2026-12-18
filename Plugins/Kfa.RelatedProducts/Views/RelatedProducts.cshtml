@@ -1,0 +1,249 @@
+@model RelatedProductsModel
+
+@using System.Globalization
+
+@{
+    var da = CultureInfo.GetCultureInfo("da-DK");
+    var hasTabs = Model.Groups.Count > 1;
+    var uid = "kfa-related-" + Guid.NewGuid().ToString("N")[..8];
+    var spec = string.Join(" ", new[] { Model.Dimension, string.IsNullOrEmpty(Model.ThreadPitch) ? null : "× " + Model.ThreadPitch }.Where(s => !string.IsNullOrEmpty(s)));
+}
+
+<style>
+    .kfa-related { --kfa-blue: #3569a8; --kfa-blue-deep: #2f5d96; --kfa-line: #dce5f3; --kfa-surface: #f7f9fc; --kfa-muted: #5b6778; --kfa-green: #2f7a45; --kfa-green-bg: #eaf5ed; clear: both; margin: 32px 0; font-variant-numeric: tabular-nums; color: #26324a; }
+    .kfa-related *, .kfa-related *::before, .kfa-related *::after { box-sizing: border-box; }
+    .kfa-related__head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 0 0 14px; }
+    .kfa-related__title { margin: 0; font-size: 22px; font-weight: 800; color: #26324a; }
+    .kfa-related__spec { display: inline-flex; align-items: baseline; gap: 10px; margin: 0; }
+    .kfa-related__plate { display: inline-block; padding: 4px 14px; border: 2px solid var(--kfa-blue); border-radius: 6px; font-size: 24px; font-weight: 800; line-height: 1.2; color: var(--kfa-blue); background: #fff; }
+    .kfa-related__direction { font-size: 15px; color: var(--kfa-muted); }
+    .kfa-related__tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; border-bottom: 1px solid var(--kfa-line); }
+    .kfa-related__tab { margin: 0 0 -1px; padding: 10px 18px; min-height: 44px; border: 1px solid transparent; border-bottom: 0; border-radius: 8px 8px 0 0; background: transparent; color: var(--kfa-muted); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+    .kfa-related__tab:hover { color: var(--kfa-blue); }
+    .kfa-related__tab[aria-selected="true"] { border-color: var(--kfa-line); background: #fff; color: var(--kfa-blue); box-shadow: 0 2px 0 #fff; }
+    .kfa-related__count { margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--kfa-surface); font-size: 13px; font-weight: 700; }
+    .kfa-related__subtitle { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--kfa-line); font-size: 16px; font-weight: 700; color: var(--kfa-muted); }
+    .kfa-related__panel[hidden] { display: none; }
+    .kfa-related__list { margin: 0; padding: 0; list-style: none; }
+    .kfa-related__row { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 8px 20px; align-items: center; padding: 14px 4px; border-bottom: 1px solid var(--kfa-line); }
+    .kfa-related__thumb { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; }
+    .kfa-related__thumb img { max-width: 100%; max-height: 100%; height: auto; display: block; }
+    .kfa-related__info { min-width: 0; }
+    .kfa-related__name { display: block; font-size: 17px; font-weight: 800; line-height: 1.25; color: var(--kfa-blue); text-decoration: none; }
+    .kfa-related__name:hover { color: var(--kfa-blue-deep); text-decoration: underline; }
+    .kfa-related__sku { margin: 2px 0 0; font-size: 14px; color: var(--kfa-muted); }
+    .kfa-related__chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+    .kfa-related__chip { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; padding: 0 10px; border: 1px solid #b9e2c5; border-radius: 999px; background: var(--kfa-green-bg); color: var(--kfa-green); font-size: 13px; font-weight: 700; }
+    .kfa-related__chip::before { content: "\2713"; font-size: 12px; }
+    .kfa-related__buy { display: grid; grid-template-columns: auto auto; gap: 6px 16px; align-items: center; justify-items: end; }
+    .kfa-related__price { text-align: right; }
+    .kfa-related__price-value { display: block; font-size: 20px; font-weight: 800; line-height: 1.1; color: var(--kfa-blue); white-space: nowrap; }
+    .kfa-related__price-note { display: block; margin-top: 2px; font-size: 13px; color: var(--kfa-muted); white-space: nowrap; }
+    .kfa-related__actions { display: flex; gap: 8px; }
+    .kfa-related__qty { display: grid; grid-template-columns: 40px 56px 40px; height: 44px; border: 1px solid #d7dfeb; border-radius: 8px; overflow: hidden; background: #fff; }
+    .kfa-related__qty button { border: 0; background: var(--kfa-surface); color: var(--kfa-blue); font-size: 20px; font-weight: 800; cursor: pointer; }
+    .kfa-related__qty button:hover { background: #edf2f8; }
+    .kfa-related__qty input { width: 100%; min-width: 0; border: 0; border-left: 1px solid #d7dfeb; border-right: 1px solid #d7dfeb; text-align: center; font: inherit; font-size: 16px; font-weight: 700; color: #26324a; background: #fff; }
+    .kfa-related__add { min-height: 44px; padding: 0 18px; border: 0; border-radius: 8px; background: var(--kfa-blue); color: #fff; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .kfa-related__add:hover { background: var(--kfa-blue-deep); }
+    .kfa-related__quote { font-size: 14px; color: var(--kfa-muted); }
+    .kfa-related :focus-visible { outline: 2px solid var(--kfa-blue); outline-offset: 2px; }
+    @@media (max-width: 1024px) {
+        .kfa-related__row { grid-template-columns: 64px minmax(0, 1fr); }
+        .kfa-related__buy { grid-column: 1 / -1; grid-template-columns: 1fr auto; justify-items: stretch; }
+        .kfa-related__price { text-align: left; }
+    }
+    @@media (max-width: 700px) {
+        .kfa-related__title { font-size: 19px; }
+        .kfa-related__plate { font-size: 20px; }
+        .kfa-related__tabs { flex-wrap: nowrap; overflow-x: auto; }
+        .kfa-related__tab { white-space: nowrap; padding: 10px 14px; }
+        .kfa-related__buy { grid-template-columns: 1fr; gap: 10px; }
+        .kfa-related__actions { width: 100%; }
+        .kfa-related__add { flex: 1; }
+    }
+    @@media (prefers-reduced-motion: no-preference) {
+        .kfa-related__tab, .kfa-related__name, .kfa-related__add { transition: color .15s ease, background-color .15s ease; }
+    }
+</style>
+
+<section class="kfa-related" id="@uid" aria-labelledby="@(uid)-title">
+    <div class="kfa-related__head">
+        <h2 class="kfa-related__title" id="@(uid)-title">@T("Plugins.Kfa.RelatedProducts.Title")</h2>
+        @if (!string.IsNullOrEmpty(spec))
+        {
+            <p class="kfa-related__spec">
+                <span>Passer til</span>
+                <span class="kfa-related__plate">@spec</span>
+                @if (!string.IsNullOrEmpty(Model.ThreadDirectionLabel))
+                {
+                    <span class="kfa-related__direction">@Model.ThreadDirectionLabel</span>
+                }
+            </p>
+        }
+    </div>
+
+    @if (hasTabs)
+    {
+        <div class="kfa-related__tabs" role="tablist" aria-label="Type">
+            @for (var g = 0; g < Model.Groups.Count; g++)
+            {
+                var group = Model.Groups[g];
+                <button type="button"
+                        class="kfa-related__tab"
+                        role="tab"
+                        id="@(uid)-tab-@g"
+                        aria-controls="@(uid)-panel-@g"
+                        aria-selected="@(g == 0 ? "true" : "false")"
+                        tabindex="@(g == 0 ? 0 : -1)">
+                    @group.Title<span class="kfa-related__count">@group.Items.Count</span>
+                </button>
+            }
+        </div>
+    }
+    else
+    {
+        <h3 class="kfa-related__subtitle">@Model.Groups[0].Title</h3>
+    }
+
+    @for (var g = 0; g < Model.Groups.Count; g++)
+    {
+        var group = Model.Groups[g];
+        <div class="kfa-related__panel"
+             id="@(uid)-panel-@g"
+             role="@(hasTabs ? "tabpanel" : null)"
+             aria-labelledby="@(hasTabs ? uid + "-tab-" + g : null)"
+             hidden="@(g == 0 ? null : "hidden")">
+            <ul class="kfa-related__list">
+                @foreach (var item in group.Items)
+                {
+                    var p = item.Product;
+                    var quantity = p.OrderMinimumQuantity > 0 ? p.OrderMinimumQuantity : 1;
+                    var pricePerUnit = Convert.ToDecimal(p.ProductPrice.PriceValue);
+                    var pricePerBox = pricePerUnit * quantity;
+                    var detailsUrl = Url.RouteUrl("ProductDetails", new { SeName = p.SeName });
+                    var cartUrl = Url.Action("AddProductToCart", "BolteTheme", new { productId = p.Id, quantity });
+                    var canBuy = !p.ProductPrice.DisableBuyButton && pricePerBox > 0;
+
+                    <li class="kfa-related__row" data-kfa-product="@p.Id">
+                        <a class="kfa-related__thumb" href="@detailsUrl" tabindex="-1" aria-hidden="true">
+                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl" alt="" loading="lazy" />
+                            }
+                        </a>
+
+                        <div class="kfa-related__info">
+                            <a class="kfa-related__name" href="@detailsUrl">@p.Name</a>
+                            @if (!string.IsNullOrEmpty(p.Sku))
+                            {
+                                <p class="kfa-related__sku">Varenr. @p.Sku</p>
+                            }
+                            @if (item.MatchedAttributes.Count > 0)
+                            {
+                                <ul class="kfa-related__chips" aria-label="Samme som dette produkt">
+                                    @foreach (var attribute in item.MatchedAttributes)
+                                    {
+                                        <li class="kfa-related__chip">@attribute</li>
+                                    }
+                                </ul>
+                            }
+                        </div>
+
+                        <div class="kfa-related__buy">
+                            @if (pricePerBox > 0)
+                            {
+                                <div class="kfa-related__price">
+                                    <span class="kfa-related__price-value">@pricePerBox.ToString("N2", da) kr.</span>
+                                    <span class="kfa-related__price-note">@quantity stk. pr. kasse</span>
+                                </div>
+                            }
+                            else
+                            {
+                                <span class="kfa-related__quote">Pris på forespørgsel</span>
+                            }
+
+                            @if (canBuy)
+                            {
+                                <div class="kfa-related__actions">
+                                    <div class="kfa-related__qty">
+                                        <button type="button" data-kfa-step="-1" aria-label="Færre">−</button>
+                                        <input type="text" inputmode="numeric" readonly value="@quantity"
+                                               aria-label="Antal"
+                                               data-kfa-min="@quantity" data-kfa-stepsize="@quantity" />
+                                        <button type="button" data-kfa-step="1" aria-label="Flere">+</button>
+                                    </div>
+                                    <button type="button" class="kfa-related__add" data-kfa-cart="@cartUrl">
+                                        @T("ShoppingCart.AddToCart")
+                                    </button>
+                                </div>
+                            }
+                        </div>
+                    </li>
+                }
+            </ul>
+        </div>
+    }
+</section>
+
+<script>
+    (function () {
+        var root = document.getElementById('@uid');
+        if (!root) return;
+
+        // Tabs: click and arrow-key navigation.
+        var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+        function select(index) {
+            tabs.forEach(function (tab, i) {
+                var on = i === index;
+                tab.setAttribute('aria-selected', on ? 'true' : 'false');
+                tab.tabIndex = on ? 0 : -1;
+                var panel = document.getElementById(tab.getAttribute('aria-controls'));
+                if (panel) panel.hidden = !on;
+            });
+            tabs[index].focus();
+        }
+        tabs.forEach(function (tab, i) {
+            tab.addEventListener('click', function () { select(i); });
+            tab.addEventListener('keydown', function (e) {
+                var next = null;
+                if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+                else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+                else if (e.key === 'Home') next = 0;
+                else if (e.key === 'End') next = tabs.length - 1;
+                if (next !== null) { e.preventDefault(); select(next); }
+            });
+        });
+
+        function intAttr(el, name, fallback) {
+            var n = parseInt(el.getAttribute(name), 10);
+            return isNaN(n) || n < 1 ? fallback : n;
+        }
+
+        // Quantity stepper and add to cart (same min/step rule as the Bolte product rows).
+        root.addEventListener('click', function (e) {
+            var stepBtn = e.target.closest('[data-kfa-step]');
+            if (stepBtn) {
+                var input = stepBtn.parentNode.querySelector('input');
+                var min = intAttr(input, 'data-kfa-min', 1);
+                var step = intAttr(input, 'data-kfa-stepsize', min);
+                var current = Math.max(parseInt(input.value, 10) || min, min);
+                input.value = Math.max(current + step * parseInt(stepBtn.getAttribute('data-kfa-step'), 10), min);
+                return;
+            }
+
+            var addBtn = e.target.closest('[data-kfa-cart]');
+            if (addBtn) {
+                var qtyInput = addBtn.parentNode.querySelector('input');
+                var qty = Math.max(parseInt(qtyInput.value, 10) || 1, 1);
+                var url = addBtn.getAttribute('data-kfa-cart').replace(/quantity=\d+/i, 'quantity=' + qty);
+
+                if (typeof AjaxCart !== 'undefined' && AjaxCart.addproducttocart_catalog) {
+                    AjaxCart.addproducttocart_catalog(url);
+                } else {
+                    window.location.href = url;
+                }
+            }
+        });
+    })();
+</script>

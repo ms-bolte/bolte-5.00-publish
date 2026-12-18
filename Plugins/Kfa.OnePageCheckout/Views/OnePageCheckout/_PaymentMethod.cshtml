@@ -1,0 +1,62 @@
+@model Nop.Web.Models.Checkout.CheckoutPaymentMethodModel
+@using Nop.Web.Framework.Infrastructure
+
+<h2 class="opc-section-title">@T("Checkout.PaymentMethod")</h2>
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutPaymentMethodTop, additionalData = Model })
+
+<div class="opc-section-body">
+    @if (Model.PaymentMethods.Any())
+    {
+        <ul class="opc-method-list">
+            @for (var i = 0; i < Model.PaymentMethods.Count; i++)
+            {
+                var method = Model.PaymentMethods[i];
+                <li class="opc-method">
+                    <input type="radio" name="paymentmethod" id="paymentmethod_@i" value="@method.PaymentMethodSystemName" checked="@method.Selected" />
+                    <label for="paymentmethod_@i">
+                        @if (!string.IsNullOrEmpty(method.LogoUrl))
+                        {
+                            <img class="opc-method-logo" src="@method.LogoUrl" alt="@method.Name" />
+                        }
+                        <span class="opc-method-name">@method.Name</span>
+                        @if (!string.IsNullOrEmpty(method.Fee))
+                        {
+                            <span class="opc-method-fee">@method.Fee</span>
+                        }
+                    </label>
+                    @if (!string.IsNullOrEmpty(method.Description))
+                    {
+                        <div class="opc-method-description">@Html.Raw(method.Description)</div>
+                    }
+                </li>
+            }
+        </ul>
+    }
+    else
+    {
+        <div class="opc-message-error">@T("Plugins.Nop2doit.OnePageCheckout.Public.NoPaymentMethodAvailable")</div>
+    }
+
+    @if (Model.DisplayRewardPoints && Model.PaymentMethods.Any())
+    {
+        @*
+            The resource string has three placeholders (points to use, balance, amount); core's
+            OpcPaymentMethods.cshtml passes exactly these three in this order. Passing fewer throws a
+            FormatException at render time rather than just showing the wrong numbers.
+        *@
+        @*
+            Core only differs behaviourally here, not visually: when points are not enough to cover the
+            order it omits the JS handler that would otherwise hide the other payment methods. That
+            interactivity belongs to Phase 3; the checkbox itself renders the same either way.
+        *@
+        <div class="opc-reward-points">
+            <input type="checkbox" name="UseRewardPoints" id="UseRewardPoints" value="true" checked="@Model.UseRewardPoints" />
+            <label for="UseRewardPoints">
+                @string.Format(T("Checkout.UseRewardPoints").Text, Model.RewardPointsToUse, Model.RewardPointsBalance, Model.RewardPointsToUseAmount)
+            </label>
+        </div>
+    }
+</div>
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutPaymentMethodBottom, additionalData = Model })

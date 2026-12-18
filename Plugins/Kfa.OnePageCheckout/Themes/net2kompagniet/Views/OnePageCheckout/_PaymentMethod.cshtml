@@ -1,0 +1,62 @@
+@model Nop.Web.Models.Checkout.CheckoutPaymentMethodModel
+@using Nop.Web.Framework.Infrastructure
+
+@*
+    net2kompagniet skin: the 4.50 payment cards (combine.css .billing-list/.billing-box). Each card is
+    tagged payment-offer or payment-order; net2kompagniet.js shows one group or the other depending on
+    whether the customer clicked "Indhent tilbud" or "Bestil ordre".
+*@
+
+@{
+    var offerSystemName = "plugin.kfa.payments.offer";
+}
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutPaymentMethodTop, additionalData = Model })
+
+<div class="section payment-method">
+    @if (Model.PaymentMethods.Any())
+    {
+        <ul class="billing-list same-height payment-orders">
+            @for (var i = 0; i < Model.PaymentMethods.Count; i++)
+            {
+                var method = Model.PaymentMethods[i];
+                var isOffer = string.Equals(method.PaymentMethodSystemName, offerSystemName, StringComparison.InvariantCultureIgnoreCase);
+                <li class="card" data-n2k-payment="@(isOffer ? "offer" : "order")">
+                    <div class="billing-box height @(isOffer ? "payment-offer" : "payment-order")">
+                        <label for="paymentmethod_@i">
+                            <input type="radio" name="paymentmethod" id="paymentmethod_@i" value="@method.PaymentMethodSystemName" checked="@method.Selected" />
+                            @method.Name
+                            @if (!string.IsNullOrEmpty(method.Fee))
+                            {
+                                <span class="n2k-payment-fee">(@method.Fee)</span>
+                            }
+                        </label>
+                        @if (!string.IsNullOrEmpty(method.Description))
+                        {
+                            <p>@Html.Raw(method.Description)</p>
+                        }
+                    </div>
+                </li>
+            }
+        </ul>
+
+        @*shown by net2kompagniet.js when the chosen mode (order/quote) has no payment method of its own*@
+        <div class="opc-message-error n2k-no-payment-message">@T("Plugins.Nop2doit.OnePageCheckout.Public.NoPaymentMethodAvailable")</div>
+    }
+    else
+    {
+        <div class="opc-message-error">@T("Plugins.Nop2doit.OnePageCheckout.Public.NoPaymentMethodAvailable")</div>
+    }
+
+    @if (Model.DisplayRewardPoints && Model.PaymentMethods.Any())
+    {
+        <div class="opc-reward-points">
+            <input type="checkbox" name="UseRewardPoints" id="UseRewardPoints" value="true" checked="@Model.UseRewardPoints" />
+            <label for="UseRewardPoints">
+                @string.Format(T("Checkout.UseRewardPoints").Text, Model.RewardPointsToUse, Model.RewardPointsBalance, Model.RewardPointsToUseAmount)
+            </label>
+        </div>
+    }
+</div>
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutPaymentMethodBottom, additionalData = Model })

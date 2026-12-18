@@ -1,0 +1,256 @@
+@model ConfigurationModel
+
+@{
+    Layout = "_ConfigurePlugin";
+
+    //active menu item (system name)
+    NopHtml.SetActiveMenuItemSystemName(Nop2doitOnePageCheckoutDefaults.AdminMenuSystemName);
+}
+
+@await Component.InvokeAsync("StoreScopeConfiguration")
+
+<nop-tabs id="one-page-checkout-config" asp-render-selected-tab-input="false">
+    <nop-tab asp-name="settings" asp-title="@T("Plugins.Nop2doit.OnePageCheckout.Configuration.Tabs.Settings")" asp-default="true">
+        <form asp-controller="OnePageCheckoutAdmin" asp-action="Configure" method="post">
+            <div class="cards-group">
+        <div class="card card-default">
+            <div class="card-body">
+                <p>
+                    Replaces the standard checkout with a themeable, single page checkout. Turning this
+                    on takes over checkout for the selected store scope; turning it off returns the store
+                    to the checkout nopCommerce is configured to use, which makes rollback immediate.
+                </p>
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-override-store-checkbox asp-for="EnableOnePageCheckout_OverrideForStore" asp-input="EnableOnePageCheckout" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+                        <nop-label asp-for="EnableOnePageCheckout" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="EnableOnePageCheckout" />
+                        <span asp-validation-for="EnableOnePageCheckout"></span>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-override-store-checkbox asp-for="UseStandaloneLayout_OverrideForStore" asp-input="UseStandaloneLayout" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+                        <nop-label asp-for="UseStandaloneLayout" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="UseStandaloneLayout" />
+                        <span asp-validation-for="UseStandaloneLayout"></span>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-override-store-checkbox asp-for="SkipCartPage_OverrideForStore" asp-input="SkipCartPage" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+                        <nop-label asp-for="SkipCartPage" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="SkipCartPage" />
+                        <span asp-validation-for="SkipCartPage"></span>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-override-store-checkbox asp-for="HeaderCartQuantitySelector_OverrideForStore" asp-input="HeaderCartQuantitySelector" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+                        <nop-label asp-for="HeaderCartQuantitySelector" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="HeaderCartQuantitySelector" />
+                        <span asp-validation-for="HeaderCartQuantitySelector"></span>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-override-store-checkbox asp-for="MiniCartSelector_OverrideForStore" asp-input="MiniCartSelector" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+                        <nop-label asp-for="MiniCartSelector" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="MiniCartSelector" />
+                        <span asp-validation-for="MiniCartSelector"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-default">
+            <div class="card-header">Addresses</div>
+            <div class="card-body">
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-override-store-checkbox asp-for="EnableShipToSameAddress_OverrideForStore" asp-input="EnableShipToSameAddress" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+                        <nop-label asp-for="EnableShipToSameAddress" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="EnableShipToSameAddress" />
+                        <span asp-validation-for="EnableShipToSameAddress"></span>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-override-store-checkbox asp-for="HideAddressSelectionDropdown_OverrideForStore" asp-input="HideAddressSelectionDropdown" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+                        <nop-label asp-for="HideAddressSelectionDropdown" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="HideAddressSelectionDropdown" />
+                        <span asp-validation-for="HideAddressSelectionDropdown"></span>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-override-store-checkbox asp-for="PreselectLastBillingAddress_OverrideForStore" asp-input="PreselectLastBillingAddress" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+                        <nop-label asp-for="PreselectLastBillingAddress" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="PreselectLastBillingAddress" />
+                        <span asp-validation-for="PreselectLastBillingAddress"></span>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-override-store-checkbox asp-for="PreselectLastShippingAddress_OverrideForStore" asp-input="PreselectLastShippingAddress" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+                        <nop-label asp-for="PreselectLastShippingAddress" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="PreselectLastShippingAddress" />
+                        <span asp-validation-for="PreselectLastShippingAddress"></span>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-override-store-checkbox asp-for="DefaultBillingCountryId_OverrideForStore" asp-input="DefaultBillingCountryId" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+                        <nop-label asp-for="DefaultBillingCountryId" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-select asp-for="DefaultBillingCountryId" asp-items="Model.AvailableCountries" />
+                        <span asp-validation-for="DefaultBillingCountryId"></span>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-override-store-checkbox asp-for="DefaultShippingCountryId_OverrideForStore" asp-input="DefaultShippingCountryId" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+                        <nop-label asp-for="DefaultShippingCountryId" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-select asp-for="DefaultShippingCountryId" asp-items="Model.AvailableCountries" />
+                        <span asp-validation-for="DefaultShippingCountryId"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-default">
+            <div class="card-header">Cart extras</div>
+            <div class="card-body">
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-override-store-checkbox asp-for="ShowDiscountBox_OverrideForStore" asp-input="ShowDiscountBox" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+                        <nop-label asp-for="ShowDiscountBox" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="ShowDiscountBox" />
+                        <span asp-validation-for="ShowDiscountBox"></span>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-override-store-checkbox asp-for="ShowGiftCardBox_OverrideForStore" asp-input="ShowGiftCardBox" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+                        <nop-label asp-for="ShowGiftCardBox" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="ShowGiftCardBox" />
+                        <span asp-validation-for="ShowGiftCardBox"></span>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-override-store-checkbox asp-for="DisplayOrderTotalsOnPaymentInfo_OverrideForStore" asp-input="DisplayOrderTotalsOnPaymentInfo" asp-store-scope="@Model.ActiveStoreScopeConfiguration" />
+                        <nop-label asp-for="DisplayOrderTotalsOnPaymentInfo" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="DisplayOrderTotalsOnPaymentInfo" />
+                        <span asp-validation-for="DisplayOrderTotalsOnPaymentInfo"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-default">
+            <div class="card-body">
+                <input type="submit" name="save" class="btn bg-primary" value="@T("Admin.Common.Save")" />
+            </div>
+        </div>
+            </div>
+        </form>
+    </nop-tab>
+    <nop-tab asp-name="localized-resources" asp-title="@T("Plugins.Nop2doit.OnePageCheckout.Configuration.Tabs.LocalizedResources")">
+        <div class="cards-group">
+            <div class="card card-default">
+                <div class="card-body">
+                    <p>@T("Plugins.Nop2doit.OnePageCheckout.Configuration.LocalizedResources.Hint")</p>
+                    @if (Model.AvailableLanguages.Any())
+                    {
+                        <form asp-controller="OnePageCheckoutAdmin" asp-action="Configure" method="get">
+                            <input type="hidden" name="tabNameToSelect" value="localized-resources" />
+                            <div class="form-group row">
+                                <div class="col-md-3">
+                                    <label for="selected-language-id">@T("Plugins.Nop2doit.OnePageCheckout.Configuration.LocalizedResources.Language")</label>
+                                </div>
+                                <div class="col-md-9">
+                                    <select id="selected-language-id" name="selectedLanguageId" class="form-control" asp-items="Model.AvailableLanguages" onchange="this.form.submit()"></select>
+                                </div>
+                            </div>
+                        </form>
+
+                        <form asp-controller="OnePageCheckoutAdmin" asp-action="SaveLocalizedResources" method="post">
+                            <input asp-for="SelectedLanguageId" type="hidden" />
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>@T("Plugins.Nop2doit.OnePageCheckout.Configuration.LocalizedResources.Message")</th>
+                                            <th>@T("Plugins.Nop2doit.OnePageCheckout.Configuration.LocalizedResources.Value")</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @for (var item = 0; item < Model.LocalizedResources.Count; item++)
+                                        {
+                                            <tr>
+                                                <td>
+                                                    @Model.LocalizedResources[item].DisplayName
+                                                    <br />
+                                                    <code>@Model.LocalizedResources[item].ResourceName</code>
+                                                    <input asp-for="LocalizedResources[item].ResourceName" type="hidden" />
+                                                </td>
+                                                <td>
+                                                    <input asp-for="LocalizedResources[item].ResourceValue" class="form-control" />
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                            <button type="submit" class="btn bg-primary">@T("Admin.Common.Save")</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <p>@T("Plugins.Nop2doit.OnePageCheckout.Configuration.LocalizedResources.NoLanguagesAvailable")</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </nop-tab>
+</nop-tabs>

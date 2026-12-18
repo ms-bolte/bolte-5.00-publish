@@ -1,0 +1,19 @@
+@model OnePageCheckoutPageModel
+
+@*See _DiscountBox.cshtml for how Model.GiftCardBox is sourced and how the two Show* settings interact.*@
+
+<div class="opc-section-body opc-giftcard-box">
+    <label for="giftcardcouponcode">@T("ShoppingCart.GiftCardCouponCode")</label>
+
+    <div class="opc-coupon-row">
+        <input type="text" id="giftcardcouponcode" name="giftcardcouponcode" autocomplete="off" />
+        <button type="button" data-opc-apply-gift-card>@T("ShoppingCart.GiftCardCouponCode.Button")</button>
+    </div>
+
+    <div class="opc-coupon-message" data-opc-gift-card-message>
+        @if (!string.IsNullOrEmpty(Model.GiftCardBox.Message))
+        {
+            <div class="@(Model.GiftCardBox.IsApplied ? "opc-message-success" : "opc-message-error")">@Model.GiftCardBox.Message</div>
+        }
+    </div>
+</div>

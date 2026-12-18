@@ -1,0 +1,71 @@
+@model Nop.Web.Models.Checkout.CheckoutBillingAddressModel
+@using Nop.Services.Customers
+@using Nop.Web.Framework.Infrastructure
+@inject OnePageCheckoutSettings onePageCheckoutSettings
+@inject ICustomerService customerService
+@*
+    Bolte skin: the old SevenSpikes Bolte BillingAddress.cshtml markup (.section-title.title,
+    .section-body, .checkout-login-link, .choose-address, .form-fields, .ship-to-same-address)
+    around the plugin's own fields and hooks (ids, data-opc-*), which are unchanged from the base view.
+*@
+@{
+    var isRegisteredCustomer = await customerService.IsRegisteredAsync(await workContext.GetCurrentCustomerAsync());
+}
+
+<div class="section-title title">
+    <strong>@T("Checkout.BillingAddress")</strong>
+</div>
+
+<div class="section-body">
+    @if (!isRegisteredCustomer)
+    {
+        <span class="checkout-login-link">
+            <a href="@Url.Content("~/register?returnUrl=checkout")">Opret et login</a>
+            Eller har du allerede en bruger?
+            <a href="@Url.Content("~/login?returnUrl=checkout")">Login </a>
+        </span>
+    }
+
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutBillingAddressTop, additionalData = Model })
+
+    @if (Model.ExistingAddresses.Any())
+    {
+        var existingAddressSelected = Model.BillingNewAddress.Id > 0;
+        @* .choose-address is hidden by the site theme (custom.css), as it was in the old checkout *@
+        <div class="choose-address" hidden="@onePageCheckoutSettings.HideAddressSelectionDropdown">
+            <select name="billing_address_id" id="billing_address_id" data-opc-address-select="billing" aria-label="@T("Checkout.SelectBillingAddress")">
+                @foreach (var address in Model.ExistingAddresses)
+                {
+                    <option value="@address.Id" selected="@(address.Id == Model.BillingNewAddress.Id)">
+                        @address.FirstName @address.LastName, @address.Address1, @address.City
+                    </option>
+                }
+                <option value="0" selected="@(!existingAddressSelected)">@T("Checkout.NewAddress")</option>
+            </select>
+            <button type="button" id="edit-billing-address-button" class="address-action"
+                    data-opc-edit-address hidden="@(!existingAddressSelected)">@T("Common.Edit")</button>
+            <button type="button" id="delete-billing-address-button" class="address-action"
+                    data-opc-delete-address hidden="@(!existingAddressSelected)">@T("Common.Delete")</button>
+        </div>
+    }
+
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutBillingAddressMiddle, additionalData = Model })
+
+    <div class="form-fields" id="billing-new-address-form">
+        @{
+            var billingAddressViewData = new ViewDataDictionary(ViewData);
+            billingAddressViewData.TemplateInfo.HtmlFieldPrefix = "BillingNewAddress";
+        }
+        @await Html.PartialAsync("_CreateOrUpdateAddress", Model.BillingNewAddress, billingAddressViewData)
+    </div>
+
+    @if (Model.ShipToSameAddressAllowed)
+    {
+        <div class="options ship-to-same-address">
+            <input type="checkbox" name="ShipToSameAddress" id="ShipToSameAddress" value="true" checked="@Model.ShipToSameAddress" data-opc-ship-to-same />
+            <label for="ShipToSameAddress">@T("Plugins.Nop2doit.OnePageCheckout.Public.ShipToSameAddress")</label>
+        </div>
+    }
+
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutBillingAddressBottom, additionalData = Model })
+</div>

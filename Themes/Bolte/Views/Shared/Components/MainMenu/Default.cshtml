@@ -1,0 +1,36 @@
+@model MenuModel
+
+@using Nop.Core.Domain.Menus;
+
+@{
+    var categoryItems = Model.Items.Where(i => i.MenuItemType == MenuItemType.Category && !string.IsNullOrEmpty(i.Url)).ToList();
+    var otherItems = Model.Items.Where(i => i.MenuItemType != MenuItemType.Category || string.IsNullOrEmpty(i.Url)).Where(i => !string.IsNullOrEmpty(i.Url)).ToList();
+}
+
+@*CustomCode - Bolte theme: render PRODUKTER dropdown + top-menu matching old MegaMenu layout*@
+
+@* PRODUKTER dropdown with all categories *@
+<div class="category-navigation-list-wrapper">
+    <span class="category-navigation-title">@Model.Name</span>
+    <ul class="category-navigation-list sticky-flyout">
+        @foreach (var item in categoryItems)
+        {
+            <li>
+                <a href="@item.Url">@item.Title</a>
+            </li>
+        }
+    </ul>
+</div>
+
+@* Additional menu items (dokumentation, FAQ, Kontakt, etc.) *@
+@if (otherItems.Any())
+{
+    <ul class="top-menu notmobile">
+        @foreach (var item in otherItems)
+        {
+            <li>
+                <a href="@item.Url">@item.Title</a>
+            </li>
+        }
+    </ul>
+}

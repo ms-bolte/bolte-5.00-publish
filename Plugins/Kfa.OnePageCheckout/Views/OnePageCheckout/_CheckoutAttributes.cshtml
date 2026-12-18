@@ -1,0 +1,216 @@
+@model OnePageCheckoutPageModel
+@using System.Text
+@using Microsoft.AspNetCore.StaticFiles
+@using Nop.Core
+@using Nop.Core.Domain.Catalog
+@using Nop.Core.Domain.Media
+@using Nop.Core.Http
+@using Nop.Services.Media
+@inject IDownloadService downloadService
+@inject CatalogSettings catalogSettings
+
+@*
+    Checkout attributes can carry a price adjustment and can decide whether the cart is shippable,
+    which is why CheckoutReloadGraph invalidates the totals, the summary and the shipping methods when
+    one changes.
+
+    The control markup below mirrors Views/Shared/_CheckoutAttributes.cshtml, since the set of control
+    types and how each renders is exactly the same problem for any checkout. What is deliberately left
+    out is that view's own embedded AJAX: there, changing an attribute posts straight to the shopping
+    cart page's own endpoint. Here, main.js already listens for a change anywhere inside
+    [data-opc-checkout-attributes] and posts it through the reload graph instead, so a second listener
+    would mean two requests for one change.
+
+    File upload is the one control type that keeps its own AJAX, because uploading a file is not a
+    "the price changed" event the reload graph needs to know about until the value is actually set.
+*@
+
+@if (Model.CheckoutAttributes.Count > 0)
+{
+    <div class="opc-section-body opc-checkout-attributes" data-opc-checkout-attributes>
+        <dl>
+            @foreach (var attribute in Model.CheckoutAttributes)
+            {
+                var controlId = $"checkout_attribute_{attribute.Id}";
+                var textPrompt = !string.IsNullOrEmpty(attribute.TextPrompt) ? attribute.TextPrompt : attribute.Name;
+                var textPromptId = $"{controlId}_textprompt";
+
+                <dt id="checkout_attribute_label_@(attribute.Id)">
+                    <label id="@textPromptId" class="text-prompt">@textPrompt</label>
+                    @if (attribute.IsRequired)
+                    {
+                        <span class="required">*</span>
+                    }
+                </dt>
+                <dd id="checkout_attribute_input_@(attribute.Id)">
+                    @switch (attribute.AttributeControlType)
+                    {
+                        case AttributeControlType.DropdownList:
+                            <select name="@controlId" id="@controlId" aria-labelledby="@textPromptId">
+                                @if (!attribute.IsRequired)
+                                {
+                                    <option value="0">---</option>
+                                }
+                                @foreach (var value in attribute.Values)
+                                {
+                                    var name = string.IsNullOrEmpty(value.PriceAdjustment)
+                                        ? value.Name
+                                        : T("ShoppingCart.CheckoutAttributes.PriceAdjustment", value.Name, value.PriceAdjustment).Text;
+                                    <option selected="@value.IsPreSelected" value="@value.Id">@name</option>
+                                }
+                            </select>
+                            break;
+
+                        case AttributeControlType.RadioList:
+                            <ul class="option-list">
+                                @foreach (var value in attribute.Values)
+                                {
+                                    var name = string.IsNullOrEmpty(value.PriceAdjustment)
+                                        ? value.Name
+                                        : T("ShoppingCart.CheckoutAttributes.PriceAdjustment", value.Name, value.PriceAdjustment).Text;
+                                    <li>
+                                        <input id="@(controlId)_@(value.Id)" type="radio" name="@controlId" value="@value.Id" checked="@value.IsPreSelected" />
+                                        <label for="@(controlId)_@(value.Id)">@name</label>
+                                    </li>
+                                }
+                            </ul>
+                            break;
+
+                        case AttributeControlType.Checkboxes:
+                        case AttributeControlType.ReadonlyCheckboxes:
+                            <ul class="option-list">
+                                @foreach (var value in attribute.Values)
+                                {
+                                    var name = string.IsNullOrEmpty(value.PriceAdjustment)
+                                        ? value.Name
+                                        : T("ShoppingCart.CheckoutAttributes.PriceAdjustment", value.Name, value.PriceAdjustment).Text;
+                                    <li>
+                                        <input id="@(controlId)_@(value.Id)" type="checkbox" name="@controlId" value="@value.Id"
+                                               checked="@value.IsPreSelected"
+                                               disabled="@(attribute.AttributeControlType == AttributeControlType.ReadonlyCheckboxes)" />
+                                        <label for="@(controlId)_@(value.Id)">@name</label>
+                                    </li>
+                                }
+                            </ul>
+                            break;
+
+                        case AttributeControlType.TextBox:
+                            <input name="@controlId" type="text" class="textbox" id="@controlId" value="@(attribute.DefaultValue)" aria-labelledby="@textPromptId" />
+                            break;
+
+                        case AttributeControlType.MultilineTextbox:
+                            <textarea id="@controlId" name="@controlId" aria-labelledby="@textPromptId">@(attribute.DefaultValue)</textarea>
+                            break;
+
+                        case AttributeControlType.Datepicker:
+                            <nop-date-picker asp-day-name="@(controlId + "_day")"
+                                              asp-month-name="@(controlId + "_month")"
+                                              asp-year-name="@(controlId + "_year")"
+                                              asp-begin-year="@DateTime.UtcNow"
+                                              asp-end-year="@DateTime.UtcNow.AddYears(catalogSettings.CountDisplayedYearsDatePicker)"
+                                              asp-selected-date="@CommonHelper.ParseDate(attribute.SelectedYear, attribute.SelectedMonth, attribute.SelectedDay)" />
+                            break;
+
+                        case AttributeControlType.FileUpload:
+                            {
+                                var allowedFileTypes = string.Empty;
+
+                                if (attribute.AllowedFileExtensions.Any())
+                                {
+                                    var contentTypes = attribute.AllowedFileExtensions
+                                        .Select(ext => new FileExtensionContentTypeProvider().TryGetContentType($".{ext}", out var contentType) ? $"'{contentType}'" : null)
+                                        .Where(ct => !string.IsNullOrEmpty(ct));
+
+                                    allowedFileTypes = string.Join(", ", contentTypes);
+                                }
+
+                                Download download = null;
+
+                                if (!string.IsNullOrEmpty(attribute.DefaultValue) && Guid.TryParse(attribute.DefaultValue, out var downloadGuid))
+                                {
+                                    download = await downloadService.GetDownloadByGuidAsync(downloadGuid);
+                                }
+
+                                <link rel="stylesheet" href="~/lib_npm/filepond/filepond.min.css" />
+                                <link rel="stylesheet" href="~/lib_npm/filepond-plugin-get-file/filepond-plugin-get-file.min.css" />
+                                <script asp-exclude-from-bundle="true" src="~/lib_npm/filepond/filepond.min.js" asp-location="Footer"></script>
+                                <script asp-exclude-from-bundle="true" src="~/lib_npm/filepond-plugin-file-validate-type/filepond-plugin-file-validate-type.min.js" asp-location="Footer"></script>
+                                <script asp-exclude-from-bundle="true" src="~/lib_npm/filepond-plugin-get-file/filepond-plugin-get-file.min.js" asp-location="Footer"></script>
+
+                                <div id="@(controlId)element" class="filepond"></div>
+                                <input id="@controlId" name="@controlId" type="hidden" value="@(download?.DownloadGuid.ToString() ?? "")" />
+
+                                <script asp-location="Footer">
+                                    $(function () {
+                                        FilePond.registerPlugin(FilePondPluginFileValidateType, FilePondPluginGetFile);
+
+                                        FilePond.create(document.querySelector('#@(controlId)element'), {
+                                            credits: false,
+                                            acceptedFileTypes: [@Html.Raw(allowedFileTypes)],
+                                            allowMultiple: false,
+                                            maxFiles: 1,
+                                            allowDownloadByUrl: true,
+                                            @if (download != null)
+                                            {
+                                                <text>
+                                                    files: [{
+                                                        source: '@Html.Raw($"{download.Filename ?? download.DownloadGuid.ToString()}{download.Extension}")',
+                                                        options: {
+                                                            type: 'local',
+                                                            metadata: { url: '@(Url.RouteUrl(NopRouteNames.Standard.DOWNLOAD_GET_FILE_UPLOAD, new { downloadId = download.DownloadGuid }))' }
+                                                        }
+                                                    }],
+                                                </text>
+                                            }
+                                            server: {
+                                                process: {
+                                                    url: '@(Url.RouteUrl(NopRouteNames.Ajax.UPLOAD_FILE_CHECKOUT_ATTRIBUTE, new { attributeId = attribute.Id }))',
+                                                    onload: function (response) {
+                                                        $('#@controlId').val(JSON.parse(response).downloadGuid);
+                                                        // this is a "the value changed" moment for the reload graph
+                                                        $('#@controlId').trigger('change');
+                                                    }
+                                                },
+                                                remove: (source, load) => { $('#@controlId').val(''); $('#@controlId').trigger('change'); load(); },
+                                                revert: (uniqueFileId, load) => { $('#@controlId').val(''); $('#@controlId').trigger('change'); load(); }
+                                            },
+                                            labelIdle: '@T("Common.FileUploader.DropFiles") / <span class="filepond--label-action">@T("Common.FileUploader.Browse")</span>',
+                                            labelFileProcessing: '@T("Common.FileUploader.Processing")'
+                                        });
+                                    });
+                                </script>
+                            }
+                            break;
+
+                        case AttributeControlType.ColorSquares:
+                            <ul class="option-list attribute-squares color-squares" id="color-squares-@(attribute.Id)">
+                                @foreach (var value in attribute.Values)
+                                {
+                                    var name = string.IsNullOrEmpty(value.PriceAdjustment)
+                                        ? value.Name
+                                        : T("ShoppingCart.CheckoutAttributes.PriceAdjustment", value.Name, value.PriceAdjustment).Text;
+                                    <li class="@(value.IsPreSelected ? "selected-value" : null)">
+                                        <label for="@(controlId)_@(value.Id)">
+                                            <span class="attribute-square-container" title="@name">
+                                                <span class="attribute-square" style="background-color:@(value.ColorSquaresRgb);">&nbsp;</span>
+                                            </span>
+                                            <input id="@(controlId)_@(value.Id)" type="radio" name="@controlId" value="@value.Id" checked="@value.IsPreSelected" />
+                                        </label>
+                                    </li>
+                                }
+                            </ul>
+                            <script asp-location="Footer">
+                                $(function () {
+                                    $('.opc-checkout-attributes #color-squares-@(attribute.Id)').on('click', 'input', function () {
+                                        $('.opc-checkout-attributes #color-squares-@(attribute.Id)').find('li').removeClass('selected-value');
+                                        $(this).closest('li').addClass('selected-value');
+                                    });
+                                });
+                            </script>
+                            break;
+                    }
+                </dd>
+            }
+        </dl>
+    </div>
+}

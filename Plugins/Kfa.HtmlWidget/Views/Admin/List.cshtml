@@ -1,0 +1,151 @@
+@model HtmlWidgetSearchModel
+
+@{
+    Layout = "_AdminLayout";
+    ViewBag.PageTitle = T("Plugins.Nop2doit.HtmlWidget.List").Text;
+    NopHtml.SetActiveMenuItemSystemName(Nop2doitHtmlWidgetDefaults.AdminMenuSystemName);
+
+    const string hideSearchBlockAttributeName = "Nop2doitHtmlWidgetList.HideSearchBlock";
+    var hideSearchBlock = await genericAttributeService.GetAttributeAsync<bool>(await workContext.GetCurrentCustomerAsync(), hideSearchBlockAttributeName);
+}
+
+<div class="content-header clearfix">
+    <h1 class="float-left">
+        @T("Plugins.Nop2doit.HtmlWidget.List")
+    </h1>
+    <div class="float-right">
+        <form asp-action="ImportFromSevenSpikes" method="post" class="d-inline-block">
+            <button type="submit" class="btn btn-secondary"
+                    onclick="return confirm('@T("Plugins.Nop2doit.HtmlWidget.List.ImportFromSevenSpikes.Confirm").Text')">
+                <i class="fas fa-file-import"></i>
+                @T("Plugins.Nop2doit.HtmlWidget.List.ImportFromSevenSpikes")
+            </button>
+        </form>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="fas fa-square-plus"></i>
+            @T("Admin.Common.AddNew")
+        </a>
+    </div>
+</div>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="form-horizontal">
+            <div class="cards-group">
+                <div class="card card-default">
+                    <div class="card-header">
+                        @T("Plugins.Nop2doit.HtmlWidget.List.Instructions.Title")
+                    </div>
+                    <div class="card-body">
+                        <p>@Html.Raw(T("Plugins.Nop2doit.HtmlWidget.List.Instructions.Body").Text)</p>
+                        <pre><code>@T("Plugins.Nop2doit.HtmlWidget.List.Instructions.Example")</code></pre>
+                        <p>@T("Plugins.Nop2doit.HtmlWidget.List.Instructions.FreeText")</p>
+                    </div>
+                </div>
+
+                <div class="card card-default card-search">
+                    <div class="card-body">
+                        <div class="row search-row @(!hideSearchBlock ? "opened" : "")" data-hideAttribute="@hideSearchBlockAttributeName">
+                            <div class="search-text">@T("Admin.Common.Search")</div>
+                            <div class="icon-search"><i class="fas fa-search" aria-hidden="true"></i></div>
+                            <div class="icon-collapse"><i class="far fa-angle-@(!hideSearchBlock ? "up" : "down")" aria-hidden="true"></i></div>
+                        </div>
+
+                        <div class="search-body @(hideSearchBlock ? "closed" : "")">
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <div class="form-group row">
+                                        <div class="col-md-4">
+                                            <nop-label asp-for="SearchName" />
+                                        </div>
+                                        <div class="col-md-8">
+                                            <nop-editor asp-for="SearchName" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-7">
+                                    <div class="form-group row">
+                                        <div class="col-md-4">
+                                            <nop-label asp-for="SearchWidgetZone" />
+                                        </div>
+                                        <div class="col-md-8">
+                                            <nop-select asp-for="SearchWidgetZone" asp-items="Model.AvailableWidgetZones" />
+                                        </div>
+                                    </div>
+                                    <div class="form-group row">
+                                        <div class="col-md-4">
+                                            <nop-label asp-for="SearchPublishedId" />
+                                        </div>
+                                        <div class="col-md-8">
+                                            <nop-select asp-for="SearchPublishedId" asp-items="Model.AvailablePublishedOptions" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="text-center col-12">
+                                    <button type="button" id="search-htmlwidgets" class="btn btn-primary btn-search">
+                                        <i class="fas fa-search"></i>
+                                        @T("Admin.Common.Search")
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card card-default">
+                    <div class="card-body">
+                        @await Html.PartialAsync("Table", new DataTablesModel
+                        {
+                            Name = "htmlwidgets-grid",
+                            UrlRead = new DataUrl("List", "Nop2doitHtmlWidgetAdmin", null),
+                            SearchButtonId = "search-htmlwidgets",
+                            Length = Model.PageSize,
+                            LengthMenu = Model.AvailablePageSizes,
+                            Filters = new List<FilterParameter>
+                            {
+                                new(nameof(Model.SearchName)),
+                                new(nameof(Model.SearchWidgetZone)),
+                                new(nameof(Model.SearchPublishedId))
+                            },
+                            ColumnCollection = new List<ColumnProperty>
+                            {
+                                new(nameof(HtmlWidgetModel.Name))
+                                {
+                                    Title = T("Plugins.Nop2doit.HtmlWidget.Fields.Name").Text,
+                                    Encode = true
+                                },
+                                new(nameof(HtmlWidgetModel.WidgetZonesLabel))
+                                {
+                                    Title = T("Plugins.Nop2doit.HtmlWidget.Fields.WidgetZones").Text,
+                                    Encode = true
+                                },
+                                new(nameof(HtmlWidgetModel.DisplayOrder))
+                                {
+                                    Title = T("Plugins.Nop2doit.HtmlWidget.Fields.DisplayOrder").Text,
+                                    Width = "120",
+                                    ClassName = NopColumnClassDefaults.CenterAll
+                                },
+                                new(nameof(HtmlWidgetModel.Published))
+                                {
+                                    Title = T("Plugins.Nop2doit.HtmlWidget.Fields.Published").Text,
+                                    Width = "120",
+                                    ClassName = NopColumnClassDefaults.CenterAll,
+                                    Render = new RenderBoolean()
+                                },
+                                new(nameof(HtmlWidgetModel.Id))
+                                {
+                                    Title = T("Admin.Common.Edit").Text,
+                                    Width = "100",
+                                    ClassName = NopColumnClassDefaults.Button,
+                                    Render = new RenderButtonEdit(new DataUrl("Edit"))
+                                }
+                            }
+                        })
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

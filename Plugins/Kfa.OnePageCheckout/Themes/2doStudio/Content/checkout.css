@@ -1,0 +1,613 @@
+/*
+ * One page checkout, 2doStudio skin.
+ *
+ * Loaded after Content/css/checkout.css. Every value maps onto the --studio-* tokens the theme declares in
+ * Themes/2doStudio/Content/css/2dostudio.{base,theme}.css (loaded on this page through the theme's Head.cshtml), so the
+ * checkout follows the colour, corner and card presets with no second copy of the palette.
+ * The presets reach this page through Themes/2doStudio/Views/Shared/_CheckoutLayout.Theme.cshtml.
+ *
+ * Fonts and the focus ring come from 2dostudio.theme.css; the keyframes (studio-spin, studio-shimmer) from 2dostudio.base.css.
+ */
+
+:root {
+    --opc-accent-color: var(--studio-primary);
+    --opc-muted-color: var(--studio-text);
+    --opc-border-color: var(--studio-border);
+    --opc-surface-color: var(--studio-surface);
+    --opc-error-color: var(--studio-danger);
+    --opc-error-bg: var(--studio-danger-soft);
+    --opc-success-color: var(--studio-success);
+    --opc-success-bg: var(--studio-success-soft);
+    --opc-info-color: var(--studio-info);
+    --opc-info-bg: var(--studio-info-soft);
+}
+
+/* the theme's radius hierarchy: panels 16, inputs and small items 10, buttons pill */
+.opc-page,
+.opc {
+    --border-radius: var(--studio-radius);
+}
+
+/* ---------- page and chrome ---------- */
+
+.opc-page {
+    background-color: var(--studio-soft);
+    font-family: var(--studio-font-text);
+    color: var(--studio-text);
+}
+
+/* full-width bar, content lined up with the checkout below */
+.opc-header {
+    justify-content: space-between;
+    gap: var(--studio-space-4);
+    border-bottom: var(--studio-line);
+    background-color: var(--studio-surface);
+    padding: var(--studio-space-4) max(var(--studio-space-5), calc((100% - var(--studio-container)) / 2));
+}
+
+.opc-logo img {
+    max-height: 48px;
+}
+
+.opc-breadcrumb {
+    gap: var(--studio-space-1);
+    font-size: 14px;
+}
+
+.opc-step {
+    border-radius: var(--studio-radius-button);
+    padding: var(--studio-space-2) var(--studio-space-3);
+    font-weight: 500;
+    color: var(--studio-text);
+}
+
+.opc-step.is-active {
+    background-color: var(--studio-tint);
+    font-weight: 600;
+    color: var(--studio-heading);
+}
+
+.opc-step-separator {
+    color: var(--studio-input-border);
+}
+
+.opc-content {
+    padding: var(--studio-space-6) var(--studio-space-5) var(--studio-space-7);
+}
+
+.opc,
+.opc-page-title {
+    max-width: var(--studio-container);
+}
+
+.opc-page-title {
+    margin-bottom: var(--studio-space-5);
+}
+
+.opc-page-title h1 {
+    font-family: var(--studio-font-section);
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--studio-heading);
+}
+
+.opc {
+    gap: var(--studio-space-5);
+}
+
+.opc-main,
+.opc-aside {
+    gap: var(--studio-space-4);
+}
+
+/* the summary and the order button stay in view while the customer works down the form */
+@media (min-width: 992px) {
+    .opc-aside {
+        position: sticky;
+        top: var(--studio-space-5);
+    }
+}
+
+.opc-footer {
+    border-top: var(--studio-line);
+    background-color: var(--studio-surface);
+    padding: var(--studio-space-4) var(--studio-space-5);
+    text-align: center;
+    color: var(--studio-text);
+}
+
+/* ---------- sections ---------- */
+
+.opc-section {
+    border: var(--studio-line);
+    border-radius: var(--studio-radius);
+    background-color: var(--studio-surface);
+    padding: var(--studio-space-5);
+}
+
+.opc-section-title {
+    display: flex;
+    align-items: center;
+    gap: var(--studio-space-3);
+    margin: 0 0 var(--studio-space-4);
+    font-family: var(--studio-font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--studio-heading);
+}
+
+/* the checkout steps are a real sequence, so number them. The counter skips sections that are hidden
+   (shipping when "ship to same address" is ticked, payment info), so the numbers stay right */
+.opc-main {
+    counter-reset: opc-step;
+}
+
+.opc-main > .opc-section:not([hidden]) {
+    counter-increment: opc-step;
+}
+
+.opc-main > .opc-section > .opc-section-title:before {
+    content: counter(opc-step);
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--studio-primary);
+    font-family: var(--studio-font-text);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--studio-on-primary);
+}
+
+/* while a section reloads: content dims and a shimmer passes over it, like the theme's skeletons */
+.opc-section.is-loading > * {
+    opacity: 0.45;
+    transition: opacity 160ms var(--studio-ease-out);
+}
+
+.opc-section.is-loading::after {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: inherit;
+    background-image: var(--studio-shimmer);
+    background-size: 200% 100%;
+    animation: studio-shimmer 1400ms ease-in-out infinite;
+}
+
+/* ---------- forms ---------- */
+
+.opc-address-form .inputs label,
+.opc-checkout-attributes dt {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--studio-heading);
+}
+
+.opc-address-form .inputs input[type="text"],
+.opc-address-form .inputs input[type="email"],
+.opc-address-form .inputs input[type="tel"],
+.opc-address-form .inputs input[type="password"],
+.opc-address-form .inputs select,
+.opc-address-select select,
+.opc-checkout-attributes input[type="text"],
+.opc-checkout-attributes select {
+    height: var(--studio-control-height);
+    border: 1px solid var(--studio-input-border);
+    border-radius: var(--studio-radius-small);
+    padding: 0 var(--studio-space-4);
+    font-size: 15px;
+    color: var(--studio-ink);
+}
+
+.opc-address-form .inputs textarea,
+.opc-checkout-attributes textarea {
+    border: 1px solid var(--studio-input-border);
+    border-radius: var(--studio-radius-small);
+    padding: var(--studio-space-3) var(--studio-space-4);
+    font-size: 15px;
+}
+
+.opc-address-form .inputs input:focus,
+.opc-address-form .inputs select:focus,
+.opc-address-form .inputs textarea:focus,
+.opc-coupon-row input:focus {
+    border-color: var(--studio-primary);
+    box-shadow: 0 0 0 3px var(--studio-tint);
+    outline: none;
+}
+
+.opc-address-form .required,
+.opc-checkout-attributes .required {
+    color: var(--studio-danger);
+}
+
+.opc-ship-to-same,
+.opc-terms {
+    font-size: 14px;
+}
+
+.opc-terms a {
+    color: var(--studio-primary);
+    text-decoration: underline;
+}
+
+/* ---------- shipping and payment methods ---------- */
+
+.opc-method-list {
+    gap: var(--studio-space-3);
+}
+
+.opc-method {
+    gap: var(--studio-space-3);
+    border: var(--studio-line);
+    border-radius: var(--studio-radius-small);
+    padding: var(--studio-space-4);
+    transition: border-color 160ms var(--studio-ease-out), background-color 160ms var(--studio-ease-out);
+}
+
+.opc-method:hover {
+    border-color: var(--studio-input-border);
+}
+
+.opc-method:has(input:checked) {
+    border-color: var(--studio-primary);
+    background-color: var(--studio-tint);
+    box-shadow: inset 0 0 0 1px var(--studio-primary);
+}
+
+.opc-method label {
+    font-weight: 600;
+    color: var(--studio-heading);
+}
+
+.opc-method-description {
+    font-size: 14px;
+    color: var(--studio-text);
+}
+
+.opc-method-fee {
+    font-family: var(--studio-font-display);
+    font-weight: 700;
+    color: var(--studio-heading);
+}
+
+/* ---------- cart summary ---------- */
+
+[data-checkout-section="order-summary"] .opc-cart-items {
+    gap: var(--studio-space-4);
+}
+
+[data-checkout-section="order-summary"] .opc-cart-item {
+    grid-template-columns: 64px 1fr auto;
+    gap: var(--studio-space-3);
+    padding-bottom: var(--studio-space-4);
+    border-bottom: var(--studio-line);
+}
+
+[data-checkout-section="order-summary"] .opc-cart-item-photo {
+    width: 64px;
+    height: 64px;
+    border: 0;
+    border-radius: var(--studio-radius-small);
+    background-color: var(--studio-tint);
+}
+
+[data-checkout-section="order-summary"] .opc-cart-item-photo img {
+    object-fit: contain;
+}
+
+[data-checkout-section="order-summary"] .opc-cart-item-name {
+    font-family: var(--studio-font-display);
+    font-weight: 700;
+    color: var(--studio-heading);
+}
+
+[data-checkout-section="order-summary"] .opc-cart-item-subtotal {
+    font-family: var(--studio-font-display);
+    font-weight: 700;
+    color: var(--studio-heading);
+}
+
+/* quantity as a pill, the same shape as the product page stepper */
+[data-checkout-section="order-summary"] .opc-quantity-stepper {
+    border: 1px solid var(--studio-input-border);
+    border-radius: var(--studio-radius-button);
+}
+
+[data-checkout-section="order-summary"] .opc-quantity-decrease,
+[data-checkout-section="order-summary"] .opc-quantity-increase {
+    width: 32px;
+    height: 32px;
+    background: transparent;
+    font-size: 16px;
+    color: var(--studio-heading);
+}
+
+[data-checkout-section="order-summary"] .opc-quantity-decrease:hover:not(:disabled),
+[data-checkout-section="order-summary"] .opc-quantity-increase:hover:not(:disabled) {
+    background-color: var(--studio-tint);
+}
+
+[data-checkout-section="order-summary"] .opc-quantity-value {
+    height: 32px;
+    color: var(--studio-heading);
+}
+
+/* remove: a round icon button; it keeps its aria-label, so the text label can go */
+[data-checkout-section="order-summary"] .opc-delete-cart-item {
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    gap: 0;
+    border: var(--studio-line);
+    border-radius: 50%;
+    background-color: var(--studio-surface);
+    padding: 0;
+    line-height: 0;
+    color: var(--studio-text);
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+[data-checkout-section="order-summary"] .opc-delete-cart-item:hover:not(:disabled) {
+    border-color: var(--studio-danger);
+    background-color: var(--studio-danger-soft);
+    color: var(--studio-danger);
+}
+
+[data-checkout-section="order-summary"] .opc-delete-cart-item-label {
+    display: none;
+}
+
+/* ---------- coupons and gift cards ---------- */
+
+.opc-coupon-row {
+    gap: var(--studio-space-2);
+}
+
+.opc-coupon-row input {
+    height: 44px;
+    border: 1px solid var(--studio-input-border);
+    border-radius: var(--studio-radius-button);
+    padding: 0 var(--studio-space-4);
+    font-size: 14px;
+}
+
+.opc-coupon-row button,
+.opc-applied-coupons button {
+    height: 44px;
+    border: 1px solid var(--studio-heading);
+    border-radius: var(--studio-radius-button);
+    background-color: var(--studio-surface);
+    padding: 0 var(--studio-space-4);
+    font-family: var(--studio-font-text);
+    font-weight: 500;
+    text-transform: none;
+    color: var(--studio-heading);
+}
+
+.opc-coupon-row button:hover,
+.opc-applied-coupons button:hover {
+    background-color: var(--studio-tint);
+}
+
+/* ---------- totals and the order button ---------- */
+
+.opc-section[data-checkout-section="order-totals"] .order-total td,
+.opc-section[data-checkout-section="order-totals"] .order-total strong {
+    font-family: var(--studio-font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--studio-heading);
+}
+
+.opc-confirm-button {
+    position: relative;
+    min-height: 56px;
+    border-radius: var(--studio-radius-button);
+    background-color: var(--studio-primary);
+    font-family: var(--studio-font-text);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--studio-on-primary);
+    transition: background-color 160ms var(--studio-ease-out), transform 160ms var(--studio-ease-out);
+}
+
+.opc-confirm-button:hover:not([disabled]) {
+    background-color: var(--studio-primary-active);
+}
+
+.opc-confirm-button:active:not([disabled]) {
+    transform: scale(0.98);
+}
+
+.opc-confirm-button[disabled] {
+    background-color: var(--studio-input-border);
+    color: var(--studio-text);
+}
+
+/* placing the order: the label gives way to the theme's spinner */
+.opc-confirm-button.is-busy {
+    opacity: 1;
+    color: transparent;
+}
+
+.opc-confirm-button.is-busy::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 20px;
+    height: 20px;
+    margin: auto;
+    border: 2px solid var(--studio-on-primary);
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: studio-spin 700ms linear infinite;
+}
+
+/* ---------- messages ---------- */
+
+.opc-message-error,
+.opc-message-success,
+.opc-message-info,
+.opc-cart-warnings {
+    border-radius: var(--studio-radius-small);
+    padding: var(--studio-space-3) var(--studio-space-4);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ---------- confirmation dialog (remove address, remove line) ---------- */
+
+.opc-confirm-dialog {
+    max-width: 400px;
+    border-radius: var(--studio-radius);
+    padding: var(--studio-space-5);
+    box-shadow: var(--studio-shadow-float);
+}
+
+.opc-confirm-dialog::backdrop {
+    background-color: rgba(17, 24, 39, 0.55);
+}
+
+.opc-confirm-dialog-message {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--studio-heading);
+}
+
+.opc-confirm-dialog-actions {
+    gap: var(--studio-space-2);
+}
+
+.opc-confirm-dialog-cancel,
+.opc-confirm-dialog-confirm {
+    min-height: 44px;
+    border-radius: var(--studio-radius-button);
+    padding: 0 var(--studio-space-5);
+    font-family: var(--studio-font-text);
+    font-weight: 500;
+}
+
+.opc-confirm-dialog-cancel {
+    border: 1px solid var(--studio-heading);
+    color: var(--studio-heading);
+}
+
+.opc-confirm-dialog-cancel:hover {
+    background-color: var(--studio-tint);
+}
+
+.opc-confirm-dialog-confirm {
+    background-color: var(--studio-danger);
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 768px) {
+    .opc-header {
+        justify-content: center;
+    }
+
+    .opc-breadcrumb {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .opc-content {
+        padding: var(--studio-space-5) var(--studio-space-4) var(--studio-space-6);
+    }
+
+    .opc-section {
+        padding: var(--studio-space-4);
+    }
+
+    .opc-page-title h1 {
+        font-size: 26px;
+    }
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .opc-section.is-loading::after {
+        animation: none;
+    }
+
+    .opc-confirm-button:active:not([disabled]) {
+        transform: none;
+    }
+
+    .opc-confirm-button.is-busy::after {
+        animation-duration: 1600ms;
+    }
+}
+
+/* ==========================================================================
+   2doStudio: airy and editorial, like the rest of the shop
+   ========================================================================== */
+
+.opc-page {
+    background-color: var(--studio-surface);
+}
+
+.opc-header {
+    justify-content: center;
+    border-bottom: var(--studio-line);
+}
+
+.opc-page-title h1 {
+    font-family: var(--studio-font-display);
+    font-size: 44px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+}
+
+/* sections are open blocks divided by hairlines rather than boxes */
+.opc-section {
+    border: 0;
+    border-bottom: var(--studio-line);
+    border-radius: 0;
+    padding: var(--studio-space-6) 0;
+}
+
+.opc-section-title {
+    font-family: var(--studio-font-display);
+    font-size: 24px;
+    font-weight: 400;
+}
+
+/* step numbers as quiet outlined circles */
+.opc-main > .opc-section > .opc-section-title:before {
+    border: 1px solid var(--studio-heading);
+    background-color: transparent;
+    font-family: var(--studio-font-text);
+    font-weight: 500;
+    color: var(--studio-heading);
+}
+
+.opc-aside .opc-section {
+    border: 0;
+    border-radius: var(--studio-radius);
+    background-color: var(--studio-soft);
+    padding: var(--studio-space-5);
+}
+
+.opc-confirm-button {
+    min-height: 56px;
+    background-color: var(--studio-heading);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+
+.opc-confirm-button:hover:not([disabled]) {
+    background-color: var(--studio-primary);
+}

@@ -1,0 +1,107 @@
+@model FooterModel
+
+@using Nop.Core
+@using Nop.Core.Domain.Tax
+
+@inject IWorkContext workContext
+
+<div class="footer">
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = "footer_top", additionalData = Model })
+    <div class="footer-upper">
+        <img src="/images/uploaded/datastore/logo/Kongerslev-fasteners-aps_1000.jpeg"
+             alt="Bolte.dk - En del af Kongerslev Fasteners ApS"
+             title="Bolte.dk - En del af Kongerslev Fasteners ApS"
+             width="400"
+             height="200"
+             loading="lazy" />
+        <hr />
+        <div class="icon-description">
+            <h3 style="margin: 15px 0px;">KONGERSLEV FASTENERS ApS<br> CVR: 33144458</h3>
+            <p style="font-size: 15px;">
+                Bolte.dk<br>
+                H. E. Bluhmes vej 1<br>
+                6700 Esbjerg<br>
+                <a href="mailto:info@bolte.dk">info@bolte.dk</a><br>
+                +45 7515 4999
+            </p>
+        </div>
+    </div>
+    <div class="footer-middle">
+        <div class="footer-block">
+            <div class="title">
+                <strong>Information</strong>
+            </div>
+            <ul class="list">
+                <li><a href="@Url.RouteUrl("Sitemap")">@T("Sitemap")</a></li>
+                <li><a href="@Url.RouteUrl("Blog")">Teknisk Information</a></li>
+                <li><a href="@Url.RouteUrl("TopicDetails", new { SeName = "certifikater" })">CERTIFIKATER</a></li>
+                <li><a href="@Url.RouteUrl("TopicDetails", new { SeName = "din-iso-en-oversigt" })">DIN -ISO-EN-OVERSIGT</a></li>
+                <li><a href="@Url.RouteUrl("TopicDetails", new { SeName = "non-standard" })">NON STANDARD</a></li>
+                <li><a href="@Url.RouteUrl("TopicDetails", new { SeName = "skive-stoerrelser" })">Find den rigtige skive</a></li>
+                <li><a href="@Url.RouteUrl("TopicDetails", new { SeName = "privacy-notice" })">GDPR - Persondata</a></li>
+            </ul>
+        </div>
+        <div class="footer-block">
+            <div class="title">
+                <strong>Min konto</strong>
+            </div>
+            <ul class="list">
+                <li><a href="@Url.RouteUrl("CustomerInfo")">@T("Account.MyAccount")</a></li>
+                <li><a href="@Url.RouteUrl("CustomerOrders")">@T("Account.CustomerOrders")</a></li>
+                <li><a href="@Url.RouteUrl("CustomerAddresses")">@T("Account.CustomerAddresses")</a></li>
+                <li><a href="@Url.RouteUrl("RecentlyViewedProducts")">@T("Products.RecentlyViewedProducts")</a></li>
+            </ul>
+        </div>
+        <div class="footer-block">
+            <div class="title">
+                <strong>Kundeservice</strong>
+            </div>
+            <ul class="list">
+                <li><a href="@Url.RouteUrl("ShoppingCart")">@T("ShoppingCart")</a></li>
+                <li><a href="@Url.RouteUrl("TopicDetails", new { SeName = "handelsbetingelser" })">Handelsbetingelser</a></li>
+                <li><a href="@Url.RouteUrl("TopicDetails", new { SeName = "om-boltedk" })">Om bolte.dk</a></li>
+                <li><a href="@Url.RouteUrl("TopicDetails", new { SeName = "faq" })">Priser - FAQ</a></li>
+                <li><a href="@Url.RouteUrl("ContactUs")">Kontakt os</a></li>
+            </ul>
+        </div>
+        <div class="socials-and-payments">
+        </div>
+    </div>
+    <div class="footer-lower">
+        @if (!Model.HidePoweredByNopCommerce)
+        {
+            <div class="footer-powered-by">
+                Powered by <a href="@(OfficialSite.Main)" target="_blank" @(Model.IsHomePage ? string.Empty : "rel=nofollow")>nopCommerce</a>
+            </div>
+        }
+        <div class="footer-disclaimer">
+            @T("Content.CopyrightNotice", DateTime.Now.Year, Model.StoreName)
+        </div>
+        @if (Model.DisplayTaxShippingInfoFooter)
+        {
+            var inclTax = await workContext.GetTaxDisplayTypeAsync() == TaxDisplayType.IncludingTax;
+            <div class="footer-tax-shipping">
+                @T(inclTax ? "Footer.TaxShipping.InclTax" : "Footer.TaxShipping.ExclTax", await NopUrl.RouteTopicUrlAsync("shippinginfo"))
+            </div>
+        }
+        @await Component.InvokeAsync(typeof(StoreThemeSelectorViewComponent))
+    </div>
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.Footer, additionalData = Model })
+</div>
+
+<script asp-location="Footer">
+    $(function() {
+        $('.footer-block .title').on('click', function () {
+            var e = window, a = 'inner';
+            if (!('innerWidth' in window)) {
+                a = 'client';
+                e = document.documentElement || document.body;
+            }
+            var result = { width: e[a + 'Width'], height: e[a + 'Height'] };
+            if (result.width < 1001) {
+                $(this).siblings('.list').slideToggle('slow');
+                $(this).toggleClass('open');
+            }
+        });
+    });
+</script>

@@ -1,0 +1,44 @@
+@model Nop.Web.Models.Checkout.CheckoutShippingMethodModel
+@using Nop.Web.Framework.Infrastructure
+
+<h2 class="opc-section-title">@T("Checkout.ShippingMethod")</h2>
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutShippingMethodTop, additionalData = Model })
+
+<div class="opc-section-body">
+    @if (Model.ShippingMethods.Any())
+    {
+        <ul class="opc-method-list">
+            @for (var i = 0; i < Model.ShippingMethods.Count; i++)
+            {
+                var method = Model.ShippingMethods[i];
+                @*the ___ separator is the format the core controller parses, so it is kept exactly*@
+                var value = $"{method.Name}___{method.ShippingRateComputationMethodSystemName}";
+                <li class="opc-method">
+                    <input type="radio" name="shippingoption" id="shippingoption_@i" value="@value" checked="@method.Selected" />
+                    <label for="shippingoption_@i">@method.Name (@method.Fee)</label>
+                    @if (!string.IsNullOrEmpty(method.Description))
+                    {
+                        <div class="opc-method-description">@Html.Raw(method.Description)</div>
+                    }
+                </li>
+            }
+        </ul>
+    }
+    else
+    {
+        <div class="opc-message-error">@T("Plugins.Nop2doit.OnePageCheckout.Public.NoShippingMethodAvailable")</div>
+    }
+
+    @foreach (var warning in Model.Warnings)
+    {
+        <div class="opc-message-error">@warning</div>
+    }
+
+    @if (Model.NotifyCustomerAboutShippingFromMultipleLocations)
+    {
+        <div class="opc-message-info">@T("Checkout.ShippingMethod.ShippingFromMultipleLocations")</div>
+    }
+</div>
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutShippingMethodBottom, additionalData = Model })

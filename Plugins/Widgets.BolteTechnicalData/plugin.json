@@ -1,0 +1,11 @@
+{
+  "Group": "KONGERSLEV FASTENERS ApS",
+  "FriendlyName": "BolteTechnicalData",
+  "SystemName": "Widgets.BolteTechnicalData",
+  "Version": "5.00",
+  "SupportedVersions": [ "5.00" ],
+  "Author": "KONGERSLEV FASTENERS ApS",
+  "DisplayOrder": 1,
+  "FileName": "Nop.Kfa.Plugin.BolteTechnicalData.dll",
+  "Description": ""
+}

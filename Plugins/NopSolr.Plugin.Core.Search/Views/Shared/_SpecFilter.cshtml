@@ -1,0 +1,235 @@
+﻿@model NopSolr.Plugin.Core.Model.NopSolrCataLogFilter
+
+@{
+    Layout = "";
+}
+
+<div class="selected-specs">
+    <div class="selected-specs-heading">Selected Specifications:
+        <button class="clear-all-btn">Clear All</button>
+    </div>
+    <ul class="selected-specs-list"></ul>
+</div>
+
+<div class="product-filter product-spec-filter">
+    <div class="filter-title">
+        <strong>@T("Filtering.SpecificationFilter")</strong>
+    </div>
+    <div class="filter-content">
+        @foreach (var attr in Model.SpecificationFilterModel.Attributes)
+        {
+            <ul class="group product-spec-group @(attr.Values.Any(x => !string.IsNullOrEmpty(x.ColorSquaresRgb)) ? "product-spec-color" : null )">
+                <li class="name">
+                    <strong>@attr.Name</strong>
+
+                    <button class="toggle-button" onclick="toggleGroup(this)">
+                        <span class="toggle-icon">
+                            <!-- Default to the "up" SVG icon -->
+                            <svg class="up-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd" d="M14.5 9.5a.5.5 0 0 1-.5.5H2a.5.5 0 0 1-.4-.8l6-7a.5.5 0 0 1 .8 0l6 7a.5.5 0 0 1 .1.3z" />
+                            </svg>
+                            <!-- "Down" SVG icon, initially hidden -->
+                            <svg class="down-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="display: none;">
+                                <path fill-rule="evenodd" d="M1.5 6.5a.5.5 0 0 1 .5-.5h12a.5.5 0 0 1 .4.8l-6 7a.5.5 0 0 1-.8 0l-6-7a.5.5 0 0 1-.1-.3z" />
+                            </svg>
+                        </span>
+                    </button>
+                </li>
+                @foreach (var value in attr.Values)
+                {
+                    <li class="item @(!string.IsNullOrEmpty(value.ColorSquaresRgb) ? "color-item" : null)">
+                        <input id="attribute-option-@value.Id" type="checkbox" data-option-id="@value.Id" checked="@value.Selected" />
+                        @if (string.IsNullOrEmpty(value.ColorSquaresRgb))
+                        {
+                            <label for="attribute-option-@value.Id">
+                                <span class="bsf-name">@value.Name</span><span class="bsf-count">(<span id="attribute-option-@value.Id-count"></span>)</span>
+                            </label>
+                        }
+                        else
+                        {
+                            <label for="attribute-option-@value.Id" class="attribute-squares color-squares">
+                                <span class="attribute-square" style="background-color: @(value.ColorSquaresRgb);"></span>
+                                @value.Name
+                            </label>
+                        }
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+</div>
+
+
+<div style="display:none">
+    <div id="SolrSpecOptions">
+        @foreach (var row in Model.SolrSpecOptionsSelected)
+        {
+            string SpecIdClass = $"solrSpecOption{row.SpecificationAttributeOptionId}";
+            <div id="@SpecIdClass" data-id="@row.SpecificationAttributeOptionId" data-count="@row.Count"></div>
+        }
+    </div>
+</div>
+
+
+<script asp-location="Footer">
+    function toggleGroup(button) {
+        const group = button.closest('.product-spec-group');
+        const items = group.querySelectorAll('.item');
+
+        // Determine if items are visible
+        const isVisible = Array.from(items).some(item => item.style.display !== 'none');
+
+        // Toggle visibility of items
+        items.forEach(item => {
+            item.style.display = isVisible ? 'none' : '';
+        });
+
+        // Keep .bsf-collapsed in sync with item visibility so the scrollable
+        // max-height (defined in filter.css for ul.product-spec-group) is
+        // restored when the group is expanded. Without this, expanding a
+        // group that started collapsed leaves overflow:visible active and
+        // the scrollbar never appears.
+        group.classList.toggle('bsf-collapsed', isVisible);
+
+        // Toggle SVG icons
+        const upIcon = button.querySelector('.up-icon');
+        const downIcon = button.querySelector('.down-icon');
+        upIcon.style.display = isVisible ? 'none' : '';
+        downIcon.style.display = isVisible ? '' : 'none';
+    }
+</script>
+
+
+
+<script asp-location="Footer">
+    $(document).ready(function () {
+        SolrCatalogProducts.updateSidebar("SolrSpecOptions");
+    });
+</script>
+
+
+
+<script asp-location="Footer">
+    $(document).ready(function () {
+        // Scope every selector to #solrSidebarFilter so we don't pick up the
+        // stock NopCommerce _FilterSpecsBox (which also renders inputs with
+        // matching id="attribute-option-{Id}" and data-option-id, leading
+        // to duplicated entries in the engaged-filters list and duplicated
+        // URL params on submit).
+        var $solrFilter = $('#solrSidebarFilter');
+
+        function updateSelectedSpecs() {
+            const selectedSpecsList = $solrFilter.find(".selected-specs-list");
+            selectedSpecsList.empty(); // Clear the current list
+
+            // Iterate through each group inside the Solr filter only
+            $solrFilter.find(".product-spec-group").each(function () {
+                const group = $(this);
+                const groupName = group.find(".name strong").text().trim();
+
+                // Find checked checkboxes in this group
+                const selectedItems = group.find("input[type='checkbox']:checked");
+
+                if (selectedItems.length > 0) {
+                    // Create a group section in the selected specs list
+                    const groupSection = $(`<li class="group-title"><strong>${groupName}</strong><ul class="group-items"></ul></li>`);
+                    const groupItems = groupSection.find(".group-items");
+
+                    // Add selected items to the group
+                    selectedItems.each(function () {
+                        const checkbox = $(this);
+                        const label = checkbox.next("label").text().replace(/\(\d+\)/g, "").trim();;
+                        const optionId = checkbox.attr("id");
+
+                        groupItems.append(
+                            `<li data-option-id="${optionId}">
+                      ${label} <span class="remove-spec">×</span>
+                    </li>`
+                        );
+                    });
+
+                    // Append the group to the selected specs list
+                    selectedSpecsList.append(groupSection);
+                }
+            });
+
+            // Show or hide the selected specs container
+            if (selectedSpecsList.children().length > 0) {
+                $solrFilter.find(".selected-specs").show();
+            } else {
+                $solrFilter.find(".selected-specs").hide();
+            }
+        }
+
+        // Event listener for clearing all selected specs
+        $solrFilter.find(".clear-all-btn").on("click", function () {
+            // Uncheck all associated checkboxes inside the Solr filter
+            $solrFilter.find(".selected-specs-list li").each(function () {
+                const optionId = $(this).data("option-id");
+                $solrFilter.find("#" + optionId).prop("checked", false);
+            });
+
+            // Clear the selected specs list
+            $solrFilter.find(".selected-specs-list").empty();
+
+            // Update the selected specs
+            updateSelectedSpecs();
+            SolrCatalogProducts.getProducts();
+        });
+
+        // Event listener for removing a selected spec
+        $solrFilter.on("click", ".selected-specs-list .remove-spec", function () {
+            const parentLi = $(this).closest("li");
+            const optionId = parentLi.data("option-id");
+
+            // Uncheck the associated checkbox inside the Solr filter
+            $solrFilter.find("#" + optionId).prop("checked", false);
+
+            // Remove the selected spec from the list
+            parentLi.remove();
+
+            // Update the selected specs
+            updateSelectedSpecs();
+            SolrCatalogProducts.getProducts();
+        });
+
+
+        // Delay to ensure this script runs after the old script
+        setTimeout(function () {
+
+            // Only the Solr filter's option inputs — the stock _FilterSpecsBox
+            // also renders [data-option-id] inputs with duplicate IDs.
+            var $optionEls = $solrFilter.find('[data-option-id]');
+
+            // Unbind ALL 'change' event listeners from elements with data-option-id
+            $optionEls.off('change');
+
+            // Bind your custom event handler
+            $optionEls.on('change', function () {
+                updateSelectedSpecs();
+                SolrCatalogProducts.getProducts();
+                SolrCatalogProducts.slideToProductGrid();
+            });
+
+            // Unbind the 'before' event for CatalogProducts and bind it to SolrCatalogProducts
+            $(CatalogProducts).off('before');
+            $(SolrCatalogProducts).on('before', function (e) {
+                var selectedOptions = $.map($optionEls, function (el) {
+                    var $optionEl = $(el);
+                    if ($optionEl.is(':checked')) return $optionEl.data('option-id');
+                    return null;
+                });
+
+                if (selectedOptions && selectedOptions.length > 0) {
+                    e.payload.urlBuilder
+                        .addParameter('specs', selectedOptions.join(','));
+
+
+                }
+            });
+
+            // Initialize the selected specs section on page load
+            updateSelectedSpecs();
+        }, 500); // Set to 0ms to ensure the DOM and all previous scripts have loaded
+    });
+</script>

@@ -1,0 +1,11 @@
+{
+  "Group": "KONGERSLEV FASTENERS ApS",
+  "FriendlyName": "KFA ERP Sync",
+  "SystemName": "plugin.kfa.erpsync",
+  "Version": "1.2.2",
+  "SupportedVersions": [ "5.00" ],
+  "Author": "KONGERSLEV FASTENERS ApS",
+  "DisplayOrder": 1,
+  "FileName": "Nop.Kfa.Plugin.ErpSync.dll",
+  "Description": "Trigger ERP sync for products and orders from the admin UI, and call ERP API endpoints on a schedule"
+}

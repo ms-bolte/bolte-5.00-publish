@@ -1,0 +1,156 @@
+@model CategoryNavigationModel
+
+@functions {
+    bool BreadCrumbContainsCurrentCategoryId(CategorySimpleModel category)
+    {
+        if (Model.CurrentCategoryId == 0)
+            return false;
+
+        if (category.Id == Model.CurrentCategoryId)
+            return true;
+
+        foreach (var subCategory in category.SubCategories)
+        {
+            if (BreadCrumbContainsCurrentCategoryId(subCategory))
+                return true;
+        }
+
+        return false;
+    }
+
+    async Task CategoryLine(CategoryNavigationModel.CategoryLineModel lineModel, int level = 0)
+    {
+        var hasChildren = lineModel.Category.SubCategories.Count > 0;
+
+        var isOpen = lineModel.Category.Id == lineModel.CurrentCategoryId ||
+                     lineModel.Category.SubCategories.Count(BreadCrumbContainsCurrentCategoryId) > 0;
+
+        var isCurrent = lineModel.Category.Id == lineModel.CurrentCategoryId;
+
+        var liClass = $"bolte-catnav-item bolte-catnav-level-{level}";
+
+        if (isOpen)
+            liClass += " bolte-catnav-open";
+
+        if (isCurrent)
+            liClass += " bolte-catnav-current";
+
+        <li class="@liClass">
+            <a class="bolte-catnav-link" href="@Url.RouteUrl("Category", new { SeName = lineModel.Category.SeName })">
+                <span class="bolte-catnav-name">
+                    @lineModel.Category.Name
+
+                    @if (lineModel.Category.NumberOfProducts.HasValue)
+                    {
+                        <span class="bolte-catnav-count">
+                            @T("Categories.TotalProducts", lineModel.Category.NumberOfProducts.Value)
+                        </span>
+                    }
+                </span>
+
+                @if (hasChildren)
+                {
+                    <span class="bolte-catnav-arrow">›</span>
+                }
+            </a>
+
+            @if (isOpen && hasChildren)
+            {
+                <ul class="bolte-catnav-sublist">
+                    @foreach (var subCategory in lineModel.Category.SubCategories)
+                    {
+                        var categoryLineModel = new CategoryNavigationModel.CategoryLineModel
+                        {
+                            CurrentCategoryId = lineModel.CurrentCategoryId,
+                            Category = subCategory
+                        };
+
+                        await CategoryLine(categoryLineModel, level + 1);
+                    }
+                </ul>
+            }
+        </li>
+    }
+}
+
+@if (Model.Categories.Count > 0)
+{
+    <div class="bolte-catnav">
+        <div class="bolte-catnav-title">
+            <strong>@T("Categories")</strong>
+        </div>
+
+        <div class="bolte-catnav-box">
+            <ul class="bolte-catnav-list">
+                @foreach (var category in Model.Categories)
+                {
+                    var categoryLineModel = new CategoryNavigationModel.CategoryLineModel
+                    {
+                        CurrentCategoryId = Model.CurrentCategoryId,
+                        Category = category
+                    };
+
+                    await CategoryLine(categoryLineModel);
+                }
+            </ul>
+        </div>
+    </div>
+}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const nav = document.querySelector(".bolte-catnav");
+
+    if (!nav) return;
+
+    nav.addEventListener("click", function (e) {
+        const arrow = e.target.closest(".bolte-catnav-arrow");
+
+        if (!arrow) return;
+
+        const item = arrow.closest(".bolte-catnav-item");
+        if (!item) return;
+
+        const sublist = item.querySelector(":scope > .bolte-catnav-sublist");
+        if (!sublist) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+
+        const parentList = item.parentElement;
+        const siblingItems = parentList.querySelectorAll(":scope > .bolte-catnav-item");
+
+        siblingItems.forEach(function (sibling) {
+            if (sibling !== item) {
+                sibling.classList.remove("bolte-catnav-js-open");
+
+                const siblingSublist = sibling.querySelector(":scope > .bolte-catnav-sublist");
+                if (siblingSublist) {
+                    siblingSublist.style.display = "none";
+                }
+            }
+        });
+
+        const isOpen = item.classList.contains("bolte-catnav-js-open");
+
+        if (isOpen) {
+            item.classList.remove("bolte-catnav-js-open");
+            sublist.style.display = "none";
+        } else {
+            item.classList.add("bolte-catnav-js-open");
+            sublist.style.display = "block";
+        }
+    });
+
+    nav.querySelectorAll(".bolte-catnav-open").forEach(function (item) {
+        item.classList.add("bolte-catnav-js-open");
+
+        const sublist = item.querySelector(":scope > .bolte-catnav-sublist");
+        if (sublist) {
+            sublist.style.display = "block";
+        }
+    });
+
+});
+</script>

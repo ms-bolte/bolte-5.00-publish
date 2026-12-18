@@ -1,0 +1,78 @@
+@model ProductDetailsModel
+@using System.Globalization
+@using System.Linq
+@using System.Text.RegularExpressions
+
+@{
+    var prisPrStk = Convert.ToDecimal(Model.ProductPrice.PriceValue);
+    var antalIKasse = Convert.ToDecimal(Model.AddToCart.EnteredQuantity);
+    var prisPrKasse = prisPrStk * antalIKasse;
+    var schemaPrice = prisPrKasse.ToString("0.00", CultureInfo.InvariantCulture);
+
+    var specs = Model.ProductSpecificationModel.Groups
+        .SelectMany(g => g.Attributes)
+        .Where(a => a.Values.Any())
+        .Select(a => new
+        {
+            Name = a.Name,
+            Value = string.Join(", ", a.Values.Select(v => Regex.Replace(v.ValueRaw ?? "", "<.*?>", "").Trim()))
+        })
+        .Where(x => !string.IsNullOrWhiteSpace(x.Name) && !string.IsNullOrWhiteSpace(x.Value))
+        .ToList();
+}
+
+<script type="application/ld+json">
+{
+  "@@context":"https://schema.org",
+  "@@type":"Product",
+  "name":"@Html.Raw(Model.Name)",
+  "sku":"@Model.Sku",
+  "gtin13":"@Model.Gtin",
+  "description":"@Html.Raw((Model.MetaDescription ?? Model.ShortDescription ?? Model.Name).Replace("\"", "'"))",
+  "image":"@Model.DefaultPictureModel.ImageUrl",
+  "brand":{
+    "@@type":"Brand",
+    "name":"bolte.dk"
+  },
+  "additionalProperty":[
+    @for (var i = 0; i < specs.Count; i++)
+    {
+        var spec = specs[i];
+        <text>{
+      "@@type":"PropertyValue",
+      "name":"@Html.Raw(spec.Name.Replace("\"", "'"))",
+      "value":"@Html.Raw(spec.Value.Replace("\"", "'"))"
+    }@(i < specs.Count - 1 ? "," : "")</text>
+    }
+  ],
+  "offers":{
+    "@@type":"Offer",
+    "priceCurrency":"DKK",
+    "price":"@schemaPrice",
+    "availability":"https://schema.org/InStock",
+    "itemCondition":"https://schema.org/NewCondition",
+    "shippingDetails":{
+      "@@type":"OfferShippingDetails",
+      "shippingDestination":{
+        "@@type":"DefinedRegion",
+        "addressCountry":"DK"
+      },
+      "deliveryTime":{
+        "@@type":"ShippingDeliveryTime",
+        "handlingTime":{
+          "@@type":"QuantitativeValue",
+          "minValue":0,
+          "maxValue":1,
+          "unitCode":"DAY"
+        },
+        "transitTime":{
+          "@@type":"QuantitativeValue",
+          "minValue":1,
+          "maxValue":3,
+          "unitCode":"DAY"
+        }
+      }
+    }
+  }
+}
+</script>

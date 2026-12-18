@@ -1,0 +1,47 @@
+@model Nop.Web.Models.Checkout.CheckoutShippingAddressModel
+@using Nop.Web.Framework.Infrastructure
+@inject OnePageCheckoutSettings onePageCheckoutSettings
+@*
+    Bolte skin: the old SevenSpikes Bolte ShippingAddress.cshtml markup around the plugin's own fields
+    and hooks, which are unchanged from the base view.
+*@
+
+<div class="section-title title">
+    <strong>@T("Checkout.ShippingAddress")</strong>
+</div>
+
+<div class="section-body">
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutShippingAddressTop, additionalData = Model })
+
+    @if (Model.ExistingAddresses.Any())
+    {
+        var existingAddressSelected = Model.ShippingNewAddress.Id > 0;
+        <div class="choose-address" hidden="@onePageCheckoutSettings.HideAddressSelectionDropdown">
+            <select name="shipping_address_id" id="shipping_address_id" data-opc-address-select="shipping" aria-label="@T("Checkout.SelectShippingAddress")">
+                @foreach (var address in Model.ExistingAddresses)
+                {
+                    <option value="@address.Id" selected="@(address.Id == Model.ShippingNewAddress.Id)">
+                        @address.FirstName @address.LastName, @address.Address1, @address.City
+                    </option>
+                }
+                <option value="" selected="@(!existingAddressSelected)">@T("Checkout.NewAddress")</option>
+            </select>
+            <button type="button" id="edit-shipping-address-button" class="address-action"
+                    data-opc-edit-address hidden="@(!existingAddressSelected)">@T("Common.Edit")</button>
+            <button type="button" id="delete-shipping-address-button" class="address-action"
+                    data-opc-delete-address hidden="@(!existingAddressSelected)">@T("Common.Delete")</button>
+        </div>
+    }
+
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutShippingAddressMiddle, additionalData = Model })
+
+    <div class="form-fields" id="shipping-new-address-form">
+        @{
+            var shippingAddressViewData = new ViewDataDictionary(ViewData);
+            shippingAddressViewData.TemplateInfo.HtmlFieldPrefix = "ShippingNewAddress";
+        }
+        @await Html.PartialAsync("_CreateOrUpdateAddress", Model.ShippingNewAddress, shippingAddressViewData)
+    </div>
+
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutShippingAddressBottom, additionalData = Model })
+</div>

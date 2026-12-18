@@ -1,0 +1,275 @@
+@model OnePageCheckoutPageModel
+@using System.Globalization
+@using Nop.Core.Domain.Catalog
+@using Nop.Core.Domain.Orders
+@using Nop.Web.Framework.Infrastructure
+@inject ShoppingCartSettings shoppingCartSettings
+@*
+    Bolte skin: the old SevenSpikes Bolte OrderSummary.cshtml cart (.checkout-cart / .checkout-cart-item
+    with __media, __main and __side), rendered server side instead of by Angular. Styled by the site
+    theme's custom.css. The Bolte-only line data (QuantityPrColli, TotalWeight, CertificateRequested,
+    Cert32Requested, MpiTestRequested, BatchEngravingRequested, CertificateFee) comes from
+    Nop.Web/Customization/Factories/ShoppingCartModelFactory.cs.
+
+    Plugin hooks kept: data-opc-delete-cart-item, data-opc-quantity-select, data-opc-quantity-value,
+    data-opc-increase-quantity / data-opc-decrease-quantity. bolte.js steps the quantity by a whole box
+    (data-colli), as the old checkout did, and saves the documentation options (data-flag).
+    The section title and the totals live in Index.cshtml / _OrderTotals.cshtml.
+*@
+@{
+    var danish = CultureInfo.GetCultureInfo("da-DK");
+    string Kr(decimal value) => value.ToString("N2", danish) + " kr.";
+}
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OrderSummaryContentBefore, additionalData = Model.Cart })
+
+<div class="checkout-cart">
+    @foreach (var item in Model.Cart.Items)
+    {
+        var productUrl = await NopUrl.RouteGenericUrlAsync<Product>(new { SeName = item.ProductSeName });
+        var colli = item.QuantityPrColli > 0 ? item.QuantityPrColli : 1;
+        var boxes = (decimal)item.Quantity / colli;
+        var documentationOpen = item.CertificateRequested || item.Cert32Requested || item.MpiTestRequested || item.BatchEngravingRequested;
+
+        <div class="checkout-cart-item@(item.Warnings.Count > 0 ? " footable-detail-show" : "")" data-productid="@item.ProductId">
+
+            <div class="checkout-cart-item__media">
+                @if (!item.DisableRemoval)
+                {
+                    <button type="button"
+                            class="remove-product"
+                            data-opc-delete-cart-item="@item.Id"
+                            aria-label="@T("Plugins.Nop2doit.OnePageCheckout.Public.DeleteCartItem")">
+                        <i class="bi bi-trash" aria-hidden="true"></i>
+                    </button>
+                }
+
+                @if (Model.Cart.ShowProductImages)
+                {
+                    <img alt="@item.Picture.AlternateText" src="@item.Picture.ImageUrl" title="@item.Picture.Title" loading="lazy" />
+                }
+            </div>
+
+            <div class="checkout-cart-item__main">
+                <a href="@productUrl" class="product-name checkout-productname">@item.ProductName</a>
+
+                <div class="checkout-sku">
+                    <i class="bi bi-upc-scan" aria-hidden="true"></i>
+                    <span class="sku-label">VARENUMMER:</span>
+                    <span class="sku-value">@item.Sku</span>
+                </div>
+
+                <div class="cart-price-boxes">
+                    <div class="cart-price-box">
+                        <div class="box-title"><i class="bi bi-box-seam" aria-hidden="true"></i> Antal i kasse</div>
+                        <div class="box-value">@item.QuantityPrColli Stk.</div>
+                    </div>
+                    <div class="cart-price-box">
+                        <div class="box-title"><i class="bi bi-boxes" aria-hidden="true"></i> Pris pr. 100 stk</div>
+                        <div class="box-value">@Kr(item.UnitPriceValue * 100)</div>
+                    </div>
+                    <div class="cart-price-box">
+                        <div class="box-title"><i class="bi bi-stack" aria-hidden="true"></i> Pris pr. kasse</div>
+                        <div class="box-value">@Kr(item.UnitPriceValue * item.QuantityPrColli)</div>
+                    </div>
+                    <div class="cart-price-box">
+                        <div class="box-title"><i class="bi bi-nut" aria-hidden="true"></i> Pris pr. 1 stk</div>
+                        <div class="box-value">@item.UnitPriceValue.ToString("0.####", danish) kr.</div>
+                    </div>
+                </div>
+
+                <p class="box-note-remark">
+                    Bemærk denne vare sælges kun i minimum antal på @item.QuantityPrColli stk.
+                    <br>
+                    Priser ekskl. moms
+                </p>
+
+                @* DOKUMENTATIONSPAKKE - the open/closed state is client side only (bolte.js keeps it
+                   across section refreshes); each addon checkbox is saved per line by bolte.js *@
+                <label class="certificate-option">
+                    <input type="checkbox" data-documentation-toggle="@item.Id" checked="@documentationOpen" />
+                    <span class="certificate-box">
+                        <i class="certificate-icon bi @(documentationOpen ? "bi-folder-check" : "bi-folder")" aria-hidden="true"></i>
+                        <span class="certificate-text">
+                            <strong>Documentation &amp; Traceability</strong>
+                            <small>Vælg certifikater, test og ekstra sporbarhed til denne forespørgsel</small>
+                            <small>Pris og leveringstid oplyses i tilbuddet</small>
+                        </span>
+                        <i class="bi certificate-arrow @(documentationOpen ? "bi-chevron-up" : "bi-chevron-down")" aria-hidden="true"></i>
+                    </span>
+                </label>
+
+                <div class="certificate-addons" hidden="@(!documentationOpen)">
+                    Valgfrit tillæg
+                    <label class="addon-option">
+                        <input type="checkbox" data-sci-id="@item.Id" data-flag="cert31" checked="@item.CertificateRequested" />
+                        <span class="addon-check"><i class="bi @(item.CertificateRequested ? "bi-check-square-fill" : "bi-square")" aria-hidden="true"></i></span>
+                        <span class="addon-text">
+                            <strong>3.1 Certifikat</strong>
+                            <small>EN 10204 materialecertifikat fra producent</small>
+                            <small>Priser fra 100 kr pr. 3.1 certifikat</small>
+                        </span>
+                    </label>
+
+                    <label class="addon-option">
+                        <input type="checkbox" data-sci-id="@item.Id" data-flag="cert32" checked="@item.Cert32Requested" />
+                        <span class="addon-check"><i class="bi @(item.Cert32Requested ? "bi-check-square-fill" : "bi-square")" aria-hidden="true"></i></span>
+                        <span class="addon-text">
+                            <strong>3.2 Certifikat</strong>
+                            <small>Tredjeparts verificeret materialecertifikat, f.eks. DNV/TÜV</small>
+                            <small>Forvent minimum 6-8 ugers leveringstid. Pris oplyses i tilbuddet</small>
+                        </span>
+                    </label>
+
+                    <label class="addon-option">
+                        <input type="checkbox" data-sci-id="@item.Id" data-flag="mpi" checked="@item.MpiTestRequested" />
+                        <span class="addon-check"><i class="bi @(item.MpiTestRequested ? "bi-check-square-fill" : "bi-square")" aria-hidden="true"></i></span>
+                        <span class="addon-text">
+                            <strong>MT / MPI Test</strong>
+                            <small>Magnetisk revne- og overfladekontrol</small>
+                            <small>Pris og leveringstid oplyses i tilbuddet</small>
+                        </span>
+                    </label>
+
+                    <label class="addon-option">
+                        <input type="checkbox" data-sci-id="@item.Id" data-flag="traceability" checked="@item.BatchEngravingRequested" />
+                        <span class="addon-check"><i class="bi @(item.BatchEngravingRequested ? "bi-check-square-fill" : "bi-square")" aria-hidden="true"></i></span>
+                        <span class="addon-text">
+                            <strong>Fuld sporbarhed</strong>
+                            <small>Full traceability / fuld sporbarhed på emnet</small>
+                            <small>Mulighed og pris oplyses i tilbuddet</small>
+                        </span>
+                    </label>
+                </div>
+
+                @if (!string.IsNullOrEmpty(item.AttributeInfo))
+                {
+                    <div class="attributes">@Html.Raw(item.AttributeInfo)</div>
+                }
+                @if (!string.IsNullOrEmpty(item.RecurringInfo))
+                {
+                    <div class="recurring-info">@Html.Raw(item.RecurringInfo)</div>
+                }
+                @if (!string.IsNullOrEmpty(item.RentalInfo))
+                {
+                    <div class="rental-info">@Html.Raw(item.RentalInfo)</div>
+                }
+
+                @if (item.Warnings.Count > 0)
+                {
+                    <div class="message-error">
+                        <ul>
+                            @foreach (var warning in item.Warnings)
+                            {
+                                <li>@Html.Raw(warning)</li>
+                            }
+                        </ul>
+                    </div>
+                }
+            </div>
+
+            <div class="checkout-cart-item__side">
+                <div class="cart-colli-summary">
+                    <div class="colli-line colli-boxes">
+                        <i class="bi bi-box-seam" aria-hidden="true"></i>
+                        <strong>@boxes.ToString("0.##", danish) kasse(r)</strong>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(item.TotalWeight))
+                    {
+                        <div class="colli-line colli-boxes">
+                            <i class="bi bi-truck" aria-hidden="true"></i>
+                            <span>Vægt: @item.TotalWeight</span>
+                        </div>
+                    }
+
+                    <div class="colli-line colli-total">
+                        <i class="bi bi-box2" aria-hidden="true"></i>
+                        <span>@item.Quantity.ToString("N0", danish) stk i alt</span>
+                    </div>
+                </div>
+
+                @if (!shoppingCartSettings.AllowCartItemEditing)
+                {
+                    <span class="product-quantity">@item.Quantity</span>
+                }
+                else if (item.AllowedQuantities.Any())
+                {
+                    <select class="qty-dropdown" data-opc-quantity-select="@item.Id" aria-label="@T("ShoppingCart.Quantity")">
+                        @foreach (var qty in item.AllowedQuantities)
+                        {
+                            <option value="@qty.Value" selected="@qty.Selected">@qty.Text</option>
+                        }
+                    </select>
+                }
+                else
+                {
+                    <div class="input-group">
+                        <span class="input-group-btn">
+                            <button type="button"
+                                    class="btn btn-default"
+                                    data-opc-decrease-quantity="@item.Id"
+                                    data-colli="@colli"
+                                    aria-label="@T("Plugins.Nop2doit.OnePageCheckout.Public.DecreaseCartItemQuantity")"
+                                    disabled="@(item.Quantity <= colli)">
+                                <i class="fa fa-minus" aria-hidden="true"></i>
+                            </button>
+                        </span>
+                        <input autocomplete="off"
+                               readonly
+                               type="number"
+                               class="qty-input form-control"
+                               data-opc-quantity-value="@item.Id"
+                               value="@item.Quantity"
+                               aria-label="@T("ShoppingCart.Quantity")" />
+                        <span class="input-group-btn">
+                            <button type="button"
+                                    class="btn btn-default"
+                                    data-opc-increase-quantity="@item.Id"
+                                    data-colli="@colli"
+                                    aria-label="@T("Plugins.Nop2doit.OnePageCheckout.Public.IncreaseCartItemQuantity")">
+                                <i class="fa fa-plus" aria-hidden="true"></i>
+                            </button>
+                        </span>
+                    </div>
+                }
+
+                <div class="checkout-item-subtotal">
+                    <span>Estimeret varepris</span>
+                    <strong>@item.SubTotal</strong>
+                </div>
+
+                @if (item.CertificateRequested)
+                {
+                    <div class="checkout-item-fee">
+                        <span><i class="certificate-icon bi bi-file-earmark-check-fill" aria-hidden="true"></i> Tillæg for 3.1 certifikat</span>
+                        <strong>+ @item.CertificateFee</strong>
+                    </div>
+                }
+                @if (item.Cert32Requested)
+                {
+                    <div class="checkout-item-fee">
+                        <span><i class="certificate-icon bi bi-file-earmark-check-fill" aria-hidden="true"></i> Tillæg for 3.2 certifikat</span>
+                        <strong>Forespurgt</strong>
+                    </div>
+                }
+                @if (item.MpiTestRequested)
+                {
+                    <div class="checkout-item-fee">
+                        <span><i class="certificate-icon bi bi-search" aria-hidden="true"></i> MT / MPI Test</span>
+                        <strong>Forespurgt</strong>
+                    </div>
+                }
+                @if (item.BatchEngravingRequested)
+                {
+                    <div class="checkout-item-fee">
+                        <span><i class="certificate-icon bi bi-upc-scan" aria-hidden="true"></i> Fuld sporbarhed</span>
+                        <strong>Forespurgt</strong>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OrderSummaryContentAfter, additionalData = Model.Cart })

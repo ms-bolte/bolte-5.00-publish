@@ -1,0 +1,240 @@
+﻿@model NopSolr.Plugin.Core.Model.SearchConfigurationModel
+@inject Nop.Services.Helpers.IWebHelper webHelper
+@{
+    Layout = "_ConfigurePlugin";
+    //active menu item (system name)
+    NopHtml.SetActiveMenuItemSystemName("plugin.nopsolr.core.configure");
+}
+
+<form asp-controller="NopSolrCoreSearchConfigure" asp-action="Configure" method="post">
+
+
+
+    <div class="cards-group">
+        <div class="card card-default">
+            <div class="card-body">
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="WidgetZone" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-select asp-for="WidgetZone" asp-items="Model.AvailableWidgetZone"></nop-select>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="WidgetZoneSearch" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-select asp-for="WidgetZoneSearch" asp-items="Model.AvailableWidgetZone"></nop-select>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="FilterToggleStateOpen" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="FilterToggleStateOpen" />
+                        <span asp-validation-for="FilterToggleStateOpen"></span>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="SearchOperator" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-select asp-for="SearchOperator" asp-items="Model.AvailableSearchOperators"></nop-select>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="UseStrictSearch" />
+                    </div>
+                    <div class="col-md-9">
+                        <nop-editor asp-for="UseStrictSearch" />
+                        <span asp-validation-for="UseStrictSearch"></span>
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="SearchOnName" />
+                    </div>
+                    <div class="col-md-1">
+                        @Html.EditorFor(model => model.SearchOnName, new { htmlAttributes = new { @id = "SearchOnNameEditor", data_toggle_target = "BoostingSearchOnName" } })
+                        <span asp-validation-for="SearchOnName"></span>
+                    </div>
+                    <div class="col-md-3" data-dependent-field="BoostingSearchOnName" style="display: none;">
+                        <nop-label asp-for="BoostingSearchOnName" />
+                    </div>
+                    <div class="col-md-5" data-dependent-field="BoostingSearchOnName" style="display: none;">
+                        <nop-editor asp-for="BoostingSearchOnName" />
+                    </div>
+                </div>
+
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="SearchOnShortDescription" />
+                    </div>
+                    <div class="col-md-1">
+                        @Html.EditorFor(model => model.SearchOnShortDescription, new { htmlAttributes = new { @id = "SearchOnShortDescriptionEditor", data_toggle_target = "BoostingSearchOnShortDescription" } })
+                        <span asp-validation-for="SearchOnShortDescription"></span>
+                    </div>
+                    <div class="col-md-3" data-dependent-field="BoostingSearchOnShortDescription" style="display: none;">
+                        <nop-label asp-for="BoostingSearchOnShortDescription" />
+                    </div>
+                    <div class="col-md-5" data-dependent-field="BoostingSearchOnShortDescription" style="display: none;">
+                        <nop-editor asp-for="BoostingSearchOnShortDescription" />
+                    </div>
+                </div>
+
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="SearchOnFullDescription" />
+                    </div>
+                    <div class="col-md-1">
+                        @Html.EditorFor(model => model.SearchOnFullDescription, new { htmlAttributes = new { @id = "SearchOnFullDescriptionEditor", data_toggle_target = "BoostingSearchOnFullDescription" } })
+                        <span asp-validation-for="SearchOnFullDescription"></span>
+                    </div>
+                    <div class="col-md-3" data-dependent-field="BoostingSearchOnFullDescription" style="display: none;">
+                        <nop-label asp-for="BoostingSearchOnFullDescription" />
+                    </div>
+                    <div class="col-md-5" data-dependent-field="BoostingSearchOnFullDescription" style="display: none;">
+                        <nop-editor asp-for="BoostingSearchOnFullDescription" />
+                    </div>
+                </div>
+
+
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="SearchOnSku" />
+                    </div>
+                    <div class="col-md-1">
+                        @Html.EditorFor(model => model.SearchOnSku, new { htmlAttributes = new { @id = "SearchOnSkuEditor", data_toggle_target = "BoostingSearchOnSku" } })
+                        <span asp-validation-for="SearchOnSku"></span>
+                    </div>
+                    <div class="col-md-3" data-dependent-field="BoostingSearchOnSku" style="display: none;">
+                        <nop-label asp-for="BoostingSearchOnSku" />
+                    </div>
+                    <div class="col-md-5" data-dependent-field="BoostingSearchOnSku" style="display: none;">
+                        <nop-editor asp-for="BoostingSearchOnSku" />
+                    </div>
+                </div>
+
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="SearchOnGtin" />
+                    </div>
+                    <div class="col-md-1">
+                        @Html.EditorFor(model => model.SearchOnGtin, new { htmlAttributes = new { @id = "SearchOnGtinEditor", data_toggle_target = "BoostingSearchOnGtin" } })
+                        <span asp-validation-for="SearchOnGtin"></span>
+                    </div>
+                    <div class="col-md-3" data-dependent-field="BoostingSearchOnGtin" style="display: none;">
+                        <nop-label asp-for="BoostingSearchOnGtin" />
+                    </div>
+                    <div class="col-md-5" data-dependent-field="BoostingSearchOnGtin" style="display: none;">
+                        <nop-editor asp-for="BoostingSearchOnGtin" />
+                    </div>
+                </div>
+
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="SearchOnMetaTitle" />
+                    </div>
+                    <div class="col-md-1">
+                        @Html.EditorFor(model => model.SearchOnMetaTitle, new { htmlAttributes = new { @id = "SearchOnMetaTitleEditor", data_toggle_target = "BoostingSearchOnMetaTitle" } })
+                        <span asp-validation-for="SearchOnMetaTitle"></span>
+                    </div>
+                    <div class="col-md-3" data-dependent-field="BoostingSearchOnMetaTitle" style="display: none;">
+                        <nop-label asp-for="BoostingSearchOnMetaTitle" />
+                    </div>
+                    <div class="col-md-5" data-dependent-field="BoostingSearchOnMetaTitle" style="display: none;">
+                        <nop-editor asp-for="BoostingSearchOnMetaTitle" />
+                    </div>
+                </div>
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="SearchOnMetaDescription" />
+                    </div>
+                    <div class="col-md-1">
+                        @Html.EditorFor(model => model.SearchOnMetaDescription, new { htmlAttributes = new { @id = "SearchOnMetaDescriptionEditor", data_toggle_target = "BoostingSearchOnMetaDescription" } })
+                        <span asp-validation-for="SearchOnMetaDescription"></span>
+                    </div>
+                    <div class="col-md-3" data-dependent-field="BoostingSearchOnMetaDescription" style="display: none;">
+                        <nop-label asp-for="BoostingSearchOnMetaDescription" />
+                    </div>
+                    <div class="col-md-5" data-dependent-field="BoostingSearchOnMetaDescription" style="display: none;">
+                        <nop-editor asp-for="BoostingSearchOnMetaDescription" />
+                    </div>
+                </div>
+
+
+                <div class="form-group row">
+                    <div class="col-md-3">
+                        <nop-label asp-for="SearchOnMetaKeyword" />
+                    </div>
+                    <div class="col-md-1">
+                        @Html.EditorFor(model => model.SearchOnMetaKeyword, new { htmlAttributes = new { @id = "SearchOnMetaKeywordEditor", data_toggle_target = "BoostingSearchOnMetaKeyword" } })
+                        <span asp-validation-for="SearchOnMetaKeyword"></span>
+                    </div>
+                    <div class="col-md-3" data-dependent-field="BoostingSearchOnMetaKeyword" style="display: none;">
+                        <nop-label asp-for="BoostingSearchOnMetaKeyword" />
+                    </div>
+                    <div class="col-md-5" data-dependent-field="BoostingSearchOnMetaKeyword" style="display: none;">
+                        <nop-editor asp-for="BoostingSearchOnMetaKeyword" />
+                    </div>
+                </div>
+
+
+                <div class="form-group row">
+                    <div class="col-md-9 offset-md-3">
+                        <input type="submit" name="save" class="btn bg-primary" value="@T("Admin.Common.Save")" />
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</form>
+<script asp-location="Footer">
+
+    document.addEventListener("DOMContentLoaded", function () {
+        // Get all elements with a data-toggle-target attribute
+        const toggleElements = document.querySelectorAll("[data-toggle-target]");
+
+        // Function to toggle dependent fields
+        function toggleDependentFields(controller) {
+            const targetField = controller.getAttribute("data-toggle-target");
+            const dependentFields = document.querySelectorAll(`[data-dependent-field="${targetField}"]`);
+
+            if (controller.checked) {
+                dependentFields.forEach(field => field.style.display = "block");
+            } else {
+                dependentFields.forEach(field => field.style.display = "none");
+            }
+        }
+
+        // Add change event listeners to all toggle elements
+        toggleElements.forEach(element => {
+            element.addEventListener("change", function () {
+                toggleDependentFields(element);
+            });
+
+            // Initial state
+            toggleDependentFields(element);
+        });
+    });
+
+</script>

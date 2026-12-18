@@ -1,0 +1,11 @@
+{
+  "Group": "KONGERSLEV FASTENERS ApS",
+  "FriendlyName": "Offer",
+  "SystemName": "plugin.kfa.payments.offer",
+  "Version": "1.02",
+  "SupportedVersions": [ "5.00" ],
+  "Author": "KONGERSLEV FASTENERS ApS",
+  "DisplayOrder": 1,
+  "FileName": "Nop.Kfa.Plugin.Payments.Offer.dll",
+  "Description": "Lets customers place an order as an offer (quote) request without paying online."
+}

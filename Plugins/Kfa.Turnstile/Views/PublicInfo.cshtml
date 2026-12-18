@@ -1,0 +1,90 @@
+﻿@model string
+
+<style>
+    /* Hide the old box as soon as we see it */
+    .captcha-box .g-recaptcha,
+    .captcha-box div[id^="captcha_"] {
+        display: none !important;
+    }
+</style>
+
+<script>window.__cfTurnstileSiteKey = '@Model';</script>
+<script>
+    (function(){
+      if (window.__turnstileSwap) return; window.__turnstileSwap = true;
+
+      // Nothing to do until a production Site Key is configured on the plugin's Configure page.
+      if (!window.__cfTurnstileSiteKey) return;
+
+      function loadTurnstile(){
+        if (window.turnstile) return;
+        var s = document.createElement('script');
+        s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+        s.async = true; s.defer = true;
+        document.head.appendChild(s);
+      }
+
+      function ensureMirror(form){
+        if (form.__turnstileHook) return; form.__turnstileHook = true;
+        var g = form.querySelector('input[name="g-recaptcha-response"]');
+        if (!g) {
+          g = document.createElement('input');
+          g.type = 'hidden';
+          g.name = 'g-recaptcha-response';
+          form.appendChild(g);
+        }
+        form.addEventListener('submit', function(){
+          var cf = form.querySelector('input[name="cf-turnstile-response"]');
+          if (cf && g) g.value = cf.value || '';
+        }, true);
+      }
+
+      function insertTurnstile(beforeEl){
+        // Don’t double add
+        if (beforeEl.__turnstileAdded) return; beforeEl.__turnstileAdded = true;
+
+        var form = beforeEl.closest('form') || document.querySelector('form');
+        var ph = document.createElement('div');
+        ph.className = 'cf-turnstile';
+        ph.setAttribute('data-sitekey', window.__cfTurnstileSiteKey || '');
+        ph.setAttribute('data-theme', 'auto');   // set data-language if you want: 'da'
+        beforeEl.parentNode.insertBefore(ph, beforeEl);
+
+        // Hide any existing Google container
+        beforeEl.style.display = 'none';
+
+        loadTurnstile();
+        if (form) ensureMirror(form);
+      }
+
+      // Find anything nop might use for reCAPTCHA
+      function findTargets(root){
+        var sel = '.g-recaptcha,[data-recaptcha="true"],div[id^="captcha_"]';
+        var list = root.matches?.(sel) ? [root] : root.querySelectorAll?.(sel);
+        return list ? Array.from(list) : [];
+      }
+
+      function run(root){
+        findTargets(root || document).forEach(insertTurnstile);
+      }
+
+      // Initial pass
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ run(document); });
+      else run(document);
+
+      // Watch for dynamically injected captchas
+      var mo = new MutationObserver(function(muts){
+        for (var m of muts){
+          for (var n of m.addedNodes){
+            if (!(n instanceof Element)) continue;
+            run(n);
+          }
+        }
+      });
+      mo.observe(document.documentElement, {subtree:true, childList:true});
+
+      // OPTIONAL: if you need to neutralize Google early (some themes call grecaptcha.render themselves),
+      // you can stub it; keep commented out unless necessary:
+      // if (!window.turnstile && !window.grecaptcha) { window.grecaptcha = { render:function(){}, ready:function(cb){cb&&cb();} }; }
+    })();
+</script>

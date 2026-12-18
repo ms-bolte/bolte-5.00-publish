@@ -1,0 +1,28 @@
+@model Nop.Web.Models.Checkout.CheckoutPaymentInfoModel
+@using Nop.Web.Framework.Infrastructure
+
+@*
+    The payment plugin renders its own form here through its view component. Keeping this invocation is
+    what makes third party payment plugins work at all: Epay, MobilePay and ViaBill all supply a Razor
+    view component from IPaymentMethod.GetPublicViewComponent, and none of them can render into a JSON
+    response. This is the single strongest reason the checkout serves HTML fragments rather than JSON.
+
+    Model is null until a payment method has been chosen, and stays null for a method that sets
+    SkipPaymentInfo or is a redirection method while PaymentSettings
+    .SkipPaymentInfoStepForRedirectionPaymentMethods is on.
+*@
+
+@if (Model?.PaymentViewComponent != null)
+{
+    <div class="opc-section-body">
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutPaymentInfoTop, additionalData = Model })
+
+        <div class="opc-payment-info">
+            @await Component.InvokeAsync(Model.PaymentViewComponent)
+        </div>
+
+        <div asp-validation-summary="ModelOnly" class="opc-message-error"></div>
+
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutPaymentInfoBottom, additionalData = Model })
+    </div>
+}

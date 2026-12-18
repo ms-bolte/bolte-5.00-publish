@@ -1,0 +1,146 @@
+@using Nop.Core
+
+@inject IWorkContext workContext
+@inject IThemeContext themeContext
+@{
+    var themeName = await themeContext.GetWorkingThemeNameAsync();
+    var supportRtl = (await workContext.GetWorkingLanguageAsync()).Rtl;
+
+    var userAgent = Url.ActionContext.HttpContext.Request.Headers["User-Agent"];
+    var isIe9 = false;
+    var version = "2026.05.15.2146";
+    if (!String.IsNullOrEmpty(userAgent) && (userAgent.ToString().ToLower().IndexOf("MSIE 10.0", StringComparison.InvariantCultureIgnoreCase) > 0) || userAgent.ToString().ToLower().IndexOf("MSIE 9.0", StringComparison.InvariantCultureIgnoreCase) > 0)
+    {
+        isIe9 = true;
+    }
+
+    if (isIe9)
+    {
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/ie9-fix.css");
+    }
+    if (isIe9 && supportRtl)
+    {
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/ie9-fix.rtl.css");
+    }
+
+    NopHtml.AppendCssFileParts("~/Plugins/SevenSpikes.Core/Styles/perfect-scrollbar.min.css");
+    NopHtml.AppendCssFileParts("~/Plugins/SevenSpikes.Core/Styles/slick-slider-1.6.0.css");
+
+    if (supportRtl)
+    {
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/1600.rtl.css?v={version}");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/1280.rtl.css?v={version}");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/1024.rtl.css?v={version}");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/768.rtl.css?v={version}");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/480.rtl.css?v={version}");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/mobile.rtl.css?v={version}");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/tables.rtl.css?v={version}");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/styles.rtl.css?v={version}");
+    }
+    else
+    {
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/theme.custom-1.css?v={version}");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/pl.css?v={version}");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/incss2.css?v={version}");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/all.css?v={version}");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/jquery.dataTables.min.css?v={version}");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/bootstrap.css?v={version}");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/custom.css?v={version}");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/1600.css?v={version}");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/1280.css?v={version}");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/1024.css?v={version}");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/768.css?v={version}");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/480.css?v={version}");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/mobile.css?v={version}");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/tables.css?v={version}");
+        NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/styles.css?v={version}");
+    }
+
+
+
+
+    NopHtml.AddScriptParts(ResourceLocation.Footer, "~/Plugins/SevenSpikes.Core/Scripts/footable.min.js");
+    NopHtml.AddScriptParts(ResourceLocation.Footer, "~/Plugins/SevenSpikes.Core/Scripts/perfect-scrollbar.min.js");
+    NopHtml.AddScriptParts(ResourceLocation.Footer, "~/Plugins/SevenSpikes.Core/Scripts/sevenspikes.core.min.js");
+    NopHtml.AddScriptParts(ResourceLocation.Footer, "~/Plugins/SevenSpikes.Core/Scripts/sevenspikes.theme.min.js");
+    NopHtml.AddScriptParts(ResourceLocation.Footer, "~/Plugins/SevenSpikes.Core/Scripts/slick-slider-1.6.0.min.js");
+
+    NopHtml.AddScriptParts(ResourceLocation.Footer, $"~/Themes/{themeName}/Content/scripts/emporium.js");
+    NopHtml.AddScriptParts(ResourceLocation.Footer, $"~/Themes/{themeName}/Content/scripts/jquery.matchHeight.js");
+    NopHtml.AddScriptParts(ResourceLocation.Footer, $"~/Themes/{themeName}/Content/scripts/bootstrap.min.js");
+    NopHtml.AddScriptParts(ResourceLocation.Footer, $"~/Themes/{themeName}/Content/scripts/jquery.dataTables.min.js");
+    NopHtml.AddScriptParts(ResourceLocation.Footer, $"~/Themes/{themeName}/Content/scripts/custom.js");
+    NopHtml.AddScriptParts(ResourceLocation.Footer, $"~/Themes/{themeName}/Content/scripts/generatePDF.js");
+}
+<script type="text/javascript" asp-location="Footer">
+    $(function () {
+        $('.sub-category-item .title').matchHeight({
+            byRow: true,
+            property: 'height',
+            target: null,
+            remove: false
+        });
+		//$('.sub-category-item .picture').matchHeight({
+  //          byRow: true,
+  //          property: 'height',
+  //          target: null,
+  //          remove: false
+  //      });
+    });
+</script>
+<script type="text/javascript" asp-location="Footer">
+            function Increment(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                     var t = $(e.currentTarget).siblings('.qty-input');
+                     var Qty = parseInt(t.val());
+                     var Minimum = t.data("qty-minimum");
+                     var Value = Qty + Minimum;
+                     return t.val(Value);
+            }
+            function Decrement(e) {
+                    e.preventDefault(), e.stopPropagation();
+                     var t = $(e.currentTarget).siblings('.qty-input');
+                     var Qty = parseInt(t.val());
+                     var Minimum = t.data("qty-minimum");
+                     var Value = Qty - Minimum;
+                     var Value = Value == 0 ? Minimum : Value;
+                     return t.val(Value);
+            }
+            function DetectInput(e) {
+                     e.preventDefault(), e.stopPropagation();
+                     var t = $(e.currentTarget);
+                     var Qty = parseInt(t.val());
+                     var Minimum = t.data("qty-minimum");
+                     var Value = Math.ceil(Qty / Minimum) * Minimum;
+                     var Value = Value == 0 ? Minimum : Value;
+                     return t.val(Value);
+            }
+
+
+            function addToCartWithQty(baseUrl, btn) {
+                var $item = $(btn).closest('.product-item');
+                var $input = $item.find('.qty-input');
+                if ($input.length) {
+                    var qty = parseInt($input.val()) || 1;
+                    baseUrl = baseUrl.replace(/\/\d+(\/?\??)([^\/]*)$/, '/' + qty + '$1$2');
+                }
+                AjaxCart.addproducttocart_catalog(baseUrl);
+            }
+
+            $(document).on("click", '.plus-qty', Increment);
+            $(document).on("click", '.minus-qty', Decrement);
+            $(document).on("blur", '.qty-input', DetectInput);
+
+            if ($(window).width() > 480){
+                $('.page-body').prepend($('.block nopAcc-plus-filter'));
+                $('.product-filter-block').prepend($('.nopAcc-filter'));
+
+                $('#productfilter').on('click', function () {
+                    $('#sxsolr-filter-form').collapse('toggle');
+                    $('.category-description').collapse('toggle');
+                    $('.sub-category-grid').collapse('toggle');
+                });
+            }
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>

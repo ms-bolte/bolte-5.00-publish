@@ -1,0 +1,94 @@
+﻿@using Nop.Core
+@using Nop.Services.Configuration
+@inject ISettingService settingService
+@inject IStoreContext storeContext
+@{
+    Layout = "_ColumnsOne";
+
+    //page class
+    NopHtml.AppendPageCssClassParts("html-home-page");
+
+    var homePageProductsCarouselBreakPoints =
+     await   settingService.GetSettingByKeyAsync("EmporiumThemeSettings.ResponsiveBreakpointsForHomePageProducts", "",
+     (await storeContext.GetCurrentStoreAsync()).Id,
+     true);
+}
+
+<input id="home-page-carousel-breakpoints" type="hidden" value="@homePageProductsCarouselBreakPoints" />
+
+<div class="page home-page">
+    <div class="page-body">
+
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageTop })
+
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBeforeCategories })
+        @await Component.InvokeAsync(typeof(HomepageCategoriesViewComponent))
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBottom })
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = "emporium_home_page_sale_of_the_day" })
+
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBeforeProducts })
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBeforeBestSellers })
+
+        <div class="two-row-carousels small-products">
+            @await Component.InvokeAsync(typeof(HomepageProductsViewComponent))
+            @await Component.InvokeAsync(typeof(HomepageBestSellersViewComponent))
+        </div>
+        @await Component.InvokeAsync(typeof(TopicBlockViewComponent), new { systemName = "HomepageText" })
+    </div>
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = "emporium_home_page_info_boxes" })
+    <div class="home-page-advantages">
+        <div class="advantages-item">
+            <div class="picture">
+                <img src="/images/uploaded/datastore/footer-icon/img1.png" alt="advantage image" title="advantage image" />
+            </div>
+            <div class="info">
+                <div class="title">
+                    <span>Levering Worldwide</span>
+                </div>
+                <div class="description">
+                    <p>Det er ikke kun i Danmark vi sender til. Er dit projekt i udlandet? Ingen problem</p>
+                </div>
+            </div>
+        </div>
+        <div class="advantages-item">
+            <div class="picture">
+                <img src="/images/uploaded/datastore/footer-icon/img2.png" alt="advantage image" title="advantage image" />
+            </div>
+            <div class="info">
+                <div class="title">
+                    <span>Express levering</span>
+                </div>
+                <div class="description">
+                    <p>Det er ikke altid at tingene skrider som planlagt, vi tilbyder også express levering</p>
+                </div>
+            </div>
+        </div>
+        <div class="advantages-item">
+            <div class="picture">
+                <img src="/images/uploaded/datastore/footer-icon/img3.png" alt="advantage image" title="advantage image" />
+            </div>
+            <div class="info">
+                <div class="title">
+                    <span>Spar tid og penge</span>
+                </div>
+                <div class="description">
+                    <p>Vi har i dag et kæmpe sortiment af produkter - hvorfor ikke samle det hele et sted og spar tid og penge?</p>
+                </div>
+            </div>
+        </div>
+        <div class="advantages-item">
+            <div class="picture">
+                <img src="/images/uploaded/datastore/footer-icon/img4.png" alt="advantage image" title="advantage image" />
+            </div>
+            <div class="info">
+                <div class="title">
+                    <span>Kundeservice</span>
+                </div>
+                <div class="description">
+                    <p>Du er altid velkommen til at ringe 75 15 49 99 eller mail os på info@bolte.dk</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

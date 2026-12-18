@@ -1,0 +1,11 @@
+{
+  "Group": "KONGERSLEV FASTENERS ApS",
+  "FriendlyName": "One Page Checkout",
+  "SystemName": "plugin.kfa.onepagecheckout",
+  "Version": "1.04",
+  "SupportedVersions": [ "5.00" ],
+  "Author": "KONGERSLEV FASTENERS ApS",
+  "DisplayOrder": 0,
+  "FileName": "Nop.Kfa.Plugin.OnePageCheckout.dll",
+  "Description": "A themeable, standalone one page checkout. Replaces the SevenSpikes Real One Page Checkout plugin with first-party source: server-rendered Razor fragments driven by vanilla ES modules, with no AngularJS and no build step."
+}

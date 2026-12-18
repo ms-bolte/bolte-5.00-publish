@@ -1,0 +1,48 @@
+@model Nop.Web.Models.Checkout.CheckoutShippingAddressModel
+@using Nop.Web.Framework.Infrastructure
+@inject OnePageCheckoutSettings onePageCheckoutSettings
+
+<h2 class="opc-section-title">@T("Checkout.ShippingAddress")</h2>
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutShippingAddressTop, additionalData = Model })
+
+<div class="opc-section-body">
+    @if (Model.ExistingAddresses.Any())
+    {
+        //ShippingNewAddress.Id reflects whichever existing address is currently selected - either
+        //OnePageCheckoutModelFactory's PreselectLastShippingAddress logic, or (once main.js's onChange
+        //handler runs) whatever the customer picked - same assumption billing relies on for its own
+        //"selected" check and Edit/Delete visibility below.
+        var existingAddressSelected = Model.ShippingNewAddress.Id > 0;
+        <div class="opc-address-select" hidden="@onePageCheckoutSettings.HideAddressSelectionDropdown">
+            <label for="shipping_address_id">@T("Checkout.SelectShippingAddress")</label>
+            @*the core partial uses an empty value rather than 0 for "new address" here; kept as is*@
+            <select name="shipping_address_id" id="shipping_address_id" data-opc-address-select="shipping">
+                @foreach (var address in Model.ExistingAddresses)
+                {
+                    <option value="@address.Id" selected="@(address.Id == Model.ShippingNewAddress.Id)">
+                        @address.FirstName @address.LastName, @address.Address1, @address.City
+                    </option>
+                }
+                <option value="" selected="@(!existingAddressSelected)">@T("Checkout.NewAddress")</option>
+            </select>
+            <button type="button" id="edit-shipping-address-button" class="opc-address-action"
+                    data-opc-edit-address hidden="@(!existingAddressSelected)">@T("Common.Edit")</button>
+            <button type="button" id="delete-shipping-address-button" class="opc-address-action"
+                    data-opc-delete-address hidden="@(!existingAddressSelected)">@T("Common.Delete")</button>
+        </div>
+    }
+
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutShippingAddressMiddle, additionalData = Model })
+
+    <div class="opc-address-form" id="shipping-new-address-form">
+        @*The prefix goes on a copy of ViewData, not the ambient one - see _Billing.cshtml for why.*@
+        @{
+            var shippingAddressViewData = new ViewDataDictionary(ViewData);
+            shippingAddressViewData.TemplateInfo.HtmlFieldPrefix = "ShippingNewAddress";
+        }
+        @await Html.PartialAsync("_CreateOrUpdateAddress", Model.ShippingNewAddress, shippingAddressViewData)
+    </div>
+</div>
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpCheckoutShippingAddressBottom, additionalData = Model })

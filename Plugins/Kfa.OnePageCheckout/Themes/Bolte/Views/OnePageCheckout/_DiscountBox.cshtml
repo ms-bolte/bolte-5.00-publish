@@ -1,0 +1,33 @@
+@model OnePageCheckoutPageModel
+@*
+    Bolte skin: the old SevenSpikes DiscountBox.cshtml markup (.section-title.title, .hint,
+    .coupon-code, .message-success / .message-failure, .current-code). Plugin hooks kept:
+    #discountcouponcode, [data-opc-apply-discount], [data-opc-discount-message], [data-opc-remove-discount].
+*@
+
+<div class="section-title title">
+    <strong>@T("ShoppingCart.DiscountCouponCode")</strong>
+</div>
+
+<div class="section-body">
+    <div class="hint">@T("ShoppingCart.DiscountCouponCode.Tooltip")</div>
+    <div class="coupon-code">
+        <input type="text" id="discountcouponcode" name="discountcouponcode" class="discount-coupon-code" autocomplete="off" aria-label="@T("ShoppingCart.DiscountCouponCode")" />
+        <button type="button" data-opc-apply-discount>@T("ShoppingCart.DiscountCouponCode.Button")</button>
+    </div>
+
+    <div data-opc-discount-message>
+        @foreach (var message in Model.DiscountBox.Messages)
+        {
+            <div class="message @(Model.DiscountBox.IsApplied ? "message-success" : "message-failure")">@message</div>
+        }
+    </div>
+
+    @foreach (var discount in Model.DiscountBox.AppliedDiscountsWithCodes)
+    {
+        <div class="current-code">
+            <span>@string.Format(T("ShoppingCart.DiscountCouponCode.CurrentCode").Text, discount.CouponCode)</span>
+            <button class="remove-discount-button" type="button" data-opc-remove-discount="@discount.Id">@T("Common.Remove")</button>
+        </div>
+    }
+</div>

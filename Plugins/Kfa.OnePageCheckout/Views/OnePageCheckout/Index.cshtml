@@ -1,0 +1,184 @@
+@model OnePageCheckoutPageModel
+@using Nop.Web.Framework.Infrastructure
+@inject Nop.Services.Themes.IThemeContext themeContext
+@inject OnePageCheckoutSettings onePageCheckoutSettings
+
+@{
+    Layout = onePageCheckoutSettings.UseStandaloneLayout
+        ? "_CheckoutLayout"
+        : "~/Views/Shared/_ColumnsOne.cshtml";
+
+    NopHtml.AddTitleParts(T("Plugins.Nop2doit.OnePageCheckout.Public.CheckoutTitle").Text);
+
+    var themeName = await themeContext.GetWorkingThemeNameAsync();
+
+    //base stylesheet first, then the theme skin so it can override. Both are kept out of the shared
+    //WebOptimizer bundle: that bundle concatenates naively and this CSS is page specific anyway.
+    NopHtml.AddCssFileParts(Nop2doitOnePageCheckoutDefaults.Assets.BaseCss, excludeFromBundle: true);
+    NopHtml.AddCssFileParts(string.Format(Nop2doitOnePageCheckoutDefaults.Assets.ThemeCssFormat, themeName), excludeFromBundle: true);
+}
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpcContentBefore })
+
+<div class="opc-page-title">
+    <h1>@T("Plugins.Nop2doit.OnePageCheckout.Public.CheckoutTitle")</h1>
+</div>
+
+<div class="opc" id="opc">
+    @if (!Model.CartHasItems)
+    {
+        <div class="opc-empty">@T("Plugins.Nop2doit.OnePageCheckout.Public.EmptyShoppingCart")</div>
+    }
+    else
+    {
+        @if (Model.CartWarnings.Any())
+        {
+            @*
+                Out of stock items, an unmet minimum order amount, an unresolved required checkout
+                attribute: shown once here rather than repeated per section, since none of them belong
+                to one section more than another.
+            *@
+            <div class="opc-cart-warnings" role="alert">
+                @foreach (var warning in Model.CartWarnings)
+                {
+                    <div class="opc-message-error">@warning</div>
+                }
+            </div>
+        }
+
+        @*
+            The antiforgery token is emitted once per page by <nop-antiforgery-token /> in _Root.Head.
+            api.js reads that input and appends it to every request as a form field, because nopCommerce
+            configures AddAntiforgery without a HeaderName, so a header would not be validated.
+        *@
+        <form id="opc-form" method="post" novalidate>
+            @Html.AntiForgeryToken()
+
+            <div class="opc-main">
+                <section class="opc-section" data-checkout-section="billing">
+                    @await Html.PartialAsync("_Billing", Model.BillingAddress)
+                </section>
+
+                @if (Model.ShippingRequired)
+                {
+                    <section class="opc-section" data-checkout-section="shipping" hidden="@Model.BillingAddress.ShipToSameAddress">
+                        @await Html.PartialAsync("_Shipping", Model.ShippingAddress)
+                    </section>
+                }
+
+                <section class="opc-section" data-checkout-section="shipping-method">
+                    @await Html.PartialAsync("_ShippingMethod", Model.ShippingMethod)
+                </section>
+
+                <section class="opc-section" data-checkout-section="payment-method">
+                    @await Html.PartialAsync("_PaymentMethod", Model.PaymentMethod)
+                </section>
+
+                <section class="opc-section" data-checkout-section="payment-info">
+                    @await Html.PartialAsync("_PaymentInfo", Model.PaymentInfo)
+                </section>
+            </div>
+
+            <aside class="opc-aside">
+                <section class="opc-section" data-checkout-section="order-summary">
+                    @await Html.PartialAsync("_OrderSummary", Model)
+                </section>
+
+                @if (Model.CheckoutAttributes.Count > 0)
+                {
+                    <section class="opc-section" data-checkout-section="checkout-attributes">
+                        @await Html.PartialAsync("_CheckoutAttributes", Model)
+                    </section>
+                }
+
+                @if (onePageCheckoutSettings.ShowDiscountBox)
+                {
+                    <section class="opc-section" data-checkout-section="discount-box">
+                        @await Html.PartialAsync("_DiscountBox", Model)
+                    </section>
+                }
+
+                @if (onePageCheckoutSettings.ShowGiftCardBox)
+                {
+                    <section class="opc-section" data-checkout-section="gift-card-box">
+                        @await Html.PartialAsync("_GiftCardBox", Model)
+                    </section>
+                }
+
+                <section class="opc-section" data-checkout-section="order-totals">
+                    @await Html.PartialAsync("_OrderTotals", Model)
+                </section>
+
+                <section class="opc-section" data-checkout-section="confirm-order">
+                    @await Html.PartialAsync("_ConfirmOrder", Model.ConfirmOrder)
+                </section>
+            </aside>
+        </form>
+
+        @*
+            A single reusable confirmation modal, replacing window.confirm() for both the cart item and
+            address delete flows (see dialog.js). It sits outside #opc-form - a <dialog>'s own internal
+            <form method="dialog"> cannot nest inside another form - and outside .opc-main/.opc-aside so
+            applySections() never wipes it out on a section swap.
+        *@
+        <dialog class="opc-confirm-dialog" id="opc-confirm-dialog" aria-describedby="opc-confirm-dialog-message">
+            <form method="dialog" class="opc-confirm-dialog-body">
+                <p class="opc-confirm-dialog-message" id="opc-confirm-dialog-message" data-opc-confirm-dialog-message></p>
+                <div class="opc-confirm-dialog-actions">
+                    <button type="submit" value="cancel" class="opc-confirm-dialog-cancel">@T("Common.Cancel")</button>
+                    <button type="submit" value="confirm" class="opc-confirm-dialog-confirm" autofocus>@T("Common.Delete")</button>
+                </div>
+            </form>
+        </dialog>
+
+        @*
+            Configuration is handed to the module as data attributes rather than inline script, so no
+            JSON has to be escaped into a <script> block and nothing lands in the global scope.
+        *@
+        <div id="opc-config"
+             hidden
+             data-url-save-billing="@Url.Action("SaveBilling", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+             data-url-save-ship-to-same-address="@Url.Action("SaveShipToSameAddress", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+             data-url-save-shipping="@Url.Action("SaveShipping", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+             data-url-get-address="@Url.Action("GetAddressForEdit", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+             data-url-save-edit-billing="@Url.Action("SaveEditBillingAddress", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+             data-url-save-edit-shipping="@Url.Action("SaveEditShippingAddress", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+             data-url-delete-billing="@Url.Action("DeleteBillingAddress", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+             data-url-delete-shipping="@Url.Action("DeleteShippingAddress", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+             data-url-save-shipping-method="@Url.Action("SaveShippingMethod", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+             data-url-save-payment-method="@Url.Action("SavePaymentMethod", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+             data-url-save-payment-info="@Url.Action("SavePaymentInfo", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+             data-url-apply-discount="@Url.Action("ApplyDiscountCoupon", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+             data-url-remove-discount="@Url.Action("RemoveDiscountCoupon", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+             data-url-apply-gift-card="@Url.Action("ApplyGiftCard", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+             data-url-remove-gift-card="@Url.Action("RemoveGiftCard", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+             data-url-save-attributes="@Url.Action("SaveCheckoutAttributes", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+             data-url-remove-cart-item="@Url.Action("RemoveCartItem", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+             data-url-update-cart-item-quantity="@Url.Action("UpdateCartItemQuantity", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+             data-url-confirm="@Url.Action("ConfirmOrder", Nop2doitOnePageCheckoutDefaults.ControllerName)"
+             data-header-cart-selector="@onePageCheckoutSettings.HeaderCartQuantitySelector"
+             data-mini-cart-selector="@onePageCheckoutSettings.MiniCartSelector"
+             data-msg-invalid-form="@T("Plugins.Nop2doit.OnePageCheckout.Public.InvalidForm")"
+             data-msg-terms-not-checked="@T("Plugins.Nop2doit.OnePageCheckout.Public.TermsOfServiceNotChecked")"
+             data-msg-confirm-delete-address="@T("Plugins.Nop2doit.OnePageCheckout.Public.ConfirmDeleteAddress")"
+             data-msg-confirm-delete-cart-item="@T("Plugins.Nop2doit.OnePageCheckout.Public.ConfirmDeleteCartItem")"
+             data-msg-unexpected-error="@T("Plugins.Nop2doit.OnePageCheckout.Public.UnexpectedError")"></div>
+
+        @*
+            asp-location="None" is required, not just asp-exclude-from-bundle: NopScriptTagHelper's
+            Footer/Head locations funnel every script through INopHtmlHelper.AddScriptParts, which only
+            tracks src/debugSrc/excludeFromBundle and always re-emits the tag as type="text/javascript"
+            (see NopHtmlHelper.GenerateScripts) - type="module" is silently dropped, so the browser
+            rejects this file's import statements. "None" renders the tag exactly as written instead of
+            relocating it, which is also why it does not need asp-exclude-from-bundle: that flag only
+            matters for scripts going through the bundle, and this one no longer does. A module script is
+            deferred by the HTML spec regardless of where it sits in the document, so this still runs
+            after every classic script on the page - moving it here changes nothing about load order.
+        *@
+        <script type="module"
+                src="@Url.Content(Nop2doitOnePageCheckoutDefaults.Assets.MainScript)"
+                asp-location="None"></script>
+    }
+</div>
+
+@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.OpcContentAfter })

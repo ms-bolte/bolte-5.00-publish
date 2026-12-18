@@ -1,0 +1,11 @@
+﻿{
+  "Group": "KONGERSLEV FASTENERS ApS",
+  "FriendlyName": "URL Rewrite",
+  "SystemName": "Misc.UrlRewrite",
+  "Version": "5.00.1",
+  "SupportedVersions": [ "5.00" ],
+  "Author": "KONGERSLEV FASTENERS ApS",
+  "DisplayOrder": 1,
+  "FileName": "Nop.Kfa.Plugin.UrlRewrite.dll",
+  "Description": "This plugin provides Url Rewrite."
+}

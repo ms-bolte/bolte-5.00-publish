@@ -1,0 +1,246 @@
+@model ProductOverviewModel
+
+@using Nop.Core
+@using Nop.Core.Domain.Catalog
+@using Nop.Core.Domain.Orders
+@using Nop.Core.Domain.Tax
+@using Nop.Services.Configuration
+@using Nop.Services.Catalog
+@using Nop.Services.Media
+
+@inject IStoreContext storeContext
+@inject IWorkContext workContext
+@inject ISettingService settingService
+@inject CatalogSettings catalogSettings
+@inject ICategoryService categoryService
+@inject IPictureService pictureService
+
+@{
+    var quantity = Model.OrderMinimumQuantity > 0 ? Model.OrderMinimumQuantity : 1;
+
+    var addtocartlink = Url.Action("AddProductToCart", "BolteTheme", new
+    {
+        productId = Model.Id,
+        quantity = quantity
+    });
+
+    var defaultPicture = Model.PictureModels.FirstOrDefault();
+
+    string productImageUrl = defaultPicture?.ImageUrl ?? "";
+    string productImageAlt = defaultPicture?.AlternateText ?? Model.Name;
+    string productImageTitle = defaultPicture?.Title ?? Model.Name;
+
+    var productCategories = await categoryService.GetProductCategoriesByProductIdAsync(Model.Id);
+
+    var categoryId = productCategories
+        .OrderByDescending(x => x.DisplayOrder)
+        .Select(x => x.CategoryId)
+        .FirstOrDefault();
+
+    if (categoryId > 0)
+    {
+        var category = await categoryService.GetCategoryByIdAsync(categoryId);
+
+        if (category != null && category.PictureId > 0)
+        {
+            productImageUrl = await pictureService.GetPictureUrlAsync(category.PictureId, 300);
+            productImageAlt = category.Name;
+            productImageTitle = category.Name;
+        }
+    }
+
+    var prisPrStk = Convert.ToDecimal(Model.ProductPrice.PriceValue);
+    var antalIKasse = Convert.ToDecimal(quantity);
+    var prisPrKasse = prisPrStk * antalIKasse;
+}
+
+<article class="b2b-product-row" data-productid="@Model.Id">
+
+<div class="b2b-product-row__image-area">
+  <a class="b2b-product-row__image-link"
+     href="@Url.RouteUrl("ProductDetails", new { SeName = Model.SeName })"
+     title="@productImageTitle">
+      <img class="b2b-product-row__image"
+           src="@productImageUrl"
+           alt="@productImageAlt"
+           title="@productImageTitle" />
+  </a>
+</div>
+
+    <div class="b2b-product-row__content">
+
+        <h2 class="b2b-product-row__title">
+            <a href="@Url.RouteUrl("ProductDetails", new { SeName = Model.SeName })">
+                @Model.Name
+            </a>
+        </h2>
+
+        <div class="b2b-product-row__description">
+            @Html.Raw(Model.ShortDescription)
+        </div>
+
+
+        <div class="b2b-product-row__price-box">
+            <span class="b2b-product-row__price-label"><i class="bi bi-box-seam"></i> Pris pr. kasse</span>
+            <span class="b2b-product-row__price-value">@String.Format("{0:N2}", prisPrKasse) kr.</span>
+            <span class="b2b-product-row__price-qty">@quantity stk. pr. kasse</span>
+        </div>
+        <div class="b2b-product-row__sku-box">
+            <span class="b2b-product-sku-label"><i class="bi bi-upc-scan"></i> Varenummer</span>
+            <span class="b2b-product-row__sku"><strong>@Model.Sku</strong></span>
+
+        </div>
+
+        <div class="b2b-product-row__delivery-box">
+
+      <span class="b2b-product-delivery-label">
+          <i class="bi bi-truck"></i>
+          Forventet levering
+      </span>
+
+      <span class="b2b-product-row__delivery">
+
+          @if (prisPrKasse > 0)
+          {
+              <strong class="delivery-badge delivery-badge--green">
+                  1-3 hverdage
+              </strong>
+          }
+          else
+          {
+              <strong class="delivery-badge delivery-badge--orange">
+                  Bekræftes ved tilbud
+              </strong>
+          }
+
+      </span>
+
+  </div>
+
+    </div>
+
+    <div class="b2b-product-row__purchase">
+
+        @if (!Model.ProductPrice.DisableBuyButton)
+        {
+            var addToCartText = T("ShoppingCart.AddToCart").Text;
+
+            if (Model.ProductPrice.IsRental)
+            {
+                addToCartText = T("ShoppingCart.Rent").Text;
+            }
+
+            if (Model.ProductPrice.AvailableForPreOrder)
+            {
+                addToCartText = T("ShoppingCart.PreOrder").Text;
+            }
+
+            <div class="b2b-product-row__purchase-inner">
+
+                <div class="b2b-product-row__qty-wrapper">
+
+                    <button type="button"
+                            class="b2b-product-row__qty-btn"
+                            onclick="b2bQtyChange(this, -1);">
+                        −
+                    </button>
+
+                    <input type="text"
+                           class="b2b-product-row__qty"
+                           value="@quantity"
+                           readonly
+                           data-b2b-minimum="@quantity"
+                           data-b2b-step="@quantity" />
+
+                    <button type="button"
+                            class="b2b-product-row__qty-btn"
+                            onclick="b2bQtyChange(this, 1);">
+                        +
+                    </button>
+
+                </div>
+
+                <button type="button"
+                        class="b2b-product-row__add-button"
+                        data-b2b-cart-url="@addtocartlink"
+                        onclick="b2bAddToCart(this);">
+                    @addToCartText
+                </button>
+
+            </div>
+        }
+
+    </div>
+
+</article>
+
+<script>
+    window.b2bQtyChange = window.b2bQtyChange || function (button, direction) {
+        var wrapper = button.closest('.b2b-product-row__qty-wrapper');
+        var input = wrapper.querySelector('.b2b-product-row__qty');
+
+        var minimum = parseInt(input.getAttribute('data-b2b-minimum'), 10);
+        var step = parseInt(input.getAttribute('data-b2b-step'), 10);
+        var current = parseInt(input.value, 10);
+
+        if (isNaN(minimum) || minimum < 1) {
+            minimum = 1;
+        }
+
+        if (isNaN(step) || step < 1) {
+            step = minimum;
+        }
+
+        if (isNaN(current) || current < minimum) {
+            current = minimum;
+        }
+
+        var next = current + (step * direction);
+
+        if (next < minimum) {
+            next = minimum;
+        }
+
+        input.value = next;
+    };
+
+    window.b2bAddToCart = window.b2bAddToCart || function (button) {
+        var row = button.closest('.b2b-product-row');
+        var input = row.querySelector('.b2b-product-row__qty');
+        var url = button.getAttribute('data-b2b-cart-url');
+
+        var qty = parseInt(input.value, 10);
+        var min = parseInt(input.getAttribute('data-b2b-minimum'), 10);
+        var step = parseInt(input.getAttribute('data-b2b-step'), 10);
+
+        if (isNaN(min) || min < 1) {
+            min = 1;
+        }
+
+        if (isNaN(step) || step < 1) {
+            step = min;
+        }
+
+        if (isNaN(qty) || qty < min) {
+            qty = min;
+        }
+
+        var remainder = (qty - min) % step;
+
+        if (remainder !== 0) {
+            qty = qty - remainder;
+        }
+
+        input.value = qty;
+
+        url = url.replace(/quantity=\d+/i, 'quantity=' + qty);
+
+        if (typeof AjaxCart !== 'undefined' && AjaxCart.addproducttocart_catalog) {
+            AjaxCart.addproducttocart_catalog(url);
+        } else {
+            window.location.href = url;
+        }
+
+        return false;
+    };
+</script>

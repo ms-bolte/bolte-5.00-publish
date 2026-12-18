@@ -1,0 +1,1434 @@
+{
+  "00912": [
+    {
+      "targetPrefix": "04762",
+      "title": "DIN 912 ↔ ISO 4762",
+      "intro": "ISO 4762 svarer til DIN 912 for cylinderskruer med indvendig sekskant.",
+      "useSkuLookup": true,
+      "summary": "Der er ingen væsentlige tekniske ændringer mellem standarderne.",
+      "differences": []
+    }
+  ],
+  "04762": [
+    {
+      "targetPrefix": "00912",
+      "title": "ISO 4762 ↔ DIN 912",
+      "intro": "DIN 912 er den tidligere DIN-standard, som svarer til ISO 4762.",
+      "useSkuLookup": true,
+      "summary": "Der er ingen væsentlige tekniske ændringer mellem standarderne.",
+      "differences": []
+    }
+  ],
+
+  "00931": [
+    {
+      "targetPrefix": "04014",
+      "title": "DIN 931 ↔ ISO 4014",
+      "intro": "ISO 4014 er den internationale efterfølger til DIN 931 for delgevindede sekskantbolte.",
+      "useSkuLookup": true,
+      "summary": "Normerne svarer i hovedtræk til hinanden, men nøglevidden er ændret på M10, M12, M14 og M22.",
+      "differences": [
+        { "dimension": "M10", "field": "Nøglevidde", "din": "17 mm", "target": "16 mm" },
+        { "dimension": "M12", "field": "Nøglevidde", "din": "19 mm", "target": "18 mm" },
+        { "dimension": "M14", "field": "Nøglevidde", "din": "22 mm", "target": "21 mm" },
+        { "dimension": "M22", "field": "Nøglevidde", "din": "32 mm", "target": "34 mm" }
+      ]
+    }
+  ],
+  "04014": [
+    {
+      "targetPrefix": "00931",
+      "title": "ISO 4014 ↔ DIN 931",
+      "intro": "DIN 931 er den traditionelle DIN-standard, som svarer til ISO 4014 for delgevindede sekskantbolte.",
+      "useSkuLookup": true,
+      "summary": "Normerne svarer i hovedtræk til hinanden, men nøglevidden er ændret på M10, M12, M14 og M22.",
+      "differences": [
+        { "dimension": "M10", "field": "Nøglevidde", "iso": "16 mm", "target": "17 mm" },
+        { "dimension": "M12", "field": "Nøglevidde", "iso": "18 mm", "target": "19 mm" },
+        { "dimension": "M14", "field": "Nøglevidde", "iso": "21 mm", "target": "22 mm" },
+        { "dimension": "M22", "field": "Nøglevidde", "iso": "34 mm", "target": "32 mm" }
+      ]
+    }
+  ],
+
+  "00933": [
+    {
+      "targetPrefix": "04017",
+      "title": "DIN 933 ↔ ISO 4017",
+      "intro": "ISO 4017 er den internationale efterfølger til DIN 933 for fuldgevindede sekskantbolte.",
+      "useSkuLookup": true,
+      "summary": "Normerne svarer i hovedtræk til hinanden, men nøglevidden er ændret på M10, M12, M14 og M22.",
+      "differences": [
+        { "dimension": "M10", "field": "Nøglevidde", "din": "17 mm", "target": "16 mm" },
+        { "dimension": "M12", "field": "Nøglevidde", "din": "19 mm", "target": "18 mm" },
+        { "dimension": "M14", "field": "Nøglevidde", "din": "22 mm", "target": "21 mm" },
+        { "dimension": "M22", "field": "Nøglevidde", "din": "32 mm", "target": "34 mm" }
+      ]
+    }
+  ],
+  "04017": [
+    {
+      "targetPrefix": "00933",
+      "title": "ISO 4017 ↔ DIN 933",
+      "intro": "DIN 933 er den traditionelle DIN-standard, som svarer til ISO 4017 for fuldgevindede sekskantbolte.",
+      "useSkuLookup": true,
+      "summary": "Normerne svarer i hovedtræk til hinanden, men nøglevidden er ændret på M10, M12, M14 og M22.",
+      "differences": [
+        { "dimension": "M10", "field": "Nøglevidde", "iso": "16 mm", "target": "17 mm" },
+        { "dimension": "M12", "field": "Nøglevidde", "iso": "18 mm", "target": "19 mm" },
+        { "dimension": "M14", "field": "Nøglevidde", "iso": "21 mm", "target": "22 mm" },
+        { "dimension": "M22", "field": "Nøglevidde", "iso": "34 mm", "target": "32 mm" }
+      ]
+    }
+  ],
+
+  "00960": [
+    {
+      "targetPrefix": "08765",
+      "title": "DIN 960 ↔ ISO 8765",
+      "intro": "ISO 8765 svarer til DIN 960 for delgevindede sekskantbolte med metrisk fingevind.",
+      "useSkuLookup": true,
+      "summary": "Normerne svarer i hovedtræk til hinanden, men nøglevidden er ændret på M10, M12, M14 og M22.",
+      "differences": [
+        { "dimension": "M10", "field": "Nøglevidde", "din": "17 mm", "target": "16 mm" },
+        { "dimension": "M12", "field": "Nøglevidde", "din": "19 mm", "target": "18 mm" },
+        { "dimension": "M14", "field": "Nøglevidde", "din": "22 mm", "target": "21 mm" },
+        { "dimension": "M22", "field": "Nøglevidde", "din": "32 mm", "target": "34 mm" }
+      ]
+    }
+  ],
+  "08765": [
+    {
+      "targetPrefix": "00960",
+      "title": "ISO 8765 ↔ DIN 960",
+      "intro": "DIN 960 svarer til ISO 8765 for delgevindede sekskantbolte med metrisk fingevind.",
+      "useSkuLookup": true,
+      "summary": "Normerne svarer i hovedtræk til hinanden, men nøglevidden er ændret på M10, M12, M14 og M22.",
+      "differences": [
+        { "dimension": "M10", "field": "Nøglevidde", "iso": "16 mm", "target": "17 mm" },
+        { "dimension": "M12", "field": "Nøglevidde", "iso": "18 mm", "target": "19 mm" },
+        { "dimension": "M14", "field": "Nøglevidde", "iso": "21 mm", "target": "22 mm" },
+        { "dimension": "M22", "field": "Nøglevidde", "iso": "34 mm", "target": "32 mm" }
+      ]
+    }
+  ],
+
+  "00961": [
+    {
+      "targetPrefix": "08676",
+      "title": "DIN 961 ↔ ISO 8676",
+      "intro": "ISO 8676 svarer til DIN 961 for fuldgevindede sekskantbolte med metrisk fingevind.",
+      "useSkuLookup": true,
+      "summary": "Normerne svarer i hovedtræk til hinanden, men nøglevidden er ændret på M10, M12, M14 og M22.",
+      "differences": [
+        { "dimension": "M10", "field": "Nøglevidde", "din": "17 mm", "target": "16 mm" },
+        { "dimension": "M12", "field": "Nøglevidde", "din": "19 mm", "target": "18 mm" },
+        { "dimension": "M14", "field": "Nøglevidde", "din": "22 mm", "target": "21 mm" },
+        { "dimension": "M22", "field": "Nøglevidde", "din": "32 mm", "target": "34 mm" }
+      ]
+    }
+  ],
+  "08676": [
+    {
+      "targetPrefix": "00961",
+      "title": "ISO 8676 ↔ DIN 961",
+      "intro": "DIN 961 svarer til ISO 8676 for fuldgevindede sekskantbolte med metrisk fingevind.",
+      "useSkuLookup": true,
+      "summary": "Normerne svarer i hovedtræk til hinanden, men nøglevidden er ændret på M10, M12, M14 og M22.",
+      "differences": [
+        { "dimension": "M10", "field": "Nøglevidde", "iso": "16 mm", "target": "17 mm" },
+        { "dimension": "M12", "field": "Nøglevidde", "iso": "18 mm", "target": "19 mm" },
+        { "dimension": "M14", "field": "Nøglevidde", "iso": "21 mm", "target": "22 mm" },
+        { "dimension": "M22", "field": "Nøglevidde", "iso": "34 mm", "target": "32 mm" }
+      ]
+    }
+  ],
+
+  "00963": [
+    {
+      "targetPrefix": "02009",
+      "title": "DIN 963 ↔ ISO 2009",
+      "intro": "ISO 2009 svarer til DIN 963 for undersænkede kærvskruer.",
+      "useSkuLookup": true,
+      "summary": "Hovedhøjde og hoveddiameter er ændret på flere dimensioner.",
+      "differences": [
+        { "dimension": "M3", "field": "Hovedhøjde", "din": "1,65 mm", "target": "1,65 mm" },
+        { "dimension": "M3", "field": "Hoveddiameter", "din": "5,6 mm", "target": "5,5 mm" },
+        { "dimension": "M3,5", "field": "Hovedhøjde", "din": "1,93 mm", "target": "2,35 mm" },
+        { "dimension": "M3,5", "field": "Hoveddiameter", "din": "6,5 mm", "target": "7,3 mm" },
+        { "dimension": "M4", "field": "Hovedhøjde", "din": "2,2 mm", "target": "2,7 mm" },
+        { "dimension": "M4", "field": "Hoveddiameter", "din": "7,5 mm", "target": "8,4 mm" },
+        { "dimension": "M5", "field": "Hovedhøjde", "din": "2,5 mm", "target": "2,7 mm" },
+        { "dimension": "M5", "field": "Hoveddiameter", "din": "9,2 mm", "target": "9,3 mm" },
+        { "dimension": "M6", "field": "Hovedhøjde", "din": "3,0 mm", "target": "3,3 mm" },
+        { "dimension": "M6", "field": "Hoveddiameter", "din": "11,0 mm", "target": "11,3 mm" },
+        { "dimension": "M8", "field": "Hovedhøjde", "din": "4,0 mm", "target": "4,65 mm" },
+        { "dimension": "M8", "field": "Hoveddiameter", "din": "14,5 mm", "target": "15,8 mm" },
+        { "dimension": "M10", "field": "Hovedhøjde", "din": "5,0 mm", "target": "5,0 mm" },
+        { "dimension": "M10", "field": "Hoveddiameter", "din": "18,0 mm", "target": "18,3 mm" }
+      ]
+    }
+  ],
+  "02009": [
+    {
+      "targetPrefix": "00963",
+      "title": "ISO 2009 ↔ DIN 963",
+      "intro": "DIN 963 er den tidligere DIN-standard, som svarer til ISO 2009 for undersænkede kærvskruer.",
+      "useSkuLookup": true,
+      "summary": "Hovedhøjde og hoveddiameter er ændret på flere dimensioner.",
+      "differences": [
+        { "dimension": "M3", "field": "Hoveddiameter", "iso": "5,5 mm", "target": "5,6 mm" },
+        { "dimension": "M3,5", "field": "Hovedhøjde", "iso": "2,35 mm", "target": "1,93 mm" },
+        { "dimension": "M4", "field": "Hovedhøjde", "iso": "2,7 mm", "target": "2,2 mm" },
+        { "dimension": "M8", "field": "Hoveddiameter", "iso": "15,8 mm", "target": "14,5 mm" }
+      ]
+    }
+  ],
+
+  "00964": [
+    {
+      "targetPrefix": "02010",
+      "title": "DIN 964 ↔ ISO 2010",
+      "intro": "ISO 2010 svarer til DIN 964 for linsehoved kærvskruer.",
+      "useSkuLookup": true,
+      "summary": "Hovedhøjde og hoveddiameter er ændret på flere dimensioner.",
+      "differences": [
+        { "dimension": "M3", "field": "Hovedhøjde", "din": "1,65 mm", "target": "1,65 mm" },
+        { "dimension": "M3", "field": "Hoveddiameter", "din": "5,6 mm", "target": "5,5 mm" },
+        { "dimension": "M3,5", "field": "Hovedhøjde", "din": "1,93 mm", "target": "2,35 mm" },
+        { "dimension": "M3,5", "field": "Hoveddiameter", "din": "6,5 mm", "target": "7,3 mm" },
+        { "dimension": "M4", "field": "Hovedhøjde", "din": "2,2 mm", "target": "2,7 mm" },
+        { "dimension": "M4", "field": "Hoveddiameter", "din": "7,5 mm", "target": "8,4 mm" },
+        { "dimension": "M5", "field": "Hovedhøjde", "din": "2,5 mm", "target": "2,7 mm" },
+        { "dimension": "M5", "field": "Hoveddiameter", "din": "9,2 mm", "target": "9,3 mm" },
+        { "dimension": "M6", "field": "Hovedhøjde", "din": "3,0 mm", "target": "3,3 mm" },
+        { "dimension": "M6", "field": "Hoveddiameter", "din": "11,0 mm", "target": "11,3 mm" },
+        { "dimension": "M8", "field": "Hovedhøjde", "din": "4,0 mm", "target": "4,65 mm" },
+        { "dimension": "M8", "field": "Hoveddiameter", "din": "14,5 mm", "target": "15,8 mm" },
+        { "dimension": "M10", "field": "Hovedhøjde", "din": "5,0 mm", "target": "5,0 mm" },
+        { "dimension": "M10", "field": "Hoveddiameter", "din": "18,0 mm", "target": "18,3 mm" }
+      ]
+    }
+  ],
+  "02010": [
+    {
+      "targetPrefix": "00964",
+      "title": "ISO 2010 ↔ DIN 964",
+      "intro": "DIN 964 er den tidligere DIN-standard, som svarer til ISO 2010 for linsehoved kærvskruer.",
+      "useSkuLookup": true,
+      "summary": "Hovedhøjde og hoveddiameter er ændret på flere dimensioner.",
+      "differences": [
+        { "dimension": "M3", "field": "Hoveddiameter", "iso": "5,5 mm", "target": "5,6 mm" },
+        { "dimension": "M3,5", "field": "Hovedhøjde", "iso": "2,35 mm", "target": "1,93 mm" },
+        { "dimension": "M4", "field": "Hovedhøjde", "iso": "2,7 mm", "target": "2,2 mm" },
+        { "dimension": "M8", "field": "Hoveddiameter", "iso": "15,8 mm", "target": "14,5 mm" }
+      ]
+    }
+  ],
+
+  "00965": [
+    {
+      "targetPrefix": "07046",
+      "title": "DIN 965 ↔ ISO 7046",
+      "intro": "ISO 7046 svarer til DIN 965 for undersænkede skruer med krydskærv.",
+      "useSkuLookup": true,
+      "summary": "Hovedhøjde og hoveddiameter er ændret på flere dimensioner.",
+      "differences": [
+        { "dimension": "M3", "field": "Hovedhøjde", "din": "1,65 mm", "target": "1,65 mm" },
+        { "dimension": "M3", "field": "Hoveddiameter", "din": "5,6 mm", "target": "5,5 mm" },
+        { "dimension": "M3,5", "field": "Hovedhøjde", "din": "1,93 mm", "target": "2,35 mm" },
+        { "dimension": "M3,5", "field": "Hoveddiameter", "din": "6,5 mm", "target": "7,3 mm" },
+        { "dimension": "M4", "field": "Hovedhøjde", "din": "2,2 mm", "target": "2,7 mm" },
+        { "dimension": "M4", "field": "Hoveddiameter", "din": "7,5 mm", "target": "8,4 mm" },
+        { "dimension": "M5", "field": "Hovedhøjde", "din": "2,5 mm", "target": "2,7 mm" },
+        { "dimension": "M5", "field": "Hoveddiameter", "din": "9,2 mm", "target": "9,3 mm" },
+        { "dimension": "M6", "field": "Hovedhøjde", "din": "3,0 mm", "target": "3,3 mm" },
+        { "dimension": "M6", "field": "Hoveddiameter", "din": "11,0 mm", "target": "11,3 mm" },
+        { "dimension": "M8", "field": "Hovedhøjde", "din": "4,0 mm", "target": "4,65 mm" },
+        { "dimension": "M8", "field": "Hoveddiameter", "din": "14,5 mm", "target": "15,8 mm" },
+        { "dimension": "M10", "field": "Hovedhøjde", "din": "5,0 mm", "target": "5,0 mm" },
+        { "dimension": "M10", "field": "Hoveddiameter", "din": "18,0 mm", "target": "18,3 mm" }
+      ]
+    }
+  ],
+  "07046": [
+    {
+      "targetPrefix": "00965",
+      "title": "ISO 7046 ↔ DIN 965",
+      "intro": "DIN 965 er den tidligere DIN-standard, som svarer til ISO 7046 for undersænkede skruer med krydskærv.",
+      "useSkuLookup": true,
+      "summary": "Hovedhøjde og hoveddiameter er ændret på flere dimensioner.",
+      "differences": [
+        { "dimension": "M3", "field": "Hoveddiameter", "iso": "5,5 mm", "target": "5,6 mm" },
+        { "dimension": "M3,5", "field": "Hovedhøjde", "iso": "2,35 mm", "target": "1,93 mm" },
+        { "dimension": "M4", "field": "Hovedhøjde", "iso": "2,7 mm", "target": "2,2 mm" },
+        { "dimension": "M8", "field": "Hoveddiameter", "iso": "15,8 mm", "target": "14,5 mm" }
+      ]
+    }
+  ],
+
+  "00966": [
+    {
+      "targetPrefix": "07047",
+      "title": "DIN 966 ↔ ISO 7047",
+      "intro": "ISO 7047 svarer til DIN 966 for linsehoved undersænkede skruer med krydskærv.",
+      "useSkuLookup": true,
+      "summary": "Hovedhøjde og hoveddiameter er ændret på flere dimensioner.",
+      "differences": [
+        { "dimension": "M3", "field": "Hovedhøjde", "din": "1,65 mm", "target": "1,65 mm" },
+        { "dimension": "M3", "field": "Hoveddiameter", "din": "5,6 mm", "target": "5,5 mm" },
+        { "dimension": "M3,5", "field": "Hovedhøjde", "din": "1,93 mm", "target": "2,35 mm" },
+        { "dimension": "M3,5", "field": "Hoveddiameter", "din": "6,5 mm", "target": "7,3 mm" },
+        { "dimension": "M4", "field": "Hovedhøjde", "din": "2,2 mm", "target": "2,7 mm" },
+        { "dimension": "M4", "field": "Hoveddiameter", "din": "7,5 mm", "target": "8,4 mm" },
+        { "dimension": "M5", "field": "Hovedhøjde", "din": "2,5 mm", "target": "2,7 mm" },
+        { "dimension": "M5", "field": "Hoveddiameter", "din": "9,2 mm", "target": "9,3 mm" },
+        { "dimension": "M6", "field": "Hovedhøjde", "din": "3,0 mm", "target": "3,3 mm" },
+        { "dimension": "M6", "field": "Hoveddiameter", "din": "11,0 mm", "target": "11,3 mm" },
+        { "dimension": "M8", "field": "Hovedhøjde", "din": "4,0 mm", "target": "4,65 mm" },
+        { "dimension": "M8", "field": "Hoveddiameter", "din": "14,5 mm", "target": "15,8 mm" },
+        { "dimension": "M10", "field": "Hovedhøjde", "din": "5,0 mm", "target": "5,0 mm" },
+        { "dimension": "M10", "field": "Hoveddiameter", "din": "18,0 mm", "target": "18,3 mm" }
+      ]
+    }
+  ],
+  "07047": [
+    {
+      "targetPrefix": "00966",
+      "title": "ISO 7047 ↔ DIN 966",
+      "intro": "DIN 966 er den tidligere DIN-standard, som svarer til ISO 7047 for linsehoved undersænkede skruer med krydskærv.",
+      "useSkuLookup": true,
+      "summary": "Hovedhøjde og hoveddiameter er ændret på flere dimensioner.",
+      "differences": [
+        { "dimension": "M3", "field": "Hoveddiameter", "iso": "5,5 mm", "target": "5,6 mm" },
+        { "dimension": "M3,5", "field": "Hovedhøjde", "iso": "2,35 mm", "target": "1,93 mm" },
+        { "dimension": "M4", "field": "Hovedhøjde", "iso": "2,7 mm", "target": "2,2 mm" },
+        { "dimension": "M8", "field": "Hoveddiameter", "iso": "15,8 mm", "target": "14,5 mm" }
+      ]
+    }
+  ],
+
+  "07976": [
+    {
+      "targetPrefix": "01479",
+      "title": "DIN 7976 ↔ ISO 1479",
+      "intro": "ISO 1479 svarer til DIN 7976 for tyndpladeskruer med sekskanthoved.",
+      "useSkuLookup": true,
+      "summary": "ST 3.9 er udgået i ISO, ST 9.5 er tilføjet i ISO, og hovedhøjden er justeret på flere dimensioner.",
+      "differences": [
+        { "dimension": "ST 3.9", "field": "Dimension", "din": "Findes", "target": "Udgået" },
+        { "dimension": "ST 9.5", "field": "Dimension", "din": "Findes ikke", "target": "Tilføjet" },
+        { "dimension": "Flere dimensioner", "field": "Hovedhøjde", "din": "DIN-mål", "target": "Let justeret ISO-mål" }
+      ]
+    }
+  ],
+  "01479": [
+    {
+      "targetPrefix": "07976",
+      "title": "ISO 1479 ↔ DIN 7976",
+      "intro": "DIN 7976 er den tidligere DIN-standard, som svarer til ISO 1479 for tyndpladeskruer med sekskanthoved.",
+      "useSkuLookup": true,
+      "summary": "ST 3.9 findes kun i DIN, mens ST 9.5 findes i ISO. Hovedhøjden er justeret på flere dimensioner.",
+      "differences": [
+        { "dimension": "ST 3.9", "field": "Dimension", "iso": "Udgået", "target": "Findes" },
+        { "dimension": "ST 9.5", "field": "Dimension", "iso": "Tilføjet", "target": "Findes ikke" }
+      ]
+    }
+  ],
+
+  "07982": [
+    {
+      "targetPrefix": "07050",
+      "title": "DIN 7982 ↔ ISO 7050",
+      "intro": "ISO 7050 svarer til DIN 7982 for undersænkede tyndpladeskruer.",
+      "useSkuLookup": true,
+      "summary": "Forsænkningsvinklen er ændret fra DIN 80° til ISO 90°. ST 3.9 er udgået i ISO, og hovedhøjde samt hoveddiameter er ændret på flere dimensioner.",
+      "differences": [
+        { "dimension": "Alle relevante", "field": "Forsænkningsvinkel", "din": "80°", "target": "90°" },
+        { "dimension": "ST 3.9", "field": "Dimension", "din": "Findes", "target": "Udgået" },
+        { "dimension": "Flere dimensioner", "field": "Hovedhøjde", "din": "DIN-mål", "target": "Ændret ISO-mål" },
+        { "dimension": "Flere dimensioner", "field": "Hoveddiameter", "din": "DIN-mål", "target": "Ændret ISO-mål" }
+      ]
+    },
+    {
+      "targetPrefix": "14586",
+      "title": "DIN 7982 Torx ↔ ISO 14586",
+      "intro": "ISO 14586 svarer til Torx-udgaven af DIN 7982 for undersænkede tyndpladeskruer.",
+      "useSkuLookup": false,
+      "summary": "Forsænkningsvinklen er ændret fra DIN 80° til ISO 90°. ST 3.9 er udgået i ISO, og hovedhøjde samt hoveddiameter er ændret på flere dimensioner.",
+      "differences": [
+        { "dimension": "Alle relevante", "field": "Forsænkningsvinkel", "din": "80°", "target": "90°" },
+        { "dimension": "ST 3.9", "field": "Dimension", "din": "Findes", "target": "Udgået" }
+      ]
+    }
+  ],
+  "07050": [
+    {
+      "targetPrefix": "07982",
+      "title": "ISO 7050 ↔ DIN 7982",
+      "intro": "DIN 7982 er den tidligere DIN-standard, som svarer til ISO 7050 for undersænkede tyndpladeskruer.",
+      "useSkuLookup": true,
+      "summary": "Forsænkningsvinklen er ændret fra DIN 80° til ISO 90°. ST 3.9 er udgået i ISO, og hovedhøjde samt hoveddiameter er ændret på flere dimensioner.",
+      "differences": [
+        { "dimension": "Alle relevante", "field": "Forsænkningsvinkel", "iso": "90°", "target": "80°" },
+        { "dimension": "ST 3.9", "field": "Dimension", "iso": "Udgået", "target": "Findes" }
+      ]
+    }
+  ],
+  "14586": [
+    {
+      "targetPrefix": "07982",
+      "title": "ISO 14586 ↔ DIN 7982 Torx",
+      "intro": "DIN 7982 Torx er den DIN-relaterede udførelse, som svarer til ISO 14586.",
+      "useSkuLookup": false,
+      "summary": "Forsænkningsvinklen er ændret fra DIN 80° til ISO 90°. ST 3.9 er udgået i ISO, og hovedhøjde samt hoveddiameter er ændret på flere dimensioner.",
+      "differences": [
+        { "dimension": "Alle relevante", "field": "Forsænkningsvinkel", "iso": "90°", "target": "80°" },
+        { "dimension": "ST 3.9", "field": "Dimension", "iso": "Udgået", "target": "Findes" }
+      ]
+    }
+  ],
+
+  "07991": [
+    {
+      "targetPrefix": "10642",
+      "title": "DIN 7991 ↔ ISO 10642",
+      "intro": "ISO 10642 svarer til DIN 7991 for undersænkede skruer med indvendig sekskant.",
+      "useSkuLookup": true,
+      "summary": "Hovedhøjde, hoveddiameter og gevindlængde kan være ændret på flere dimensioner sammenlignet med DIN 7991.",
+      "differences": [
+        { "dimension": "M10", "field": "Hoveddiameter", "din": "20 mm", "target": "22,4 mm" },
+        { "dimension": "M12", "field": "Hoveddiameter", "din": "24 mm", "target": "26,8 mm" },
+        { "dimension": "M16", "field": "Hoveddiameter", "din": "30 mm", "target": "33,6 mm" },
+        { "dimension": "M20", "field": "Hoveddiameter", "din": "36 mm", "target": "40,32 mm" },
+        { "dimension": "Flere dimensioner", "field": "Gevindlængde", "din": "DIN-mål", "target": "Længere ISO-gevindparti" }
+      ]
+    }
+  ],
+  "10642": [
+  {
+    "targetPrefix": "07991",
+    "title": "ISO 10642 ↔ DIN 7991",
+    "intro": "DIN 7991 er den tidligere DIN-standard, som svarer til ISO 10642 for undersænkede skruer med indvendig sekskant.",
+    "useSkuLookup": true,
+    "summary": "Hovedhøjde, hoveddiameter og gevindlængde kan være ændret på flere dimensioner sammenlignet med DIN 7991.",
+    "differences": [
+      { "dimension": "M10", "field": "Hoveddiameter", "iso": "22,4 mm", "target": "20 mm" },
+      { "dimension": "M12", "field": "Hoveddiameter", "iso": "26,8 mm", "target": "24 mm" },
+      { "dimension": "M16", "field": "Hoveddiameter", "iso": "33,6 mm", "target": "30 mm" },
+      { "dimension": "M20", "field": "Hoveddiameter", "iso": "40,32 mm", "target": "36 mm" }
+    ]
+  }
+],
+
+  "06921": [
+    {
+      "targetPrefix": "01665",
+      "title": "DIN 6921 ↔ EN 1665",
+      "intro": "EN 1665 svarer til DIN 6921 for sekskantbolte med flange.",
+      "useSkuLookup": true,
+      "summary": "Styrkeklasse 12.9 er udgået i EN. Nøglevidde og hovedhøjde er ændret på udvalgte dimensioner.",
+      "differences": [
+        { "dimension": "12.9", "field": "Styrkeklasse", "din": "Findes", "target": "Udgået" },
+        { "dimension": "M10", "field": "Nøglevidde", "din": "15 mm", "target": "16 mm" },
+        { "dimension": "M12", "field": "Nøglevidde", "din": "16 mm", "target": "18 mm" },
+        { "dimension": "M16", "field": "Nøglevidde", "din": "21 mm", "target": "24 mm" },
+        { "dimension": "M10", "field": "Hovedhøjde", "din": "9,2 mm", "target": "10,4 mm" },
+        { "dimension": "M12", "field": "Hovedhøjde", "din": "11,5 mm", "target": "11,8 mm" },
+        { "dimension": "M16", "field": "Hovedhøjde", "din": "14,4 mm", "target": "15,4 mm" }
+      ]
+    }
+  ],
+  "01665": [
+    {
+      "targetPrefix": "06921",
+      "title": "EN 1665 ↔ DIN 6921",
+      "intro": "DIN 6921 svarer til EN 1665 for sekskantbolte med flange.",
+      "useSkuLookup": true,
+      "summary": "DIN 6921 omfatter også styrkeklasse 12.9. Nøglevidde og hovedhøjde kan afvige på udvalgte dimensioner.",
+      "differences": [
+        { "dimension": "12.9", "field": "Styrkeklasse", "en": "Udgået", "target": "Findes" },
+        { "dimension": "M10", "field": "Nøglevidde", "en": "16 mm", "target": "15 mm" },
+        { "dimension": "M12", "field": "Nøglevidde", "en": "18 mm", "target": "16 mm" },
+        { "dimension": "M16", "field": "Nøglevidde", "en": "24 mm", "target": "21 mm" }
+      ]
+    }
+  ],
+
+  "00439": [
+    {
+      "targetPrefix": "04035",
+      "title": "DIN 439 ↔ ISO 4035",
+      "intro": "ISO 4035 svarer til DIN 439 for lave sekskantmøtrikker.",
+      "useSkuLookup": true,
+      "summary": "Nøglevidden på møtrikken er ændret på M10, M12, M14 og M22.",
+      "differences": [
+        { "dimension": "M10", "field": "Nøglevidde", "din": "17 mm", "target": "16 mm" },
+        { "dimension": "M12", "field": "Nøglevidde", "din": "19 mm", "target": "18 mm" },
+        { "dimension": "M14", "field": "Nøglevidde", "din": "22 mm", "target": "21 mm" },
+        { "dimension": "M22", "field": "Nøglevidde", "din": "32 mm", "target": "34 mm" }
+      ]
+    },
+    {
+      "targetPrefix": "08675",
+      "title": "DIN 439 ↔ ISO 8675",
+      "intro": "ISO 8675 svarer til DIN 439 for lave sekskantmøtrikker med fingevind.",
+      "useSkuLookup": true,
+      "summary": "Nøglevidden på møtrikken er ændret på M10, M12, M14 og M22.",
+      "differences": [
+        { "dimension": "M10", "field": "Nøglevidde", "din": "17 mm", "target": "16 mm" },
+        { "dimension": "M12", "field": "Nøglevidde", "din": "19 mm", "target": "18 mm" },
+        { "dimension": "M14", "field": "Nøglevidde", "din": "22 mm", "target": "21 mm" },
+        { "dimension": "M22", "field": "Nøglevidde", "din": "32 mm", "target": "34 mm" }
+      ]
+    }
+  ],
+  "04035": [
+    {
+      "targetPrefix": "00439",
+      "title": "ISO 4035 ↔ DIN 439",
+      "intro": "DIN 439 svarer til ISO 4035 for lave sekskantmøtrikker.",
+      "useSkuLookup": true,
+      "summary": "Nøglevidden på møtrikken er ændret på M10, M12, M14 og M22.",
+      "differences": [
+        { "dimension": "M10", "field": "Nøglevidde", "iso": "16 mm", "target": "17 mm" },
+        { "dimension": "M12", "field": "Nøglevidde", "iso": "18 mm", "target": "19 mm" },
+        { "dimension": "M14", "field": "Nøglevidde", "iso": "21 mm", "target": "22 mm" },
+        { "dimension": "M22", "field": "Nøglevidde", "iso": "34 mm", "target": "32 mm" }
+      ]
+    }
+  ],
+  "08675": [
+    {
+      "targetPrefix": "00439",
+      "title": "ISO 8675 ↔ DIN 439",
+      "intro": "DIN 439 svarer til ISO 8675 for lave sekskantmøtrikker med fingevind.",
+      "useSkuLookup": true,
+      "summary": "Nøglevidden på møtrikken er ændret på M10, M12, M14 og M22.",
+      "differences": [
+        { "dimension": "M10", "field": "Nøglevidde", "iso": "16 mm", "target": "17 mm" },
+        { "dimension": "M12", "field": "Nøglevidde", "iso": "18 mm", "target": "19 mm" },
+        { "dimension": "M14", "field": "Nøglevidde", "iso": "21 mm", "target": "22 mm" },
+        { "dimension": "M22", "field": "Nøglevidde", "iso": "34 mm", "target": "32 mm" }
+      ]
+    }
+  ],
+
+  "00934": [
+    {
+      "targetPrefix": "04032",
+      "title": "DIN 934 ↔ ISO 4032",
+      "intro": "ISO 4032 svarer til DIN 934 for almindelige sekskantmøtrikker.",
+      "useSkuLookup": true,
+      "summary": "Nøglevidde og møtrikhøjde er ændret på flere dimensioner.",
+      "differences": [
+        { "dimension": "M5", "field": "Møtrikhøjde", "din": "4,0 mm", "target": "4,7 mm" },
+        { "dimension": "M6", "field": "Møtrikhøjde", "din": "5,0 mm", "target": "5,2 mm" },
+        { "dimension": "M8", "field": "Møtrikhøjde", "din": "6,5 mm", "target": "6,8 mm" },
+        { "dimension": "M10", "field": "Nøglevidde", "din": "17 mm", "target": "16 mm" },
+        { "dimension": "M10", "field": "Møtrikhøjde", "din": "8,0 mm", "target": "8,4 mm" },
+        { "dimension": "M12", "field": "Nøglevidde", "din": "19 mm", "target": "18 mm" },
+        { "dimension": "M12", "field": "Møtrikhøjde", "din": "10,0 mm", "target": "10,8 mm" },
+        { "dimension": "M14", "field": "Nøglevidde", "din": "22 mm", "target": "21 mm" },
+        { "dimension": "M14", "field": "Møtrikhøjde", "din": "11,0 mm", "target": "12,8 mm" },
+        { "dimension": "M16", "field": "Møtrikhøjde", "din": "13,0 mm", "target": "14,8 mm" },
+        { "dimension": "M20", "field": "Møtrikhøjde", "din": "16,0 mm", "target": "18,0 mm" },
+        { "dimension": "M22", "field": "Nøglevidde", "din": "32 mm", "target": "34 mm" },
+        { "dimension": "M24", "field": "Møtrikhøjde", "din": "19,0 mm", "target": "21,5 mm" },
+        { "dimension": "M36", "field": "Møtrikhøjde", "din": "29,0 mm", "target": "31,0 mm" },
+        { "dimension": "M39", "field": "Møtrikhøjde", "din": "31,0 mm", "target": "33,4 mm" }
+      ]
+    },
+    {
+      "targetPrefix": "04033",
+      "title": "DIN 934 ↔ ISO 4033",
+      "intro": "ISO 4033 er en ISO-standard for sekskantmøtrikker og er beslægtet med DIN 934.",
+      "useSkuLookup": true,
+      "summary": "Nøglevidde og møtrikhøjde kan afvige på flere dimensioner.",
+      "differences": [
+        { "dimension": "M10", "field": "Nøglevidde", "din": "17 mm", "target": "16 mm" },
+        { "dimension": "M12", "field": "Nøglevidde", "din": "19 mm", "target": "18 mm" },
+        { "dimension": "M14", "field": "Nøglevidde", "din": "22 mm", "target": "21 mm" },
+        { "dimension": "M22", "field": "Nøglevidde", "din": "32 mm", "target": "34 mm" }
+      ]
+    },
+    {
+      "targetPrefix": "08673",
+      "title": "DIN 934 ↔ ISO 8673",
+      "intro": "ISO 8673 er en ISO-standard for sekskantmøtrikker med fingevind og er beslægtet med DIN 934.",
+      "useSkuLookup": true,
+      "summary": "Nøglevidde og møtrikhøjde kan afvige på flere dimensioner.",
+      "differences": [
+        { "dimension": "M10", "field": "Nøglevidde", "din": "17 mm", "target": "16 mm" },
+        { "dimension": "M12", "field": "Nøglevidde", "din": "19 mm", "target": "18 mm" },
+        { "dimension": "M14", "field": "Nøglevidde", "din": "22 mm", "target": "21 mm" },
+        { "dimension": "M22", "field": "Nøglevidde", "din": "32 mm", "target": "34 mm" }
+      ]
+    }
+  ],
+  "04032": [
+    {
+      "targetPrefix": "00934",
+      "title": "ISO 4032 ↔ DIN 934",
+      "intro": "DIN 934 er den traditionelle DIN-standard, som svarer til ISO 4032 for almindelige sekskantmøtrikker.",
+      "useSkuLookup": true,
+      "summary": "Nøglevidde og møtrikhøjde er ændret på flere dimensioner.",
+      "differences":  [
+      { "dimension": "M5", "field": "Møtrikhøjde", "iso": "4,7 mm", "target": "4,0 mm" },
+      { "dimension": "M6", "field": "Møtrikhøjde", "iso": "5,2 mm", "target": "5,0 mm" },
+      { "dimension": "M8", "field": "Møtrikhøjde", "iso": "6,8 mm", "target": "6,5 mm" },
+
+      { "dimension": "M10", "field": "Nøglevidde", "iso": "16 mm", "target": "17 mm" },
+      { "dimension": "M10", "field": "Møtrikhøjde", "iso": "8,4 mm", "target": "8,0 mm" },
+
+      { "dimension": "M12", "field": "Nøglevidde", "iso": "18 mm", "target": "19 mm" },
+      { "dimension": "M12", "field": "Møtrikhøjde", "iso": "10,8 mm", "target": "10,0 mm" },
+
+      { "dimension": "M14", "field": "Nøglevidde", "iso": "21 mm", "target": "22 mm" },
+      { "dimension": "M14", "field": "Møtrikhøjde", "iso": "12,8 mm", "target": "11,0 mm" },
+
+      { "dimension": "M16", "field": "Møtrikhøjde", "iso": "14,8 mm", "target": "13,0 mm" },
+      { "dimension": "M20", "field": "Møtrikhøjde", "iso": "18,0 mm", "target": "16,0 mm" },
+
+      { "dimension": "M22", "field": "Nøglevidde", "iso": "34 mm", "target": "32 mm" },
+
+      { "dimension": "M24", "field": "Møtrikhøjde", "iso": "21,5 mm", "target": "19,0 mm" },
+      { "dimension": "M36", "field": "Møtrikhøjde", "iso": "31,0 mm", "target": "29,0 mm" },
+      { "dimension": "M39", "field": "Møtrikhøjde", "iso": "33,4 mm", "target": "31,0 mm" }
+    ]
+    }
+  ],
+  "04033": [
+    {
+      "targetPrefix": "00934",
+      "title": "ISO 4033 ↔ DIN 934",
+      "intro": "DIN 934 er den traditionelle DIN-standard, som er beslægtet med ISO 4033.",
+      "useSkuLookup": true,
+      "summary": "Nøglevidde og møtrikhøjde kan afvige på udvalgte dimensioner.",
+      "differences": [
+        { "dimension": "M10", "field": "Nøglevidde", "iso": "16 mm", "target": "17 mm" },
+        { "dimension": "M12", "field": "Nøglevidde", "iso": "18 mm", "target": "19 mm" },
+        { "dimension": "M14", "field": "Nøglevidde", "iso": "21 mm", "target": "22 mm" },
+        { "dimension": "M22", "field": "Nøglevidde", "iso": "34 mm", "target": "32 mm" }
+      ]
+    }
+  ],
+  "08673": [
+    {
+      "targetPrefix": "00934",
+      "title": "ISO 8673 ↔ DIN 934",
+      "intro": "DIN 934 er den traditionelle DIN-standard, som er beslægtet med ISO 8673 for sekskantmøtrikker med fingevind.",
+      "useSkuLookup": true,
+      "summary": "Nøglevidde og møtrikhøjde kan afvige på udvalgte dimensioner.",
+      "differences": [
+        { "dimension": "M10", "field": "Nøglevidde", "iso": "16 mm", "target": "17 mm" },
+        { "dimension": "M12", "field": "Nøglevidde", "iso": "18 mm", "target": "19 mm" },
+        { "dimension": "M14", "field": "Nøglevidde", "iso": "21 mm", "target": "22 mm" },
+        { "dimension": "M22", "field": "Nøglevidde", "iso": "34 mm", "target": "32 mm" }
+      ]
+    }
+  ],
+
+  "00980": [
+    {
+      "targetPrefix": "07042",
+      "title": "DIN 980 ↔ ISO 7042",
+      "intro": "ISO 7042 svarer i hovedtræk til DIN 980 for selvlåsende sekskantmøtrikker i helmetal.",
+      "useSkuLookup": true,
+      "summary": "Nøglevidde, møtrikhøjde og wrenching height er ændret på flere dimensioner.",
+      "differences": [
+        { "dimension": "M10", "field": "Nøglevidde", "din": "17 mm", "target": "16 mm" },
+        { "dimension": "M12", "field": "Nøglevidde", "din": "19 mm", "target": "18 mm" },
+        { "dimension": "M14", "field": "Nøglevidde", "din": "22 mm", "target": "21 mm" },
+        { "dimension": "M14", "field": "Møtrikhøjde", "din": "14,0 mm", "target": "14,1 mm" },
+        { "dimension": "M16", "field": "Møtrikhøjde", "din": "16,0 mm", "target": "16,4 mm" },
+        { "dimension": "M20", "field": "Møtrikhøjde", "din": "20,0 mm", "target": "20,3 mm" },
+        { "dimension": "Flere dimensioner", "field": "Wrenching height", "din": "DIN-mål", "target": "Ændret ISO-mål" }
+      ]
+    }
+  ],
+  "07042": [
+    {
+      "targetPrefix": "00980",
+      "title": "ISO 7042 ↔ DIN 980",
+      "intro": "DIN 980 svarer i hovedtræk til ISO 7042 for selvlåsende sekskantmøtrikker i helmetal.",
+      "useSkuLookup": true,
+      "summary": "Nøglevidde, møtrikhøjde og wrenching height er ændret på flere dimensioner.",
+      "differences": [
+        { "dimension": "M10", "field": "Nøglevidde", "iso": "16 mm", "target": "17 mm" },
+        { "dimension": "M12", "field": "Nøglevidde", "iso": "18 mm", "target": "19 mm" },
+        { "dimension": "M14", "field": "Nøglevidde", "iso": "21 mm", "target": "22 mm" }
+      ]
+    }
+  ],
+
+  "06925": [
+    {
+      "targetPrefix": "10513",
+      "title": "DIN 6925 ↔ ISO 10513",
+      "intro": "ISO 10513 svarer i hovedtræk til DIN 6925 for selvlåsende sekskantmøtrikker.",
+      "useSkuLookup": true,
+      "summary": "DIN 6925 følger allerede ISO-nøglevidderne, men møtrikhøjde og wrenching height kan afvige.",
+      "differences": [
+        { "dimension": "M10", "field": "Nøglevidde", "din": "16 mm", "target": "16 mm" },
+        { "dimension": "M12", "field": "Nøglevidde", "din": "18 mm", "target": "18 mm" },
+        { "dimension": "M14", "field": "Nøglevidde", "din": "21 mm", "target": "21 mm" },
+        { "dimension": "Flere dimensioner", "field": "Møtrikhøjde", "din": "DIN-mål", "target": "ISO-mål kan afvige" },
+        { "dimension": "Flere dimensioner", "field": "Wrenching height", "din": "DIN-mål", "target": "ISO-mål kan afvige" }
+      ]
+    }
+  ],
+  "10513": [
+    {
+      "targetPrefix": "06925",
+      "title": "ISO 10513 ↔ DIN 6925",
+      "intro": "DIN 6925 svarer i hovedtræk til ISO 10513 for selvlåsende sekskantmøtrikker.",
+      "useSkuLookup": true,
+      "summary": "DIN 6925 følger allerede ISO-nøglevidderne, men møtrikhøjde og wrenching height kan afvige.",
+      "differences": [
+        { "dimension": "M10", "field": "Nøglevidde", "iso": "16 mm", "target": "16 mm" },
+        { "dimension": "M12", "field": "Nøglevidde", "iso": "18 mm", "target": "18 mm" },
+        { "dimension": "M14", "field": "Nøglevidde", "iso": "21 mm", "target": "21 mm" }
+      ]
+    }
+  ],
+
+  "00985": [
+    {
+      "targetPrefix": "10511",
+      "title": "DIN 985 ↔ ISO 10511",
+      "intro": "ISO 10511 svarer funktionelt til DIN 985 for låsemøtrikker med kunststofring.",
+      "useSkuLookup": true,
+      "summary": "ISO 10511 er markant lavere end DIN 985 på flere dimensioner. Nøglevidden er også ændret ved M10, M12, M14 og M22.",
+      "differences": [
+        { "dimension": "M7", "field": "Dimension", "din": "Findes", "target": "Findes ikke" },
+        { "dimension": "M8", "field": "Møtrikhøjde", "din": "8,0 mm", "target": "6,76 mm" },
+        { "dimension": "M10", "field": "Nøglevidde", "din": "17 mm", "target": "16 mm" },
+        { "dimension": "M10", "field": "Møtrikhøjde", "din": "10,0 mm", "target": "8,56 mm" },
+        { "dimension": "M12", "field": "Nøglevidde", "din": "19 mm", "target": "18 mm" },
+        { "dimension": "M12", "field": "Møtrikhøjde", "din": "12,0 mm", "target": "10,23 mm" },
+        { "dimension": "M14", "field": "Nøglevidde", "din": "22 mm", "target": "21 mm" },
+        { "dimension": "M14", "field": "Møtrikhøjde", "din": "14,0 mm", "target": "11,32 mm" },
+        { "dimension": "M16", "field": "Møtrikhøjde", "din": "16,0 mm", "target": "12,42 mm" },
+        { "dimension": "M18", "field": "Dimension", "din": "Findes", "target": "Findes ikke" },
+        { "dimension": "M20", "field": "Møtrikhøjde", "din": "20,0 mm", "target": "14,9 mm" },
+        { "dimension": "M22", "field": "Nøglevidde", "din": "32 mm", "target": "34 mm" },
+        { "dimension": "M24", "field": "Møtrikhøjde", "din": "24,0 mm", "target": "17,8 mm" },
+        { "dimension": "M27", "field": "Dimension", "din": "Findes", "target": "Findes ikke" },
+        { "dimension": "M30", "field": "Møtrikhøjde", "din": "30,0 mm", "target": "22,2 mm" },
+        { "dimension": "M36", "field": "Møtrikhøjde", "din": "36,0 mm", "target": "25,5 mm" }
+      ]
+    }
+  ],
+  "10511": [
+    {
+      "targetPrefix": "00985",
+      "title": "ISO 10511 ↔ DIN 985",
+      "intro": "DIN 985 er den traditionelle DIN-standard for låsemøtrikker med kunststofring og svarer funktionelt til ISO 10511.",
+      "useSkuLookup": true,
+      "summary": "DIN 985 er højere end ISO 10511 på flere dimensioner og findes i flere store dimensioner end ISO-serien.",
+      "differences": [
+        { "dimension": "M10", "field": "Møtrikhøjde", "iso": "8,56 mm", "target": "10,0 mm" },
+        { "dimension": "M12", "field": "Møtrikhøjde", "iso": "10,23 mm", "target": "12,0 mm" },
+        { "dimension": "M16", "field": "Møtrikhøjde", "iso": "12,42 mm", "target": "16,0 mm" },
+        { "dimension": "M20", "field": "Møtrikhøjde", "iso": "14,9 mm", "target": "20,0 mm" },
+        { "dimension": "M24", "field": "Møtrikhøjde", "iso": "17,8 mm", "target": "24,0 mm" }
+      ]
+    }
+  ],
+
+  "06923": [
+    {
+      "targetPrefix": "01661",
+      "title": "DIN 6923 ↔ EN 1661",
+      "intro": "EN 1661 svarer i hovedtræk til DIN 6923 for flangemøtrikker.",
+      "useSkuLookup": true,
+      "summary": "Den væsentligste forskel er nøglevidden på M10, som er 16 mm i EN mod 15 mm i DIN.",
+      "differences": [
+        { "dimension": "M10", "field": "Nøglevidde", "din": "15 mm", "target": "16 mm" }
+      ]
+    }
+  ],
+  "01661": [
+    {
+      "targetPrefix": "06923",
+      "title": "EN 1661 ↔ DIN 6923",
+      "intro": "DIN 6923 svarer i hovedtræk til EN 1661 for flangemøtrikker.",
+      "useSkuLookup": true,
+      "summary": "Den væsentligste forskel er nøglevidden på M10, som er 15 mm i DIN mod 16 mm i EN.",
+      "differences": [
+        { "dimension": "M10", "field": "Nøglevidde", "en": "16 mm", "target": "15 mm" }
+      ]
+    }
+  ],
+
+  "06926": [
+    {
+      "targetPrefix": "01663",
+      "title": "DIN 6926 ↔ EN 1663",
+      "intro": "EN 1663 svarer i hovedtræk til DIN 6926 for låseflangemøtrikker.",
+      "useSkuLookup": true,
+      "summary": "Den væsentligste forskel er nøglevidden på M10, som er 16 mm i EN mod 15 mm i DIN.",
+      "differences": [
+        { "dimension": "M10", "field": "Nøglevidde", "din": "15 mm", "target": "16 mm" }
+      ]
+    }
+  ],
+  "01663": [
+    {
+      "targetPrefix": "06926",
+      "title": "EN 1663 ↔ DIN 6926",
+      "intro": "DIN 6926 svarer i hovedtræk til EN 1663 for låseflangemøtrikker.",
+      "useSkuLookup": true,
+      "summary": "Den væsentligste forskel er nøglevidden på M10, som er 15 mm i DIN mod 16 mm i EN.",
+      "differences": [
+        { "dimension": "M10", "field": "Nøglevidde", "en": "16 mm", "target": "15 mm" }
+      ]
+    }
+  ],
+
+  "00982": [
+    {
+      "targetPrefix": "07040",
+      "title": "DIN 982 ↔ ISO 7040",
+      "intro": "ISO 7040 svarer i hovedtræk til DIN 982 for høje låsemøtrikker med kunststofring.",
+      "useSkuLookup": true,
+      "summary": "Geometriske mål kan afvige afhængigt af dimension og udførelse.",
+      "differences": []
+    }
+  ],
+  "07040": [
+    {
+      "targetPrefix": "00982",
+      "title": "ISO 7040 ↔ DIN 982",
+      "intro": "DIN 982 svarer i hovedtræk til ISO 7040 for høje låsemøtrikker med kunststofring.",
+      "useSkuLookup": true,
+      "summary": "Geometriske mål kan afvige afhængigt af dimension og udførelse.",
+      "differences": []
+    }
+  ],
+
+  "00125": [
+    {
+      "requiredType": "A",
+      "targetPrefix": "07089",
+      "title": "DIN 125 Type A ↔ ISO 7089",
+      "intro": "ISO 7089 svarer til DIN 125 Type A for plane skiver.",
+      "useSkuLookup": false,
+      "summary": "ISO 7089 anvender hårdhedsklasse 200 HV mod DIN 125 Type A med 140 HV. Huldiameteren er ændret fra M39 og opefter.",
+      "differences": [
+        { "dimension": "Alle", "field": "Hårdhed", "din": "140 HV", "target": "200 HV" },
+        { "dimension": "M39", "field": "Huldiameter", "din": "40 mm", "target": "42 mm" },
+        { "dimension": "M42", "field": "Huldiameter", "din": "43 mm", "target": "45 mm" },
+        { "dimension": "M45", "field": "Huldiameter", "din": "46 mm", "target": "48 mm" },
+        { "dimension": "M48", "field": "Huldiameter", "din": "50 mm", "target": "52 mm" },
+        { "dimension": "M52", "field": "Huldiameter", "din": "54 mm", "target": "56 mm" },
+        { "dimension": "M56", "field": "Huldiameter", "din": "58 mm", "target": "62 mm" },
+        { "dimension": "M60", "field": "Huldiameter", "din": "62 mm", "target": "66 mm" },
+        { "dimension": "M64", "field": "Huldiameter", "din": "66 mm", "target": "70 mm" },
+        { "dimension": "M68", "field": "Huldiameter", "din": "70 mm", "target": "74 mm" },
+        { "dimension": "M72", "field": "Huldiameter", "din": "74 mm", "target": "78 mm" },
+        { "dimension": "M76", "field": "Huldiameter", "din": "78 mm", "target": "82 mm" },
+        { "dimension": "M80", "field": "Huldiameter", "din": "82 mm", "target": "86 mm" },
+        { "dimension": "M90", "field": "Huldiameter", "din": "93 mm", "target": "96 mm" }
+      ]
+    },
+    {
+      "requiredType": "B",
+      "targetPrefix": "07090",
+      "title": "DIN 125 Type B ↔ ISO 7090",
+      "intro": "ISO 7090 svarer til DIN 125 Type B for plane skiver.",
+      "useSkuLookup": false,
+      "summary": "ISO 7090 anvender hårdhedsklasse 200 HV mod DIN 125 Type B med 140 HV. Huldiameteren er ændret fra M39 og opefter.",
+      "differences": [
+        { "dimension": "Alle", "field": "Hårdhed", "din": "140 HV", "target": "200 HV" },
+        { "dimension": "M39", "field": "Huldiameter", "din": "40 mm", "target": "42 mm" },
+        { "dimension": "M42", "field": "Huldiameter", "din": "43 mm", "target": "45 mm" },
+        { "dimension": "M45", "field": "Huldiameter", "din": "46 mm", "target": "48 mm" },
+        { "dimension": "M48", "field": "Huldiameter", "din": "50 mm", "target": "52 mm" },
+        { "dimension": "M52", "field": "Huldiameter", "din": "54 mm", "target": "56 mm" },
+        { "dimension": "M56", "field": "Huldiameter", "din": "58 mm", "target": "62 mm" },
+        { "dimension": "M60", "field": "Huldiameter", "din": "62 mm", "target": "66 mm" },
+        { "dimension": "M64", "field": "Huldiameter", "din": "66 mm", "target": "70 mm" },
+        { "dimension": "M68", "field": "Huldiameter", "din": "70 mm", "target": "74 mm" },
+        { "dimension": "M72", "field": "Huldiameter", "din": "74 mm", "target": "78 mm" },
+        { "dimension": "M76", "field": "Huldiameter", "din": "78 mm", "target": "82 mm" },
+        { "dimension": "M80", "field": "Huldiameter", "din": "82 mm", "target": "86 mm" },
+        { "dimension": "M90", "field": "Huldiameter", "din": "93 mm", "target": "96 mm" }
+      ]
+    }
+  ],
+  "07089": [
+    {
+      "targetPrefix": "00125",
+      "title": "ISO 7089 ↔ DIN 125 Type A",
+      "intro": "DIN 125 Type A er den traditionelle DIN-standard, som svarer til ISO 7089 for plane skiver.",
+      "useSkuLookup": false,
+      "summary": "ISO 7089 anvender hårdhedsklasse 200 HV mod DIN 125 Type A med 140 HV. Huldiameteren er ændret fra M39 og opefter.",
+      "differences": [
+        { "dimension": "Alle", "field": "Hårdhed", "iso": "200 HV", "target": "140 HV" },
+        { "dimension": "M39", "field": "Huldiameter", "iso": "42 mm", "target": "40 mm" },
+        { "dimension": "M90", "field": "Huldiameter", "iso": "96 mm", "target": "93 mm" }
+      ]
+    }
+  ],
+  "07090": [
+    {
+      "targetPrefix": "00125",
+      "title": "ISO 7090 ↔ DIN 125 Type B",
+      "intro": "DIN 125 Type B er den traditionelle DIN-standard, som svarer til ISO 7090 for plane skiver.",
+      "useSkuLookup": false,
+      "summary": "ISO 7090 anvender hårdhedsklasse 200 HV mod DIN 125 Type B med 140 HV. Huldiameteren er ændret fra M39 og opefter.",
+      "differences": [
+        { "dimension": "Alle", "field": "Hårdhed", "iso": "200 HV", "target": "140 HV" },
+        { "dimension": "M39", "field": "Huldiameter", "iso": "42 mm", "target": "40 mm" },
+        { "dimension": "M90", "field": "Huldiameter", "iso": "96 mm", "target": "93 mm" }
+      ]
+    }
+  ],
+
+  "09021": [
+    {
+      "targetPrefix": "07093",
+      "title": "DIN 9021 ↔ ISO 7093",
+      "intro": "ISO 7093 svarer til DIN 9021 for store plane skiver.",
+      "useSkuLookup": true,
+      "summary": "Der er ingen væsentlige tekniske ændringer registreret i det indsamlede datagrundlag.",
+      "differences": []
+    }
+  ],
+  "07093": [
+    {
+      "targetPrefix": "09021",
+      "title": "ISO 7093 ↔ DIN 9021",
+      "intro": "DIN 9021 er den traditionelle DIN-standard, som svarer til ISO 7093 for store plane skiver.",
+      "useSkuLookup": true,
+      "summary": "Der er ingen væsentlige tekniske ændringer registreret i det indsamlede datagrundlag.",
+      "differences": []
+    }
+  ],
+
+  "00001": [
+    {
+      "targetPrefix": "02339",
+      "title": "DIN 1 ↔ ISO 2339",
+      "intro": "ISO 2339 svarer til DIN 1 for koniske stifter.",
+      "useSkuLookup": true,
+      "summary": "ISO-standarden angiver længden inklusive den afrundede ende, mens DIN angiver længden eksklusive den afrundede ende.",
+      "differences": [
+        { "dimension": "Alle relevante", "field": "Længdeangivelse", "din": "Ekskl. afrundet ende", "target": "Inkl. afrundet ende" }
+      ]
+    }
+  ],
+  "00007": [
+    {
+      "targetPrefix": "02338",
+      "title": "DIN 7 ↔ ISO 2338",
+      "intro": "ISO 2338 svarer til DIN 7 for cylindriske stifter.",
+      "useSkuLookup": true,
+      "summary": "ISO-standarden angiver længden inklusive den afrundede ende, mens DIN angiver længden eksklusive den afrundede ende.",
+      "differences": [
+        { "dimension": "Alle relevante", "field": "Længdeangivelse", "din": "Ekskl. afrundet ende", "target": "Inkl. afrundet ende" }
+      ]
+    }
+  ],
+  "02338": [
+  {
+    "targetPrefix": "00007",
+    "title": "ISO 2338 ↔ DIN 7",
+    "intro": "DIN 7 er den traditionelle DIN-standard, som svarer til ISO 2338 for cylindriske stifter.",
+    "useSkuLookup": true,
+    "summary": "ISO-standarden angiver længden inklusive den afrundede ende, mens DIN angiver længden eksklusive den afrundede ende.",
+    "differences": [
+      {
+        "dimension": "Alle relevante",
+        "field": "Længdeangivelse",
+        "iso": "Inkl. afrundet ende",
+        "target": "Ekskl. afrundet ende"
+      }
+    ]
+  }
+],
+
+  "01471": [
+    {
+      "targetPrefix": "08744",
+      "title": "DIN 1471 ↔ ISO 8744",
+      "intro": "ISO 8744 svarer til DIN 1471 for kærvstifter.",
+      "useSkuLookup": true,
+      "summary": "ISO-standarden angiver længden inklusive den afrundede ende, mens DIN angiver længden eksklusive den afrundede ende.",
+      "differences": [
+        { "dimension": "Alle relevante", "field": "Længdeangivelse", "din": "Ekskl. afrundet ende", "target": "Inkl. afrundet ende" }
+      ]
+    }
+  ],
+  "01472": [
+    {
+      "targetPrefix": "08745",
+      "title": "DIN 1472 ↔ ISO 8745",
+      "intro": "ISO 8745 svarer til DIN 1472 for kærvstifter.",
+      "useSkuLookup": true,
+      "summary": "ISO-standarden angiver længden inklusive den afrundede ende, mens DIN angiver længden eksklusive den afrundede ende.",
+      "differences": [
+        { "dimension": "Alle relevante", "field": "Længdeangivelse", "din": "Ekskl. afrundet ende", "target": "Inkl. afrundet ende" }
+      ]
+    }
+  ],
+  "01473": [
+    {
+      "targetPrefix": "08740",
+      "title": "DIN 1473 ↔ ISO 8740",
+      "intro": "ISO 8740 svarer til DIN 1473 for kærvstifter.",
+      "useSkuLookup": true,
+      "summary": "ISO-standarden angiver længden inklusive den afrundede ende, mens DIN angiver længden eksklusive den afrundede ende.",
+      "differences": [
+        { "dimension": "Alle relevante", "field": "Længdeangivelse", "din": "Ekskl. afrundet ende", "target": "Inkl. afrundet ende" }
+      ]
+    }
+  ],
+  "01474": [
+    {
+      "targetPrefix": "08741",
+      "title": "DIN 1474 ↔ ISO 8741",
+      "intro": "ISO 8741 svarer til DIN 1474 for kærvstifter.",
+      "useSkuLookup": true,
+      "summary": "ISO-standarden angiver længden inklusive den afrundede ende, mens DIN angiver længden eksklusive den afrundede ende.",
+      "differences": [
+        { "dimension": "Alle relevante", "field": "Længdeangivelse", "din": "Ekskl. afrundet ende", "target": "Inkl. afrundet ende" }
+      ]
+    }
+  ],
+  "01475": [
+    {
+      "targetPrefix": "08742",
+      "title": "DIN 1475 ↔ ISO 8742",
+      "intro": "ISO 8742 svarer til DIN 1475 for kærvstifter.",
+      "useSkuLookup": true,
+      "summary": "ISO-standarden angiver længden inklusive den afrundede ende, mens DIN angiver længden eksklusive den afrundede ende.",
+      "differences": [
+        { "dimension": "Alle relevante", "field": "Længdeangivelse", "din": "Ekskl. afrundet ende", "target": "Inkl. afrundet ende" }
+      ]
+    }
+  ],
+
+  "00094": [
+    {
+      "targetPrefix": "01234",
+      "title": "DIN 94 ↔ ISO 1234",
+      "intro": "ISO 1234 svarer til DIN 94 for splitter.",
+      "useSkuLookup": true,
+      "summary": "Der er ingen væsentlige tekniske ændringer mellem standarderne.",
+      "differences": []
+    }
+  ],
+  "00551": [
+    {
+      "targetPrefix": "04766",
+      "title": "DIN 551 ↔ ISO 4766",
+      "intro": "ISO 4766 svarer til DIN 551.",
+      "useSkuLookup": true,
+      "summary": "Der er ingen væsentlige tekniske ændringer mellem standarderne.",
+      "differences": []
+    }
+  ],
+  "00553": [
+    {
+      "targetPrefix": "07434",
+      "title": "DIN 553 ↔ ISO 7434",
+      "intro": "ISO 7434 svarer til DIN 553.",
+      "useSkuLookup": true,
+      "summary": "Der er ingen væsentlige tekniske ændringer mellem standarderne.",
+      "differences": []
+    }
+  ],
+  "00913": [
+    {
+      "targetPrefix": "04026",
+      "title": "DIN 913 ↔ ISO 4026",
+      "intro": "ISO 4026 svarer til DIN 913 for pinolskruer.",
+      "useSkuLookup": true,
+      "summary": "Der er ingen væsentlige tekniske ændringer mellem standarderne.",
+      "differences": []
+    }
+  ],
+  "00914": [
+    {
+      "targetPrefix": "04027",
+      "title": "DIN 914 ↔ ISO 4027",
+      "intro": "ISO 4027 svarer til DIN 914 for pinolskruer.",
+      "useSkuLookup": true,
+      "summary": "Der er ingen væsentlige tekniske ændringer mellem standarderne.",
+      "differences": []
+    }
+  ],
+  "00915": [
+    {
+      "targetPrefix": "04028",
+      "title": "DIN 915 ↔ ISO 4028",
+      "intro": "ISO 4028 svarer til DIN 915 for pinolskruer.",
+      "useSkuLookup": true,
+      "summary": "Der er ingen væsentlige tekniske ændringer mellem standarderne.",
+      "differences": []
+    }
+  ],
+  "00916": [
+    {
+      "targetPrefix": "04029",
+      "title": "DIN 916 ↔ ISO 4029",
+      "intro": "ISO 4029 svarer til DIN 916 for pinolskruer.",
+      "useSkuLookup": true,
+      "summary": "Der er ingen væsentlige tekniske ændringer mellem standarderne.",
+      "differences": []
+    }
+  ],
+  "07343": [
+    {
+      "targetPrefix": "08750",
+      "title": "DIN 7343 ↔ ISO 8750",
+      "intro": "ISO 8750 svarer til DIN 7343.",
+      "useSkuLookup": true,
+      "summary": "Der er ingen væsentlige tekniske ændringer mellem standarderne.",
+      "differences": []
+    }
+  ],
+  "07344": [
+    {
+      "targetPrefix": "08748",
+      "title": "DIN 7344 ↔ ISO 8748",
+      "intro": "ISO 8748 svarer til DIN 7344.",
+      "useSkuLookup": true,
+      "summary": "Der er ingen væsentlige tekniske ændringer mellem standarderne.",
+      "differences": []
+    }
+  ],
+  "07346": [
+    {
+      "targetPrefix": "13337",
+      "title": "DIN 7346 ↔ ISO 13337",
+      "intro": "ISO 13337 svarer til DIN 7346.",
+      "useSkuLookup": true,
+      "summary": "Der er ingen væsentlige tekniske ændringer mellem standarderne.",
+      "differences": []
+    }
+  ],
+  "07977": [
+    {
+      "targetPrefix": "08737",
+      "title": "DIN 7977 ↔ ISO 8737",
+      "intro": "ISO 8737 svarer til DIN 7977.",
+      "useSkuLookup": true,
+      "summary": "Der er ingen væsentlige tekniske ændringer mellem standarderne.",
+      "differences": []
+    }
+  ],
+  "07978": [
+    {
+      "targetPrefix": "08736",
+      "title": "DIN 7978 ↔ ISO 8736",
+      "intro": "ISO 8736 svarer til DIN 7978.",
+      "useSkuLookup": true,
+      "summary": "Der er ingen væsentlige tekniske ændringer mellem standarderne.",
+      "differences": []
+    }
+  ],
+
+  "01476": [
+    {
+      "targetPrefix": "08746",
+      "title": "DIN 1476 ↔ ISO 8746",
+      "intro": "ISO 8746 svarer til DIN 1476 for kærvstifter.",
+      "useSkuLookup": true,
+      "summary": "ISO Type A svarer i hovedtræk til DIN-udgaven. ISO Type B har supplerende pilotende.",
+      "differences": [
+        { "dimension": "Type A", "field": "Udførelse", "din": "DIN-udførelse", "target": "Ingen væsentlige ændringer" },
+        { "dimension": "Type B", "field": "Udførelse", "din": "Ikke standard DIN-udførelse", "target": "Supplerende pilotende" }
+      ]
+    }
+  ],
+  "01477": [
+    {
+      "targetPrefix": "08747",
+      "title": "DIN 1477 ↔ ISO 8747",
+      "intro": "ISO 8747 svarer til DIN 1477 for kærvstifter.",
+      "useSkuLookup": true,
+      "summary": "ISO Type A svarer i hovedtræk til DIN-udgaven. ISO Type B har supplerende pilotende.",
+      "differences": [
+        { "dimension": "Type A", "field": "Udførelse", "din": "DIN-udførelse", "target": "Ingen væsentlige ændringer" },
+        { "dimension": "Type B", "field": "Udførelse", "din": "Ikke standard DIN-udførelse", "target": "Supplerende pilotende" }
+      ]
+    }
+  ],
+  "01481": [
+    {
+      "targetPrefix": "08752",
+      "title": "DIN 1481 ↔ ISO 8752",
+      "intro": "ISO 8752 svarer til DIN 1481 for spændestifter.",
+      "useSkuLookup": true,
+      "summary": "ISO opdeler udførelsen i Type A og Type B med forskelle i finish og non-interlocking udførelse.",
+      "differences": [
+        { "dimension": "Type A", "field": "Udførelse", "din": "Tidligere DIN-udførelse", "target": "Regelmæssig finish op til Ø8 mm og 2 affasninger" },
+        { "dimension": "Type B", "field": "Udførelse", "din": "Ikke standard DIN-udførelse", "target": "Non-interlocking" }
+      ]
+    }
+  ],
+  "06325": [
+    {
+      "targetPrefix": "08734",
+      "title": "DIN 6325 ↔ ISO 8734",
+      "intro": "ISO 8734 svarer til DIN 6325 for cylindriske hærdede stifter.",
+      "useSkuLookup": true,
+      "summary": "ISO opdeler udførelsen i Type A og Type B med forskelle i endeform og hærdning.",
+      "differences": [
+        { "dimension": "Type A", "field": "Udførelse", "din": "DIN-relateret udførelse", "target": "Fase/rund ende og fuldt hærdet" },
+        { "dimension": "Type B", "field": "Udførelse", "din": "Alternativ udførelse", "target": "Affasning og overfladehærdet" }
+      ]
+    }
+  ],
+
+"02339": [
+  {
+    "targetPrefix": "00001",
+    "title": "ISO 2339 ↔ DIN 1",
+    "intro": "DIN 1 er den traditionelle DIN-standard, som svarer til ISO 2339 for koniske stifter.",
+    "useSkuLookup": true,
+    "summary": "ISO-standarden angiver længden inklusive den afrundede ende, mens DIN angiver længden eksklusive den afrundede ende.",
+    "differences": [
+      { "dimension": "Alle relevante", "field": "Længdeangivelse", "iso": "Inkl. afrundet ende", "target": "Ekskl. afrundet ende" }
+    ]
+  }
+],
+"08744": [
+  {
+    "targetPrefix": "01471",
+    "title": "ISO 8744 ↔ DIN 1471",
+    "intro": "DIN 1471 er den traditionelle DIN-standard, som svarer til ISO 8744 for kærvstifter.",
+    "useSkuLookup": true,
+    "summary": "ISO-standarden angiver længden inklusive den afrundede ende, mens DIN angiver længden eksklusive den afrundede ende.",
+    "differences": [
+      { "dimension": "Alle relevante", "field": "Længdeangivelse", "iso": "Inkl. afrundet ende", "target": "Ekskl. afrundet ende" }
+    ]
+  }
+],
+"08745": [
+  {
+    "targetPrefix": "01472",
+    "title": "ISO 8745 ↔ DIN 1472",
+    "intro": "DIN 1472 er den traditionelle DIN-standard, som svarer til ISO 8745 for kærvstifter.",
+    "useSkuLookup": true,
+    "summary": "ISO-standarden angiver længden inklusive den afrundede ende, mens DIN angiver længden eksklusive den afrundede ende.",
+    "differences": [
+      { "dimension": "Alle relevante", "field": "Længdeangivelse", "iso": "Inkl. afrundet ende", "target": "Ekskl. afrundet ende" }
+    ]
+  }
+],
+"08740": [
+  {
+    "targetPrefix": "01473",
+    "title": "ISO 8740 ↔ DIN 1473",
+    "intro": "DIN 1473 er den traditionelle DIN-standard, som svarer til ISO 8740 for kærvstifter.",
+    "useSkuLookup": true,
+    "summary": "ISO-standarden angiver længden inklusive den afrundede ende, mens DIN angiver længden eksklusive den afrundede ende.",
+    "differences": [
+      { "dimension": "Alle relevante", "field": "Længdeangivelse", "iso": "Inkl. afrundet ende", "target": "Ekskl. afrundet ende" }
+    ]
+  }
+],
+"08741": [
+  {
+    "targetPrefix": "01474",
+    "title": "ISO 8741 ↔ DIN 1474",
+    "intro": "DIN 1474 er den traditionelle DIN-standard, som svarer til ISO 8741 for kærvstifter.",
+    "useSkuLookup": true,
+    "summary": "ISO-standarden angiver længden inklusive den afrundede ende, mens DIN angiver længden eksklusive den afrundede ende.",
+    "differences": [
+      { "dimension": "Alle relevante", "field": "Længdeangivelse", "iso": "Inkl. afrundet ende", "target": "Ekskl. afrundet ende" }
+    ]
+  }
+],
+"08742": [
+  {
+    "targetPrefix": "01475",
+    "title": "ISO 8742 ↔ DIN 1475",
+    "intro": "DIN 1475 er den traditionelle DIN-standard, som svarer til ISO 8742 for kærvstifter.",
+    "useSkuLookup": true,
+    "summary": "ISO-standarden angiver længden inklusive den afrundede ende, mens DIN angiver længden eksklusive den afrundede ende.",
+    "differences": [
+      { "dimension": "Alle relevante", "field": "Længdeangivelse", "iso": "Inkl. afrundet ende", "target": "Ekskl. afrundet ende" }
+    ]
+  }
+],
+"01234": [
+  {
+    "targetPrefix": "00094",
+    "title": "ISO 1234 ↔ DIN 94",
+    "intro": "DIN 94 er den traditionelle DIN-standard, som svarer til ISO 1234 for splitter.",
+    "useSkuLookup": true,
+    "summary": "Der er ingen væsentlige tekniske ændringer mellem standarderne.",
+    "differences": []
+  }
+],
+"04766": [
+  {
+    "targetPrefix": "00551",
+    "title": "ISO 4766 ↔ DIN 551",
+    "intro": "DIN 551 er den traditionelle DIN-standard, som svarer til ISO 4766.",
+    "useSkuLookup": true,
+    "summary": "Der er ingen væsentlige tekniske ændringer mellem standarderne.",
+    "differences": []
+  }
+],
+"07434": [
+  {
+    "targetPrefix": "00553",
+    "title": "ISO 7434 ↔ DIN 553",
+    "intro": "DIN 553 er den traditionelle DIN-standard, som svarer til ISO 7434.",
+    "useSkuLookup": true,
+    "summary": "Der er ingen væsentlige tekniske ændringer mellem standarderne.",
+    "differences": []
+  }
+],
+"04026": [
+  {
+    "targetPrefix": "00913",
+    "title": "ISO 4026 ↔ DIN 913",
+    "intro": "DIN 913 er den traditionelle DIN-standard, som svarer til ISO 4026 for pinolskruer.",
+    "useSkuLookup": true,
+    "summary": "Der er ingen væsentlige tekniske ændringer mellem standarderne.",
+    "differences": []
+  }
+],
+"04027": [
+  {
+    "targetPrefix": "00914",
+    "title": "ISO 4027 ↔ DIN 914",
+    "intro": "DIN 914 er den traditionelle DIN-standard, som svarer til ISO 4027 for pinolskruer.",
+    "useSkuLookup": true,
+    "summary": "Der er ingen væsentlige tekniske ændringer mellem standarderne.",
+    "differences": []
+  }
+],
+"04028": [
+  {
+    "targetPrefix": "00915",
+    "title": "ISO 4028 ↔ DIN 915",
+    "intro": "DIN 915 er den traditionelle DIN-standard, som svarer til ISO 4028 for pinolskruer.",
+    "useSkuLookup": true,
+    "summary": "Der er ingen væsentlige tekniske ændringer mellem standarderne.",
+    "differences": []
+  }
+],
+"04029": [
+  {
+    "targetPrefix": "00916",
+    "title": "ISO 4029 ↔ DIN 916",
+    "intro": "DIN 916 er den traditionelle DIN-standard, som svarer til ISO 4029 for pinolskruer.",
+    "useSkuLookup": true,
+    "summary": "Der er ingen væsentlige tekniske ændringer mellem standarderne.",
+    "differences": []
+  }
+],
+"08750": [
+  {
+    "targetPrefix": "07343",
+    "title": "ISO 8750 ↔ DIN 7343",
+    "intro": "DIN 7343 er den traditionelle DIN-standard, som svarer til ISO 8750.",
+    "useSkuLookup": true,
+    "summary": "Der er ingen væsentlige tekniske ændringer mellem standarderne.",
+    "differences": []
+  }
+],
+"08748": [
+  {
+    "targetPrefix": "07344",
+    "title": "ISO 8748 ↔ DIN 7344",
+    "intro": "DIN 7344 er den traditionelle DIN-standard, som svarer til ISO 8748.",
+    "useSkuLookup": true,
+    "summary": "Der er ingen væsentlige tekniske ændringer mellem standarderne.",
+    "differences": []
+  }
+],
+"13337": [
+  {
+    "targetPrefix": "07346",
+    "title": "ISO 13337 ↔ DIN 7346",
+    "intro": "DIN 7346 er den traditionelle DIN-standard, som svarer til ISO 13337.",
+    "useSkuLookup": true,
+    "summary": "Der er ingen væsentlige tekniske ændringer mellem standarderne.",
+    "differences": []
+  }
+],
+"08737": [
+  {
+    "targetPrefix": "07977",
+    "title": "ISO 8737 ↔ DIN 7977",
+    "intro": "DIN 7977 er den traditionelle DIN-standard, som svarer til ISO 8737.",
+    "useSkuLookup": true,
+    "summary": "Der er ingen væsentlige tekniske ændringer mellem standarderne.",
+    "differences": []
+  }
+],
+"08736": [
+  {
+    "targetPrefix": "07978",
+    "title": "ISO 8736 ↔ DIN 7978",
+    "intro": "DIN 7978 er den traditionelle DIN-standard, som svarer til ISO 8736.",
+    "useSkuLookup": true,
+    "summary": "Der er ingen væsentlige tekniske ændringer mellem standarderne.",
+    "differences": []
+  }
+],
+"08746": [
+  {
+    "targetPrefix": "01476",
+    "title": "ISO 8746 ↔ DIN 1476",
+    "intro": "DIN 1476 er den traditionelle DIN-standard, som svarer til ISO 8746 for kærvstifter.",
+    "useSkuLookup": true,
+    "summary": "ISO Type A svarer i hovedtræk til DIN-udgaven. ISO Type B har supplerende pilotende.",
+    "differences": [
+      { "dimension": "Type A", "field": "Udførelse", "iso": "Ingen væsentlige ændringer", "target": "DIN-udførelse" },
+      { "dimension": "Type B", "field": "Udførelse", "iso": "Supplerende pilotende", "target": "Ikke standard DIN-udførelse" }
+    ]
+  }
+],
+"08747": [
+  {
+    "targetPrefix": "01477",
+    "title": "ISO 8747 ↔ DIN 1477",
+    "intro": "DIN 1477 er den traditionelle DIN-standard, som svarer til ISO 8747 for kærvstifter.",
+    "useSkuLookup": true,
+    "summary": "ISO Type A svarer i hovedtræk til DIN-udgaven. ISO Type B har supplerende pilotende.",
+    "differences": [
+      { "dimension": "Type A", "field": "Udførelse", "iso": "Ingen væsentlige ændringer", "target": "DIN-udførelse" },
+      { "dimension": "Type B", "field": "Udførelse", "iso": "Supplerende pilotende", "target": "Ikke standard DIN-udførelse" }
+    ]
+  }
+],
+"08752": [
+  {
+    "targetPrefix": "01481",
+    "title": "ISO 8752 ↔ DIN 1481",
+    "intro": "DIN 1481 er den traditionelle DIN-standard, som svarer til ISO 8752 for spændestifter.",
+    "useSkuLookup": true,
+    "summary": "ISO opdeler udførelsen i Type A og Type B med forskelle i finish og non-interlocking udførelse.",
+    "differences": [
+      { "dimension": "Type A", "field": "Udførelse", "iso": "Regelmæssig finish op til Ø8 mm og 2 affasninger", "target": "Tidligere DIN-udførelse" },
+      { "dimension": "Type B", "field": "Udførelse", "iso": "Non-interlocking", "target": "Ikke standard DIN-udførelse" }
+    ]
+  }
+],
+"08734": [
+  {
+    "targetPrefix": "06325",
+    "title": "ISO 8734 ↔ DIN 6325",
+    "intro": "DIN 6325 er den traditionelle DIN-standard, som svarer til ISO 8734 for cylindriske hærdede stifter.",
+    "useSkuLookup": true,
+    "summary": "ISO opdeler udførelsen i Type A og Type B med forskelle i endeform og hærdning.",
+    "differences": [
+      { "dimension": "Type A", "field": "Udførelse", "iso": "Fase/rund ende og fuldt hærdet", "target": "DIN-relateret udførelse" },
+      { "dimension": "Type B", "field": "Udførelse", "iso": "Affasning og overfladehærdet", "target": "Alternativ udførelse" }
+    ]
+  }
+]
+
+
+}

@@ -1,0 +1,150 @@
+/*
+ * One page checkout, 2doshop skin.
+ *
+ * Loaded after Content/css/checkout.css, so it only has to supply the palette. The values below are
+ * mapped from the tokens the theme already declares on :root in
+ * Themes/2doshop/Content/css/2doitCustom.scss, which means the checkout tracks the site automatically
+ * if those tokens are ever retuned, and there is no second copy of the palette to keep in step.
+ *
+ * Adding a skin for another theme is this file plus a folder: see docs/THEMING.md.
+ *
+ * Typography: 2doitCustom.scss already names "Plus Jakarta Sans" as the theme's font but never loads
+ * it anywhere, so the site silently falls back to the system stack. Loading it here finally realizes
+ * the brand's own intended type, scoped to the checkout page only.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --opc-accent-color: var(--dark-blue, #006699);
+    --opc-muted-color: var(--gray-color, #6b6b6b);
+    --opc-border-color: #e4e4e4;
+    --opc-surface-color: #fff;
+    --opc-error-color: var(--error-red-color, #d51f28);
+    --opc-error-bg: #fdeaea;
+}
+
+.opc-page,
+.opc {
+    /* the base sheet zeroes this out for the "standalone" checkout; restore the brand's real rounded
+       card language everywhere it's already consumed via var(--border-radius, ...) */
+    --border-radius: 12px;
+}
+
+.opc-page {
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.opc-page-title h1 {
+    font-weight: 700;
+    font-size: 30px;
+    letter-spacing: -0.01em;
+}
+
+.opc-header {
+    background: linear-gradient(120deg, var(--dark-purple, #3d2945), #007cba);
+}
+
+.opc-section {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+    padding: 20px;
+}
+
+.opc-main,
+.opc-aside {
+    gap: 20px;
+}
+
+.opc-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--dark-purple, #3d2945);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+/* the checkout steps are a genuine sequence, so number them - with the brand's own hexagon icon
+   shape rather than a generic circled-number badge. The counter only touches .opc-main, and skips
+   any section currently hidden (e.g. shipping when "ship to same address" is checked, or
+   payment-info below), so the numbering stays correct without any JS/markup changes. */
+.opc-main {
+    counter-reset: opc-step;
+}
+
+.opc-main > .opc-section {
+    counter-increment: opc-step;
+}
+
+.opc-main > .opc-section > .opc-section-title::before {
+    content: counter(opc-step);
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    background: var(--dark-purple, #3d2945);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.opc-method {
+    border-radius: 8px;
+}
+
+/* icon-only delete button: the button carries its own aria-label (see _OrderSummary.cshtml), so the
+   visible .opc-delete-cart-item-label span can simply be hidden without losing the accessible name. */
+[data-checkout-section="order-summary"] .opc-delete-cart-item {
+    gap: 0;
+    padding: 8px;
+    justify-content: center;
+    appearance: none;
+    -webkit-appearance: none;
+    line-height: 0;
+}
+
+[data-checkout-section="order-summary"] .opc-delete-cart-item-label {
+    display: none;
+}
+
+.opc-section[data-checkout-section="payment-info"] {
+    display: none;
+}
+
+.opc-confirm-button {
+    background: var(--dark-purple, #3d2945);
+    border-radius: 999px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    box-shadow: 0 4px 14px rgba(61, 41, 69, .25);
+    transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+
+.opc-confirm-button:hover:not([disabled]) {
+    background: var(--dark-blue, #006699);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0, 102, 153, .3);
+}
+
+/* the theme collapses to a single column earlier than the base stylesheet does */
+@media (max-width: 991px) {
+    .opc-header {
+        justify-content: center;
+    }
+
+    .opc-breadcrumb {
+        width: 100%;
+        justify-content: center;
+    }
+
+    /* a bigger, explicitly-sized touch target - closer to the ~44px guideline, and guarantees the
+       icon sits dead-center regardless of any mobile browser's native button chrome */
+    [data-checkout-section="order-summary"] .opc-delete-cart-item {
+        width: 40px;
+        height: 40px;
+        padding: 0;
+    }
+}

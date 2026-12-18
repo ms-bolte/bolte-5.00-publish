@@ -1,0 +1,11 @@
+﻿{
+  "Group": "Misc",
+  "FriendlyName": "NopSolr",
+  "SystemName": "plugin.nopsolr.core",
+  "Version": "4.90.4",
+  "SupportedVersions": [ "5.00" ],
+  "Author": "KONGERSLEV FASTENERS ApS",
+  "DisplayOrder": 1,
+  "FileName": "NopSolr.Plugin.Core.dll",
+  "Description": "Solr Integration With Nopcommerce"
+}

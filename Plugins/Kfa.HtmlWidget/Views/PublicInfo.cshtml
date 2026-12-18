@@ -1,0 +1,15 @@
+@model PublicInfoModel
+@{
+    Layout = "";
+}
+
+@foreach (var widget in Model.HtmlWidgets)
+{
+    <div class="html-widget html-widget-@widget.Id">
+        @if (!string.IsNullOrWhiteSpace(widget.Title))
+        {
+            <div class="html-widget-title">@widget.Title</div>
+        }
+        <div class="html-widget-body">@Html.Raw(widget.Body)</div>
+    </div>
+}
