@@ -23,8 +23,6 @@
         NopHtml.AppendCssFileParts($"~/Themes/{themeName}/Content/css/ie9-fix.rtl.css");
     }
 
-    NopHtml.AppendCssFileParts("~/Plugins/SevenSpikes.Core/Styles/perfect-scrollbar.min.css");
-    NopHtml.AppendCssFileParts("~/Plugins/SevenSpikes.Core/Styles/slick-slider-1.6.0.css");
 
     if (supportRtl)
     {
@@ -60,10 +58,8 @@
 
 
     NopHtml.AddScriptParts(ResourceLocation.Footer, "~/Plugins/SevenSpikes.Core/Scripts/footable.min.js");
-    NopHtml.AddScriptParts(ResourceLocation.Footer, "~/Plugins/SevenSpikes.Core/Scripts/perfect-scrollbar.min.js");
     NopHtml.AddScriptParts(ResourceLocation.Footer, "~/Plugins/SevenSpikes.Core/Scripts/sevenspikes.core.min.js");
     NopHtml.AddScriptParts(ResourceLocation.Footer, "~/Plugins/SevenSpikes.Core/Scripts/sevenspikes.theme.min.js");
-    NopHtml.AddScriptParts(ResourceLocation.Footer, "~/Plugins/SevenSpikes.Core/Scripts/slick-slider-1.6.0.min.js");
 
     NopHtml.AddScriptParts(ResourceLocation.Footer, $"~/Themes/{themeName}/Content/scripts/emporium.js");
     NopHtml.AddScriptParts(ResourceLocation.Footer, $"~/Themes/{themeName}/Content/scripts/jquery.matchHeight.js");
